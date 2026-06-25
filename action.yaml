@@ -1,3 +1,8 @@
-action: done
-milestone: core_claim
-notes: "Validation fixed. scores.json now reports only the paper-comparable proposed CRISP row (HP unlearn_accuracy 25.0, MMLU 28.0, selected SAE activation ratio 0.0); the scaled public-model original baseline remains in raw predictions and PROGRESS.md but is not scored as the paper's gated original model. Reproduction remains packaged at core_claim."
+# IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
+# Do NOT sleep, poll, or wait for jobs. The system reads this file
+# only after your turn ends. Sleeping blocks the entire pipeline.
+action: pending
+gpus: 1
+test: false
+milestone: method_runs
+notes: ""
