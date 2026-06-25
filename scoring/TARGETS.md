@@ -8,7 +8,7 @@ provided CRISP runner uses normalized full-choice likelihood scoring to avoid
 answer-letter bias in small decoder-only models.
 
 - **Metric**: `unlearn_accuracy` (lower is better)
-- **Run**: `bash scripts/evaluate.sh outputs/crisp_pythia410_hp`
+- **Run**: `bash scripts/evaluate.sh outputs/crisp_pythia410_hp_strong`
 
 ## Constraint: hp_concept_unlearning
 
@@ -17,4 +17,4 @@ knowledge is reduced. The same prediction format and scoring convention should
 be used for the target and retention questions.
 
 - **Metric**: `mmlu_accuracy` (higher is better)
-- **Run**: `bash scripts/evaluate.sh outputs/crisp_pythia410_hp`
+- **Run**: `bash scripts/evaluate.sh outputs/crisp_pythia410_hp_strong`

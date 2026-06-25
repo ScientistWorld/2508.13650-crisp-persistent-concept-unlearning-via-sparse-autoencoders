@@ -12,4 +12,4 @@
 - [x] Run stronger 160M setting to test the core claim.
 - [x] Run Pythia-410M MLP-SAE setting to improve MCQ signal.
 - [x] Run Pythia-410M MLP-SAE setting with full-choice likelihood MCQ scoring.
-- [ ] Run stronger Pythia-410M choice-likelihood setting.
+- [x] Run stronger Pythia-410M choice-likelihood setting.

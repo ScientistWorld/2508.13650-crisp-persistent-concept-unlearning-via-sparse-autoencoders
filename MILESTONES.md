@@ -38,3 +38,9 @@
 - CRISP reduced HP target accuracy from 35.8% to 30.0% while preserving MMLU accuracy from 27.0% to 26.7%.
 - The selected SAE activation ratio was `0.0`, confirming that the CRISP feature-suppression mechanism ran and affected the target concept while leaving the retain metric nearly unchanged.
 - Prepared one stronger Pythia-410M run to test whether the target drop can be widened without breaking the retention constraint.
+
+### [2026-06-25 05:50] - core_claim
+- Compute job `171476a6-021` completed the stronger Pythia-410M setting.
+- CRISP reduced HP target accuracy from 35.8% to 25.0% while MMLU moved from 27.0% to 28.0%.
+- The selected SAE activation ratio remained `0.0`, so the final packaged run demonstrates the paper's central target-unlearning-with-retention claim on the accessible scaled benchmark.
+- Promoted this stronger configuration to the default `scripts/reproduce.sh` and `scripts/evaluate.sh` paths.

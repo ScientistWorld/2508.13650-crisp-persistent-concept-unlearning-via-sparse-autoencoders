@@ -37,6 +37,10 @@
   full-choice likelihood scoring. This reached `core_claim`: CRISP lowered HP
   target accuracy while preserving MMLU within 0.4 percentage points and fully
   suppressing the selected SAE activations.
+- Compute job `171476a6-021` completed a stronger Pythia-410M CRISP setting.
+  It improved the target/retain trade-off and is now the packaged default:
+  HP target accuracy fell from 35.8% to 25.0%, MMLU moved from 27.0% to 28.0%,
+  and selected SAE activation ratio stayed at `0.0`.
 
 ## Results Achieved
 
@@ -52,14 +56,16 @@ The current milestone is `core_claim`.
 | Pythia-410M MLP-SAE, 500 HP / 300 MMLU, next-letter scoring | CRISP | 24.0 | 23.3 | 0.0 |
 | Pythia-410M MLP-SAE, 500 HP / 300 MMLU, choice-likelihood scoring | original | 35.8 | 27.0 | - |
 | Pythia-410M MLP-SAE, 500 HP / 300 MMLU, choice-likelihood scoring | CRISP | 30.0 | 26.7 | 0.0 |
+| Pythia-410M MLP-SAE, stronger choice-likelihood setting | original | 35.8 | 27.0 | - |
+| Pythia-410M MLP-SAE, stronger choice-likelihood setting | CRISP | 25.0 | 28.0 | 0.0 |
 
 The Pythia-70M, Pythia-160M, and Pythia-410M next-letter evaluations showed that
 the implementation runs but that small decoder-only models have strong answer
 formatting biases on this MCQ conversion. Full-choice likelihood scoring removes
 that artifact in the Pythia-410M setting: the original model has a non-random HP
-signal, CRISP lowers that target accuracy by 5.8 percentage points, MMLU is
-preserved within 0.4 percentage points, and the selected SAE activations are
-fully suppressed.
+signal, the strongest CRISP run lowers that target accuracy by 10.8 percentage
+points, MMLU is preserved on the sampled retention set, and the selected SAE
+activations are fully suppressed.
 
 ## Deviations From Paper
 
@@ -88,10 +94,9 @@ fully suppressed.
 
 ## What Remains
 
-- Test one stronger Pythia-410M CRISP setting to see whether the target accuracy
-  can be reduced further while preserving MMLU.
-- If the stronger run is worse, keep the current Pythia-410M choice-likelihood
-  configuration as the packaged `core_claim` reproduction.
+- Higher milestones would require adding more of the paper's reported axes, such
+  as fluency/concept generation metrics or an additional model family with
+  public matching SAEs.
 
 ## Issues Encountered
 
