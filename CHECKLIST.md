@@ -9,4 +9,5 @@
 - [x] Complete first compute job successfully.
 - [x] Update `scoring/scores.json` from completed run.
 - [x] Decide and record next milestone after job results.
-- [ ] Run stronger 160M setting to test the core claim.
+- [x] Run stronger 160M setting to test the core claim.
+- [ ] Run Pythia-410M MLP-SAE setting to improve MCQ signal.

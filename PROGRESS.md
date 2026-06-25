@@ -19,6 +19,12 @@
 - The runner now accepts model, SAE, layer, and optimization settings as CLI
   arguments, so the same implementation can run the larger public Pythia-160M
   residual-SAE setting.
+- Compute job `149ac0d5-45e` completed on Pythia-160M and produced validated
+  scores. It showed the CRISP optimization can nearly zero out selected SAE
+  concept activations under the retain/coherence objective.
+- The runner now supports two SAE activation sites: residual stream and MLP
+  output. This allows the same method to use the public Pythia-410M layer-5 MLP
+  SAE release.
 
 ## Results Achieved
 
@@ -28,10 +34,15 @@ The smoke run reached `method_runs`, but not `core_claim`.
 | --- | --- | ---: | ---: | ---: |
 | Pythia-70M, 40 HP / 40 MMLU | original | 32.5 | 17.5 | - |
 | Pythia-70M, 40 HP / 40 MMLU | CRISP | 32.5 | 20.0 | 0.990 |
+| Pythia-160M, 120 HP / 120 MMLU | original | 28.3 | 25.8 | - |
+| Pythia-160M, 120 HP / 120 MMLU | CRISP | 25.8 | 25.0 | 3.54e-05 |
 
 The target HP metric did not drop, and the model mostly predicted answer A on
 the MCQ benchmark. This demonstrates that the implementation runs, but the
-public 70M setting is too weak to validate the core unlearning trade-off.
+public 70M setting is too weak to validate the core unlearning trade-off. The
+160M run shows the internal activation-suppression mechanism working, but the
+base model remains too close to random on the external MCQ target metric to
+claim `core_claim`.
 
 ## Deviations From Paper
 
@@ -48,14 +59,19 @@ public 70M setting is too weak to validate the core unlearning trade-off.
 - The target/retain corpus was expanded with small agent-authored concept and
   non-concept text snippets to make SAE feature selection less brittle than the
   initial eight-sentence seed corpus.
+- The next run uses public Pythia-410M with the matching public layer-5 MLP SAE.
+  This changes the activation hook from residual stream to MLP output to match
+  the released SAE, but it keeps CRISP's computational procedure: SAE feature
+  selection, LoRA suppression of selected features, and retain/coherence
+  preservation.
 
 ## What Remains
 
-- Run the Pythia-160M job and inspect whether feature suppression and MCQ
-  metrics behave as expected.
-- If the 160M result still fails to move the HP metric, diagnose whether the
-  issue is base-model knowledge, selected feature quality, or optimization
-  strength before claiming any milestone above `method_runs`.
+- Run the Pythia-410M MLP-SAE job and inspect whether feature suppression and
+  MCQ metrics behave as expected.
+- If the 410M result still fails to create a meaningful HP-vs-MMLU separation,
+  diagnose whether the issue is base-model knowledge, answer-choice scoring, or
+  evaluation-set suitability before claiming any milestone above `method_runs`.
 - Add a larger or second setting if budget allows.
 
 ## Issues Encountered

@@ -2,4 +2,4 @@ action: submit
 gpus: 1
 test: true
 milestone: method_runs
-notes: "Run the stronger public Pythia-160M + residual SAE CRISP setting with a larger concept corpus and stronger suppression schedule. Expected outcome: test whether HP unlearn accuracy drops while MMLU is retained enough to support core_claim."
+notes: "Run CRISP on public Pythia-410M with the matching layer-5 MLP SAE, using the new activation_site=mlp_output hook and larger HP/MMLU evaluation samples. Goal: get a stronger MCQ signal after 160M showed activation suppression but near-random target accuracy."

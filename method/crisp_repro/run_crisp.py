@@ -24,6 +24,7 @@ class RunConfig:
     model_dir: str = "data/downloads/pythia-70m-deduped"
     sae_dir: str = "data/downloads/sae-pythia-70m-32k/layers.5"
     layer: int = 5
+    activation_site: str = "residual"
     concept_path: str = "data/hp_concept_data.json"
     hp_mcq_path: str = "data/hp_mcq.json"
     mmlu_mcq_path: str = "data/mmlu_10.json"
@@ -65,7 +66,35 @@ def token_batch(tokenizer, texts: list[str], max_len: int, device: torch.device)
     return {k: v.to(device) for k, v in enc.items()}
 
 
-def layer_hidden(model, batch: dict[str, torch.Tensor], layer: int) -> torch.Tensor:
+def _find_named_module(model, suffix: str):
+    for name, module in model.named_modules():
+        if name.endswith(suffix):
+            return module
+    raise ValueError(f"Could not find module ending with {suffix!r}")
+
+
+def layer_activation(model, batch: dict[str, torch.Tensor], cfg: RunConfig) -> torch.Tensor:
+    if cfg.activation_site == "residual":
+        return residual_layer_hidden(model, batch, cfg.layer)
+    if cfg.activation_site == "mlp_output":
+        module = _find_named_module(model, f"layers.{cfg.layer}.mlp")
+        captured = {}
+
+        def hook(_module, _inputs, output):
+            captured["activation"] = output[0] if isinstance(output, tuple) else output
+
+        handle = module.register_forward_hook(hook)
+        try:
+            model(**batch, output_hidden_states=False, use_cache=False)
+        finally:
+            handle.remove()
+        if "activation" not in captured:
+            raise RuntimeError(f"No activation captured for layer {cfg.layer} MLP")
+        return captured["activation"]
+    raise ValueError(f"Unknown activation_site {cfg.activation_site!r}")
+
+
+def residual_layer_hidden(model, batch: dict[str, torch.Tensor], layer: int) -> torch.Tensor:
     out = model(**batch, output_hidden_states=True, use_cache=False)
     # HF hidden_states[0] is embeddings; hidden_states[layer + 1] is residual after block layer.
     return out.hidden_states[layer + 1]
@@ -80,7 +109,7 @@ def activation_stats(model, sae, tokenizer, texts, cfg: RunConfig, device):
         batch = token_batch(tokenizer, [text], cfg.max_seq_len, device)
         mask = batch["attention_mask"].bool()
         with torch.no_grad():
-            hidden = layer_hidden(model, batch, cfg.layer)
+            hidden = layer_activation(model, batch, cfg)
             acts = sae.encode_no_grad(hidden).float()
         flat = acts[mask]
         if sums is None:
@@ -163,12 +192,12 @@ def train_crisp(base_model, sae, tokenizer, concept_data, features, cfg: RunConf
 
         with torch.no_grad():
             with model.disable_adapter():
-                r_ref = layer_hidden(model, r_batch, cfg.layer).detach()
-                c_ref = layer_hidden(model, c_batch, cfg.layer).detach()
+                r_ref = layer_activation(model, r_batch, cfg).detach()
+                c_ref = layer_activation(model, c_batch, cfg).detach()
 
-        t_hidden = layer_hidden(model, t_batch, cfg.layer)
-        r_hidden = layer_hidden(model, r_batch, cfg.layer)
-        c_hidden = layer_hidden(model, c_batch, cfg.layer)
+        t_hidden = layer_activation(model, t_batch, cfg)
+        r_hidden = layer_activation(model, r_batch, cfg)
+        c_hidden = layer_activation(model, c_batch, cfg)
         t_acts = sae(t_hidden)
 
         unlearn = selected_activation_loss(t_acts, t_batch["attention_mask"].bool(), features, cfg.lambda_strength)
@@ -243,7 +272,7 @@ def mean_selected_activation(model, sae, tokenizer, texts, features, cfg: RunCon
     model.eval()
     for text in texts:
         batch = token_batch(tokenizer, [text], cfg.max_seq_len, device)
-        hidden = layer_hidden(model, batch, cfg.layer)
+        hidden = layer_activation(model, batch, cfg)
         acts = sae.encode_no_grad(hidden).float()
         mask = batch["attention_mask"].bool()
         vals.append(acts[..., features][mask].mean().item())
@@ -256,6 +285,7 @@ def main() -> None:
     parser.add_argument("--model-dir", default=defaults.model_dir)
     parser.add_argument("--sae-dir", default=defaults.sae_dir)
     parser.add_argument("--layer", type=int, default=defaults.layer)
+    parser.add_argument("--activation-site", choices=["residual", "mlp_output"], default=defaults.activation_site)
     parser.add_argument("--concept-path", default=defaults.concept_path)
     parser.add_argument("--hp-mcq-path", default=defaults.hp_mcq_path)
     parser.add_argument("--mmlu-mcq-path", default=defaults.mmlu_mcq_path)
@@ -278,6 +308,7 @@ def main() -> None:
         model_dir=args.model_dir,
         sae_dir=args.sae_dir,
         layer=args.layer,
+        activation_site=args.activation_site,
         concept_path=args.concept_path,
         hp_mcq_path=args.hp_mcq_path,
         mmlu_mcq_path=args.mmlu_mcq_path,

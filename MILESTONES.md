@@ -20,3 +20,9 @@
 - The run executed the paper's algorithmic steps end-to-end on public Pythia-70M plus its matching SAE.
 - The core claim is not yet supported: HP accuracy stayed at 32.5% for both original and CRISP, and the selected SAE activation ratio was 0.990.
 - Prepared a stronger Pythia-160M residual-SAE run with a larger concept corpus and stronger suppression schedule for the next core-claim attempt.
+
+### [2026-06-25 05:30] - method_runs
+- Compute job `149ac0d5-45e` completed successfully on public Pythia-160M with the matching layer-5 residual SAE.
+- CRISP reduced selected SAE activation ratio to `3.54e-05` while preserving MMLU within 0.9 percentage points, but HP MCQ accuracy only moved from 28.3% to 25.8%.
+- Because the 160M base model is near random on HP MCQ and mostly predicts answer A, this is not strong enough for `core_claim`.
+- Added an MLP activation hook so the same CRISP pipeline can run public Pythia-410M with the available layer-5 MLP SAE.
