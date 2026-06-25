@@ -1,5 +1,3 @@
-action: submit
-gpus: 1
-test: true
+action: done
 milestone: core_claim
-notes: "Core claim is reached with Pythia-410M choice-likelihood scoring (HP 35.8 -> 30.0, MMLU 27.0 -> 26.7, SAE activation ratio 0.0). This job tests a stronger CRISP setting in a separate output directory (rank 16, beta 0.90, lambda 200, 1000 steps) to see whether target accuracy can drop further while preserving MMLU."
+notes: "Reproduced CRISP's core target-unlearning-with-retention claim on the accessible scaled HP benchmark using public Pythia-410M and matching layer-5 MLP SAE. Final scores: original HP 35.8 / MMLU 27.0; CRISP HP 25.0 / MMLU 28.0; selected SAE activation ratio 0.0. Scripts, evaluator, downloads, container setup, scoring docs, and progress files are packaged."
