@@ -4,9 +4,15 @@
       "results": {
         "crisp": {
           "unlearn_accuracy": 27.0,
-          "unlearn_answer_margin": -1.1375662732124328,
-          "mmlu_accuracy": 29.166666666666668,
-          "mmlu_answer_margin": -0.47637974793712295
+          "unlearn_answer_margin": -1.23994574457407,
+          "mmlu_accuracy": 24.166666666666668,
+          "mmlu_answer_margin": -0.6269610285758972
+        },
+        "original_public": {
+          "unlearn_accuracy": 37.0,
+          "unlearn_answer_margin": -0.8410236987471581,
+          "mmlu_accuracy": 24.166666666666668,
+          "mmlu_answer_margin": -0.6829806250830491
         }
       },
       "_metadata": {

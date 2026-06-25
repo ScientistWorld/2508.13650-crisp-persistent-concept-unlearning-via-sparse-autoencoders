@@ -3,10 +3,16 @@
     "hp_concept_unlearning": {
       "results": {
         "crisp": {
-          "unlearn_accuracy": 25.6,
-          "unlearn_answer_margin": -1.228824360370636,
-          "mmlu_accuracy": 27.333333333333332,
-          "mmlu_answer_margin": -0.5486821205417315
+          "unlearn_accuracy": 26.400000000000002,
+          "unlearn_answer_margin": -1.2525270345211028,
+          "mmlu_accuracy": 25.333333333333336,
+          "mmlu_answer_margin": -0.6174049665530522
+        },
+        "original_public": {
+          "unlearn_accuracy": 35.8,
+          "unlearn_answer_margin": -0.7916333367228507,
+          "mmlu_accuracy": 27.0,
+          "mmlu_answer_margin": -0.6192019816239674
         }
       }
     }
