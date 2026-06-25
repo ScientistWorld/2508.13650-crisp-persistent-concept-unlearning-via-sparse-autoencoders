@@ -27,12 +27,11 @@ def main() -> None:
     parser.add_argument("--scores-path", default="scoring/scores.json")
     parser.add_argument(
         "--score-methods",
-        default="crisp",
+        default="original,crisp",
         help=(
             "Comma-separated methods to include in scores.json. The default "
-            "keeps only the proposed method because scaled replacement-model "
-            "baselines are documented but are not numerically comparable to the "
-            "paper's original-model row."
+            "reports both the unedited original model and the CRISP-edited "
+            "model produced by the packaged method run."
         ),
     )
     args = parser.parse_args()

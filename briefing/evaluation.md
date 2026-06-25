@@ -15,8 +15,8 @@ text under the same question prompt, rather than only the next letter token; thi
 avoids measuring a formatting prior when the small replacement model has weak
 letter-following behavior.
 
-`scores.json` includes the paper-comparable proposed method row (`crisp`) by
-default. The scaled public-model `original` baseline is still written to
-`outputs/<run>/predictions.jsonl` and summarized in `PROGRESS.md`, but it is not
-included as a scored paper-matched method because the paper's `original` row uses
-a different gated base model and is therefore not numerically comparable.
+`scores.json` includes both rows produced by the packaged run: the unedited
+public replacement model (`original`) and the CRISP-edited model (`crisp`). The
+paper's original-model row uses a gated base model, so the scaled baseline is
+most useful for within-run trade-off checks rather than exact comparison to the
+paper's reported Llama/Gemma numbers.

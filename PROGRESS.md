@@ -47,6 +47,9 @@
   reproduces `scoring/scores.json`, and `python validate.py --compare` passes.
 - `scripts/baseline.sh` now scores the saved `original` prediction row instead
   of the default `crisp` row, keeping the optional baseline entry point honest.
+- The default evaluator now reports both `original` and `crisp` rows from the
+  saved strongest run, so `scoring/scores.json` directly captures the target
+  unlearning benefit and the MMLU retention constraint.
 
 ## Results Achieved
 
