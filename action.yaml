@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
+action: pending
 gpus: 1
 test: false
-milestone: core_claim
-notes: "Continuation audit restored core_claim: the implementation is the actual CRISP pipeline, standalone evaluation reproduces HP target accuracy 25.0% and MMLU 28.0%, selected SAE activation ratio is 0.0, validate.py --compare passes, and the optional baseline script was corrected to score the original row."
+milestone: method_runs
+notes: ""
