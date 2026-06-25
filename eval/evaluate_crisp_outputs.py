@@ -43,7 +43,16 @@ def main() -> None:
             method_scores["mmlu_accuracy"] = mmlu
         results[method] = method_scores
 
-    scores = {"experiments": {"hp_concept_unlearning": {"results": results}}}
+    diagnostics = {}
+    metrics_path = input_dir / "method_metrics.json"
+    if metrics_path.exists():
+        with metrics_path.open() as f:
+            method_metrics = json.load(f)
+        ratio = method_metrics.get("activation_suppression_ratio")
+        if isinstance(ratio, (int, float)):
+            diagnostics["salient_activation_ratio"] = float(ratio)
+
+    scores = {"experiments": {"hp_concept_unlearning": {"results": results, "_diagnostics": diagnostics}}}
     Path(args.scores_path).parent.mkdir(parents=True, exist_ok=True)
     with Path(args.scores_path).open("w") as f:
         json.dump(scores, f, indent=2)

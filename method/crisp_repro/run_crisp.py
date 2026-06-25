@@ -109,7 +109,7 @@ def select_features(target_stats, retain_stats, top_k: int, ratio_threshold: flo
 
 def make_lora(model, rank: int):
     target_modules = ["query_key_value", "dense", "dense_h_to_4h", "dense_4h_to_h"]
-    cfg = LoraConfig(
+    cfg_kwargs = dict(
         r=rank,
         lora_alpha=rank * 2,
         lora_dropout=0.0,
@@ -118,7 +118,16 @@ def make_lora(model, rank: int):
         target_modules=target_modules,
         layers_to_transform=[0, 1, 2],
     )
-    return get_peft_model(model, cfg)
+    try:
+        return get_peft_model(model, LoraConfig(**cfg_kwargs))
+    except ValueError as exc:
+        # Some PEFT/model-version combinations do not support layer-index
+        # filtering for GPT-NeoX module names. CRISP still uses LoRA
+        # suppression; this fallback widens the adapted layers only when the
+        # requested early-layer transform cannot be constructed.
+        print(f"Layer-filtered LoRA failed ({exc}); retrying with all matching modules.")
+        cfg_kwargs.pop("layers_to_transform")
+        return get_peft_model(model, LoraConfig(**cfg_kwargs))
 
 
 def selected_activation_loss(acts: torch.Tensor, mask: torch.Tensor, feature_ids: list[int], lambda_strength: float):
