@@ -5,4 +5,7 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 python -m method.crisp_repro.run_crisp --steps 0 --output-dir outputs/original_pythia_hp "$@"
-bash scripts/evaluate.sh outputs/original_pythia_hp --score-methods original
+python -m eval.evaluate_crisp_outputs \
+  --input-dir outputs/original_pythia_hp \
+  --scores-path scoring/baseline_scores.json \
+  --score-methods original

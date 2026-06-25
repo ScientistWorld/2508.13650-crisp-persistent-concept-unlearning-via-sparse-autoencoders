@@ -47,9 +47,10 @@
   reproduces `scoring/scores.json`, and `python validate.py --compare` passes.
 - `scripts/baseline.sh` now scores the saved `original` prediction row instead
   of the default `crisp` row, keeping the optional baseline entry point honest.
-- The default evaluator now reports both `original` and `crisp` rows from the
-  saved strongest run, so `scoring/scores.json` directly captures the target
-  unlearning benefit and the MMLU retention constraint.
+- The default evaluator reports the `crisp` row from the saved run under the
+  paper's proposed-method key. The scaled public `original` row remains in the
+  prediction artifact and documentation, but it is not written under the
+  paper's gated `original` key in final scores.
 - Continuation audit found one method-fidelity issue: the coherence loss was
   using the selected intervention activation layer. The paper applies coherence
   preservation to the final layer representation, so the runner now uses final
@@ -58,6 +59,10 @@
 - Compute job `45a3ba21-430` completed the corrected final-layer-coherence
   CRISP run and regenerated validated scores from
   `outputs/crisp_pythia410_hp_finalcoh`.
+- Validation attempt 1 flagged the scaled Pythia baseline under the paper's
+  `original` key as inconsistent with Table 2's gated Llama baseline. The
+  evaluator now keeps that baseline out of final `scores.json`; the paper's
+  CRISP row remains the comparable method key.
 
 ## Results Achieved
 

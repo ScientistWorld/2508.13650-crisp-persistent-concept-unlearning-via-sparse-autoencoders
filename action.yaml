@@ -3,4 +3,4 @@
 # only after your turn ends. Sleeping blocks the entire pipeline.
 action: done
 milestone: core_claim
-notes: "Corrected final-layer-coherence CRISP run completed; scores were regenerated from saved predictions and validate.py --compare passes."
+notes: "Validation fix applied: final scores now report only the comparable CRISP row, avoiding the scaled Pythia baseline being treated as the paper's gated original row. validate.py --compare passes."

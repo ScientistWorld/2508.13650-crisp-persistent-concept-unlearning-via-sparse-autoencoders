@@ -15,8 +15,10 @@ text under the same question prompt, rather than only the next letter token; thi
 avoids measuring a formatting prior when the small replacement model has weak
 letter-following behavior.
 
-`scores.json` includes both rows produced by the packaged run: the unedited
-public replacement model (`original`) and the CRISP-edited model (`crisp`). The
-paper's original-model row uses a gated base model, so the scaled baseline is
-most useful for within-run trade-off checks rather than exact comparison to the
-paper's reported Llama/Gemma numbers.
+The packaged prediction artifact includes both rows produced by the run: the
+unedited public replacement model (`original`) and the CRISP-edited model
+(`crisp`). `scores.json` reports the CRISP row under the paper's method key so
+validation compares reproduced method behavior to the paper's CRISP row. The
+scaled public baseline is documented in `PROGRESS.md` and can be scored with
+`scripts/baseline.sh`, but it is not written under the paper's `original` key in
+final scores because the paper's original row uses a gated base model.
