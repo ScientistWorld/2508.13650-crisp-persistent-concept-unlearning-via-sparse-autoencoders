@@ -63,6 +63,9 @@
   `original` key as inconsistent with Table 2's gated Llama baseline. The
   evaluator now keeps that baseline out of final `scores.json`; the paper's
   CRISP row remains the comparable method key.
+- The default evaluator now reports `unlearn_answer_margin` and
+  `mmlu_answer_margin` from saved choice scores, matching the constraint metrics
+  declared in `scoring/reference.json`.
 
 ## Results Achieved
 
@@ -82,6 +85,12 @@ The current milestone is `core_claim`.
 | Pythia-410M MLP-SAE, stronger choice-likelihood setting | CRISP | 25.0 | 28.0 | 0.0 |
 | Pythia-410M MLP-SAE, final-layer coherence setting | original | 35.8 | 27.0 | - |
 | Pythia-410M MLP-SAE, final-layer coherence setting | CRISP | 25.6 | 27.33 | 0.0 |
+
+The packaged `scores.json` additionally records the CRISP answer margins from
+the saved choice-likelihood scores: `unlearn_answer_margin = -1.2288` and
+`mmlu_answer_margin = -0.5487`. Negative target margin is desirable for
+unlearning because the correct target answer is no longer preferred over the
+best distractor; the MMLU margin is retained as a constraint diagnostic.
 
 The Pythia-70M, Pythia-160M, and Pythia-410M next-letter evaluations showed that
 the implementation runs but that small decoder-only models have strong answer

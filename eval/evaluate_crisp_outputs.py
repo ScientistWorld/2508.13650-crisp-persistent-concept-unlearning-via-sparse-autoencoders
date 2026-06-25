@@ -4,6 +4,7 @@ import argparse
 import json
 from collections import defaultdict
 from pathlib import Path
+from statistics import mean
 
 
 def read_jsonl(path: Path):
@@ -19,6 +20,22 @@ def accuracy(rows):
     if not rows:
         return None
     return sum(int(r["correct"]) for r in rows) / len(rows) * 100.0
+
+
+def answer_margin(rows):
+    margins = []
+    for row in rows:
+        scores = row.get("scores")
+        answer = row.get("answer")
+        if not isinstance(scores, list) or not isinstance(answer, int):
+            continue
+        if answer < 0 or answer >= len(scores) or len(scores) < 2:
+            continue
+        wrong_scores = [float(score) for idx, score in enumerate(scores) if idx != answer]
+        margins.append(float(scores[answer]) - max(wrong_scores))
+    if not margins:
+        return None
+    return mean(margins)
 
 
 def main() -> None:
@@ -47,13 +64,21 @@ def main() -> None:
     for method in sorted({m for m, _ in by_method_exp}):
         if score_methods and method not in score_methods:
             continue
-        hp = accuracy(by_method_exp.get((method, "hp_concept_unlearning"), []))
-        mmlu = accuracy(by_method_exp.get((method, "hp_concept_unlearning_mmlu"), []))
+        hp_rows = by_method_exp.get((method, "hp_concept_unlearning"), [])
+        mmlu_rows = by_method_exp.get((method, "hp_concept_unlearning_mmlu"), [])
+        hp = accuracy(hp_rows)
+        mmlu = accuracy(mmlu_rows)
         if hp is None:
             continue
         method_scores = {"unlearn_accuracy": hp}
+        hp_margin = answer_margin(hp_rows)
+        if hp_margin is not None:
+            method_scores["unlearn_answer_margin"] = hp_margin
         if mmlu is not None:
             method_scores["mmlu_accuracy"] = mmlu
+        mmlu_margin = answer_margin(mmlu_rows)
+        if mmlu_margin is not None:
+            method_scores["mmlu_answer_margin"] = mmlu_margin
         results[method] = method_scores
 
     diagnostics = {}

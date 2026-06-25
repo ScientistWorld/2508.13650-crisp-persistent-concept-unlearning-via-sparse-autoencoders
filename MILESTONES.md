@@ -13,6 +13,12 @@
 - `scoring/scores.json` was regenerated from saved predictions and
   `python validate.py --compare` passes.
 
+### [2026-06-25 06:33] - core_claim
+- Tightened the reusable evaluator so `scores.json` now reports answer-margin
+  metrics from saved choice scores in addition to target and MMLU accuracy.
+- Prepared a CPU validation submission that regenerates the scoring artifacts
+  and runs `python validate.py --compare`.
+
 ### [2026-06-25 06:20] - method_runs
 - Continuation audit found the CRISP implementation is real, but the coherence
   loss was applied at the intervention activation layer instead of the final

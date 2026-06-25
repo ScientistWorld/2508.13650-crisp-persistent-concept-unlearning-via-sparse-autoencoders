@@ -1,5 +1,5 @@
-action: done
+action: submit
 milestone: core_claim
 gpus: 0
-test: false
-notes: "Packaging audit complete: download.sh has public executable fetches, paths align with data/downloads, and validate.py passes."
+test: true
+notes: "CPU validation job: regenerate scores including answer margins, train/test split scores, and run validate.py --compare."

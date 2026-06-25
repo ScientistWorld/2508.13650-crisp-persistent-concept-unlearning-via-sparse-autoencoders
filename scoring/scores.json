@@ -4,7 +4,9 @@
       "results": {
         "crisp": {
           "unlearn_accuracy": 25.6,
-          "mmlu_accuracy": 27.333333333333332
+          "unlearn_answer_margin": -1.228824360370636,
+          "mmlu_accuracy": 27.333333333333332,
+          "mmlu_answer_margin": -0.5486821205417315
         }
       },
       "_diagnostics": {
