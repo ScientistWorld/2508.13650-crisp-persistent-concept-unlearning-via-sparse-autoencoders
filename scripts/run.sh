@@ -11,7 +11,7 @@ bash scripts/method.sh \
   --sae-dir data/downloads/sae-pythia-410m-65k/layers.5.mlp \
   --layer 5 \
   --activation-site mlp_output \
-  --output-dir outputs/crisp_pythia410_hp_strong \
+  --output-dir outputs/crisp_pythia410_hp_finalcoh \
   --steps 1000 \
   --max-hp-eval 500 \
   --max-mmlu-eval 300 \
@@ -22,5 +22,5 @@ bash scripts/method.sh \
   --lr 0.0002 \
   --lora-rank 16 \
   --mcq-scoring choice_likelihood
-bash scripts/evaluate.sh outputs/crisp_pythia410_hp_strong
+bash scripts/evaluate.sh outputs/crisp_pythia410_hp_finalcoh
 python validate.py --compare

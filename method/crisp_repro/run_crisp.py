@@ -101,6 +101,11 @@ def residual_layer_hidden(model, batch: dict[str, torch.Tensor], layer: int) -> 
     return out.hidden_states[layer + 1]
 
 
+def final_residual_hidden(model, batch: dict[str, torch.Tensor]) -> torch.Tensor:
+    out = model(**batch, output_hidden_states=True, use_cache=False)
+    return out.hidden_states[-1]
+
+
 def activation_stats(model, sae, tokenizer, texts, cfg: RunConfig, device):
     sums = None
     counts = None
@@ -194,11 +199,11 @@ def train_crisp(base_model, sae, tokenizer, concept_data, features, cfg: RunConf
         with torch.no_grad():
             with model.disable_adapter():
                 r_ref = layer_activation(model, r_batch, cfg).detach()
-                c_ref = layer_activation(model, c_batch, cfg).detach()
+                c_ref = final_residual_hidden(model, c_batch).detach()
 
         t_hidden = layer_activation(model, t_batch, cfg)
         r_hidden = layer_activation(model, r_batch, cfg)
-        c_hidden = layer_activation(model, c_batch, cfg)
+        c_hidden = final_residual_hidden(model, c_batch)
         t_acts = sae(t_hidden)
 
         unlearn = selected_activation_loss(t_acts, t_batch["attention_mask"].bool(), features, cfg.lambda_strength)

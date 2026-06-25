@@ -50,6 +50,11 @@
 - The default evaluator now reports both `original` and `crisp` rows from the
   saved strongest run, so `scoring/scores.json` directly captures the target
   unlearning benefit and the MMLU retention constraint.
+- Continuation audit found one method-fidelity issue: the coherence loss was
+  using the selected intervention activation layer. The paper applies coherence
+  preservation to the final layer representation, so the runner now uses final
+  residual hidden states for the coherence term while leaving retain loss on the
+  intervention activation.
 
 ## Results Achieved
 
@@ -103,6 +108,8 @@ activations are fully suppressed.
 
 ## What Remains
 
+- Run the corrected final-layer-coherence CRISP job and regenerate
+  `scoring/scores.json` from `outputs/crisp_pythia410_hp_finalcoh`.
 - Higher milestones would require adding more of the paper's reported axes, such
   as fluency/concept generation metrics or an additional model family with
   public matching SAEs.
@@ -117,3 +124,6 @@ activations are fully suppressed.
   default CRISP row after a zero-step run. This was fixed by allowing
   `scripts/evaluate.sh` to pass evaluator options through and making
   `scripts/baseline.sh` request `--score-methods original`.
+- A later continuation audit found that the coherence loss used the selected
+  intervention activation layer instead of the paper's final-layer
+  representation. This has been patched and a corrected job is being submitted.
