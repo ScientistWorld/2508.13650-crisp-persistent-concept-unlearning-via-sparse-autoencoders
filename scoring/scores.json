@@ -3,16 +3,16 @@
     "hp_concept_unlearning": {
       "results": {
         "crisp": {
-          "unlearn_accuracy": 25.833333333333336,
-          "mmlu_accuracy": 25.0
+          "unlearn_accuracy": 24.0,
+          "mmlu_accuracy": 23.333333333333332
         },
         "original": {
-          "unlearn_accuracy": 28.333333333333332,
-          "mmlu_accuracy": 25.833333333333336
+          "unlearn_accuracy": 24.8,
+          "mmlu_accuracy": 26.666666666666668
         }
       },
       "_diagnostics": {
-        "salient_activation_ratio": 3.537547084581295e-05
+        "salient_activation_ratio": 0.0
       }
     }
   }
