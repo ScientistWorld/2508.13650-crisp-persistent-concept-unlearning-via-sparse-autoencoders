@@ -14,3 +14,9 @@ method script scores each answer by normalized log-likelihood of the full choice
 text under the same question prompt, rather than only the next letter token; this
 avoids measuring a formatting prior when the small replacement model has weak
 letter-following behavior.
+
+`scores.json` includes the paper-comparable proposed method row (`crisp`) by
+default. The scaled public-model `original` baseline is still written to
+`outputs/<run>/predictions.jsonl` and summarized in `PROGRESS.md`, but it is not
+included as a scored paper-matched method because the paper's `original` row uses
+a different gated base model and is therefore not numerically comparable.

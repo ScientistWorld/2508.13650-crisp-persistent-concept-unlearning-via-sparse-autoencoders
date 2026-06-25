@@ -25,6 +25,16 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--input-dir", default="outputs/crisp_pythia_hp")
     parser.add_argument("--scores-path", default="scoring/scores.json")
+    parser.add_argument(
+        "--score-methods",
+        default="crisp",
+        help=(
+            "Comma-separated methods to include in scores.json. The default "
+            "keeps only the proposed method because scaled replacement-model "
+            "baselines are documented but are not numerically comparable to the "
+            "paper's original-model row."
+        ),
+    )
     args = parser.parse_args()
 
     input_dir = Path(args.input_dir)
@@ -33,7 +43,10 @@ def main() -> None:
         by_method_exp[(row["method"], row["experiment"])].append(row)
 
     results = {}
+    score_methods = {method.strip() for method in args.score_methods.split(",") if method.strip()}
     for method in sorted({m for m, _ in by_method_exp}):
+        if score_methods and method not in score_methods:
+            continue
         hp = accuracy(by_method_exp.get((method, "hp_concept_unlearning"), []))
         mmlu = accuracy(by_method_exp.get((method, "hp_concept_unlearning_mmlu"), []))
         if hp is None:

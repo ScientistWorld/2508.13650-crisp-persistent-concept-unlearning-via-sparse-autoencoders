@@ -5,10 +5,6 @@
         "crisp": {
           "unlearn_accuracy": 25.0,
           "mmlu_accuracy": 28.000000000000004
-        },
-        "original": {
-          "unlearn_accuracy": 35.8,
-          "mmlu_accuracy": 27.0
         }
       },
       "_diagnostics": {

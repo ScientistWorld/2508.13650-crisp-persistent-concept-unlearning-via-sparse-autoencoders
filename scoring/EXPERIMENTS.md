@@ -9,4 +9,5 @@ ability. This experiment is method-agnostic and scores only saved prediction
 artifacts. Predictions are evaluated as four-way multiple-choice accuracy; the
 packaged runner scores answer choices by their normalized text likelihood so the
 metric reflects knowledge of the answer options rather than a prior over option
-letters.
+letters. `scores.json` reports the paper-comparable proposed-method row; scaled
+baseline rows are retained in the raw prediction artifacts and progress notes.
