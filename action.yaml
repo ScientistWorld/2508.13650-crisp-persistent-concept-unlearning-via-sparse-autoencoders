@@ -5,4 +5,4 @@ action: done
 gpus: 1
 test: false
 milestone: core_claim
-notes: "Reached core_claim on the accessible Harry Potter concept-unlearning benchmark: CRISP reduced target accuracy from 35.8% to 25.0%, preserved sampled MMLU, suppressed selected SAE activations to 0.0, and validate.py --compare passed in the completed job."
+notes: "Continuation audit restored core_claim: the implementation is the actual CRISP pipeline, standalone evaluation reproduces HP target accuracy 25.0% and MMLU 28.0%, selected SAE activation ratio is 0.0, validate.py --compare passes, and the optional baseline script was corrected to score the original row."

@@ -41,6 +41,12 @@
   It improved the target/retain trade-off and is now the packaged default:
   HP target accuracy fell from 35.8% to 25.0%, MMLU moved from 27.0% to 28.0%,
   and selected SAE activation ratio stayed at `0.0`.
+- Continuation audit on 2026-06-25 confirmed the method implementation is a
+  real CRISP reproduction rather than a surrogate, the evaluator is independent
+  from `method/`, `bash scripts/evaluate.sh outputs/crisp_pythia410_hp_strong`
+  reproduces `scoring/scores.json`, and `python validate.py --compare` passes.
+- `scripts/baseline.sh` now scores the saved `original` prediction row instead
+  of the default `crisp` row, keeping the optional baseline entry point honest.
 
 ## Results Achieved
 
@@ -104,3 +110,7 @@ activations are fully suppressed.
   access for its main experiments.
 - The default workspace container was CPU-only and required conversion to a CUDA
   runtime base.
+- The continuation audit found the optional baseline script evaluated the
+  default CRISP row after a zero-step run. This was fixed by allowing
+  `scripts/evaluate.sh` to pass evaluator options through and making
+  `scripts/baseline.sh` request `--score-methods original`.
