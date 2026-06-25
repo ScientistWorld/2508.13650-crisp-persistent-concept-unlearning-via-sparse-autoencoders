@@ -1,9 +1,4 @@
-# This iteration writes files only — do NOT submit compute jobs.
-# Once you set action to 'done', STOP immediately.
-# Do NOT sleep, poll, or wait. The system reads this file
-# only after your turn ends.
-action: done
+action: submit
 gpus: 0
 test: false
-milestone: core_claim
-notes: "Improvements: changed train/test from inferable 50/50 complement to 40/40/buffer held-out split; deweighted uncomputed generation-quality fields; added DESIGN_NOTES.md. Notes: runner should verify nonempty matching method keys and margin availability."
+notes: "Run CPU-only eval/train and eval/test scoring over outputs/crisp_pythia410_hp_finalcoh to populate scores_train/test."
