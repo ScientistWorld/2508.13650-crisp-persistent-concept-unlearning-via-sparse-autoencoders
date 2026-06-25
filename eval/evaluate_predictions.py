@@ -44,10 +44,11 @@ def main() -> None:
     parser.add_argument("--scores-path", default="scoring/scores.json")
     parser.add_argument(
         "--score-methods",
-        default="",
+        default="crisp",
         help=(
-            "Comma-separated methods to include in scores.json. Empty means "
-            "score every method found in predictions.jsonl."
+            "Comma-separated methods to include in scores.json. The packaged "
+            "default scores the reproduced method row only; use an explicit "
+            "method list for other prediction artifacts."
         ),
     )
     args = parser.parse_args()

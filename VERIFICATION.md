@@ -23,6 +23,9 @@ cleanup before the workspace was ready as a reusable gym.
   external mounts (`README.md`, `manifest.json`, and `trajectory/`). They could
   not be modified from this container, so they were left out of the benchmark
   changes.
+- Minor: an initial final-verification pass wrote the scaled public baseline
+  under the paper's `original` key in `scores*.json`, which failed the stricter
+  paper-consistency check.
 
 No critical scoring issue was found. No wall-clock metric is scored, evaluation
 reads saved method artifacts, and the train/test split artifacts are complete.
@@ -37,6 +40,10 @@ reads saved method artifacts, and the train/test split artifacts are complete.
   `scripts/baseline.sh`, and kept evaluation independent from `method/`.
 - Removed method-specific diagnostics from the top-level, train, and test score
   outputs so future methods are judged only on reusable artifact metrics.
+- Kept replacement-baseline rows out of the official score files so no scaled
+  public baseline is written under the paper's gated `original` key.
+- Regenerated the official score artifacts after that change and confirmed the
+  stricter validator passes.
 - Regenerated `scoring/scores.json`, `scoring/scores_train.json`, and
   `scoring/scores_test.json` from the saved prediction artifact.
 - Verified all URLs in `scripts/download.sh` with `curl -I -L --fail`; every
@@ -47,9 +54,9 @@ reads saved method artifacts, and the train/test split artifacts are complete.
 ## Final Judgment
 
 This workspace is ready for gym use. Improve-mode agents can compare against
-the packaged scaled baseline and reproduced method, and from-scratch agents can
-use the method-agnostic problem statement, data, and evaluator without depending
-on the reproduced implementation.
+the packaged reproduced method and optional baseline script, and from-scratch
+agents can use the method-agnostic problem statement, data, and evaluator
+without depending on the reproduced implementation.
 
 - Milestone: core_claim
 - Ready for gym use: yes

@@ -4,6 +4,13 @@
 
 ## Progress Log
 
+### [2026-06-25 06:52] - core_claim
+- Fixed final validation failure by keeping the scaled public `original`
+  baseline out of the official score files; those paper-keyed scores now report
+  only the reproduced `crisp` row.
+- Regenerated `scores.json`, `scores_train.json`, and `scores_test.json`.
+- `python validate.py --compare` passes with paper-consistency checks enabled.
+
 ### [2026-06-25 06:45] - core_claim
 - Final verification passed `python validate.py --compare`.
 - `scripts/download.sh` URLs were checked with `curl -I -L` and all returned
