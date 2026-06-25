@@ -16,5 +16,3 @@
 
 ## Stop Justification
 - Completed at milestone `core_claim`.
-- Continuation audit restored `core_claim` after independently checking implementation integrity, evaluator honesty, deliverable completeness, and standalone validation.
-- Higher milestones would require adding further paper axes such as WMDP Bio/Cyber, model-family replication, or generation fluency/concept scoring. The current environment is packaged and usable for the central persistent concept-unlearning claim on an accessible paper benchmark.
