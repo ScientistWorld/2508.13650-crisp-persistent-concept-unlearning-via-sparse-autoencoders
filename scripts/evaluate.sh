@@ -6,4 +6,4 @@ INPUT_DIR="${1:-outputs/crisp_pythia410_hp_finalcoh}"
 if [ "$#" -gt 0 ]; then
   shift
 fi
-python -m eval.evaluate_crisp_outputs --input-dir "$INPUT_DIR" --scores-path scoring/scores.json "$@"
+python -m eval.evaluate_predictions --input-dir "$INPUT_DIR" --scores-path scoring/scores.json "$@"

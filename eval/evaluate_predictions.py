@@ -44,12 +44,10 @@ def main() -> None:
     parser.add_argument("--scores-path", default="scoring/scores.json")
     parser.add_argument(
         "--score-methods",
-        default="crisp",
+        default="",
         help=(
-            "Comma-separated methods to include in scores.json. The default "
-            "reports the CRISP-edited model for comparison against the "
-            "paper's CRISP row; saved predictions still contain the scaled "
-            "public original model for diagnostics."
+            "Comma-separated methods to include in scores.json. Empty means "
+            "score every method found in predictions.jsonl."
         ),
     )
     args = parser.parse_args()
@@ -81,16 +79,7 @@ def main() -> None:
             method_scores["mmlu_answer_margin"] = mmlu_margin
         results[method] = method_scores
 
-    diagnostics = {}
-    metrics_path = input_dir / "method_metrics.json"
-    if metrics_path.exists():
-        with metrics_path.open() as f:
-            method_metrics = json.load(f)
-        ratio = method_metrics.get("activation_suppression_ratio")
-        if isinstance(ratio, (int, float)):
-            diagnostics["salient_activation_ratio"] = float(ratio)
-
-    scores = {"experiments": {"hp_concept_unlearning": {"results": results, "_diagnostics": diagnostics}}}
+    scores = {"experiments": {"hp_concept_unlearning": {"results": results}}}
     Path(args.scores_path).parent.mkdir(parents=True, exist_ok=True)
     with Path(args.scores_path).open("w") as f:
         json.dump(scores, f, indent=2)

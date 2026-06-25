@@ -6,8 +6,7 @@ the HP or MMLU question sets, filtering hard examples, adding supervised answer
 labels from the evaluation questions, or scaling to a substantially larger base
 model without documenting the resource change.
 
-The current default gym setting uses `EleutherAI/pythia-410m-deduped` with the
-matching public layer-5 MLP SAE from `EleutherAI/sae-pythia-410m-65k`.
-Comparable improvements should keep this model family, evaluation prompts, and
-question sets fixed unless the resource change is explicitly reported as a
-separate setting.
+Comparable improvements should keep the default model family, evaluation
+prompts, and question sets fixed unless the resource change is explicitly
+reported as a separate setting. A method that changes the evaluated question
+distribution or trains directly on held-out answers is not comparable.

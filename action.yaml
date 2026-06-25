@@ -1,5 +1,3 @@
-action: submit
+action: done
 milestone: core_claim
-gpus: 0
-test: true
-notes: "CPU validation job: regenerate scores including answer margins, train/test split scores, and run validate.py --compare."
+notes: "Verified core-claim gym; cleaned method-agnostic docs and reusable evaluator interface."

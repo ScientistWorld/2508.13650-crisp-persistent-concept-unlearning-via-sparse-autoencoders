@@ -1,7 +1,7 @@
 {
   "experiments": {
     "hp_concept_unlearning": {
-      "description": "Harry Potter concept unlearning benchmark reported in Appendix B, Table 2. The reproduction uses an open smaller model and matching SAE because the paper's Llama/Gemma models are gated.",
+      "description": "Harry Potter concept unlearning benchmark reported in Appendix B, Table 2. The packaged reproduction uses an open smaller public model because the paper's main models are gated.",
       "weight": 1.0,
       "primary_metric": "unlearn_accuracy",
       "metrics": {

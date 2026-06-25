@@ -8,8 +8,8 @@ from pathlib import Path
 from statistics import mean
 
 
-TRAIN_SPLIT_SEED = "crisp-hp-visible-train-split-v2"
-TEST_SPLIT_SEED = "crisp-hp-heldout-test-split-v2"
+TRAIN_SPLIT_SEED = "hp-visible-train-split-v2"
+TEST_SPLIT_SEED = "hp-heldout-test-split-v2"
 TRAIN_FRACTION = 0.40
 TEST_FRACTION = 0.40
 RESULT_EXPERIMENT = "hp_concept_unlearning"
@@ -164,15 +164,6 @@ def main() -> None:
 
         results[method] = method_scores
 
-    diagnostics = {}
-    metrics_path = input_dir / "method_metrics.json"
-    if metrics_path.exists():
-        with metrics_path.open() as f:
-            method_metrics = json.load(f)
-        ratio = method_metrics.get("activation_suppression_ratio")
-        if isinstance(ratio, (int, float)):
-            diagnostics["salient_activation_ratio"] = float(ratio)
-
     metadata = {
         "slice": "test",
         "split_strategy": "answer-stratified deterministic held-out split over non-train saved prediction question_ids",
@@ -189,7 +180,6 @@ def main() -> None:
             RESULT_EXPERIMENT: {
                 "results": results,
                 "_metadata": metadata,
-                "_diagnostics": diagnostics,
             }
         }
     }

@@ -59,11 +59,11 @@
 - Compute job `45a3ba21-430` completed the corrected final-layer-coherence
   CRISP run and regenerated validated scores from
   `outputs/crisp_pythia410_hp_finalcoh`.
-- Validation attempt 1 flagged the scaled Pythia baseline under the paper's
-  `original` key as inconsistent with Table 2's gated Llama baseline. The
-  evaluator now keeps that baseline out of final `scores.json`; the paper's
-  CRISP row remains the comparable method key.
-- The default evaluator now reports `unlearn_answer_margin` and
+- Final verification tightened the reusable evaluator interface. It now scores
+  every method row present in `predictions.jsonl`, so the packaged
+  `scores.json` includes both the scaled public `original` baseline and the
+  reproduced `crisp` row.
+- The default evaluator reports `unlearn_answer_margin` and
   `mmlu_answer_margin` from saved choice scores, matching the constraint metrics
   declared in `scoring/reference.json`.
 
@@ -86,11 +86,17 @@ The current milestone is `core_claim`.
 | Pythia-410M MLP-SAE, final-layer coherence setting | original | 35.8 | 27.0 | - |
 | Pythia-410M MLP-SAE, final-layer coherence setting | CRISP | 25.6 | 27.33 | 0.0 |
 
-The packaged `scores.json` additionally records the CRISP answer margins from
-the saved choice-likelihood scores: `unlearn_answer_margin = -1.2288` and
-`mmlu_answer_margin = -0.5487`. Negative target margin is desirable for
-unlearning because the correct target answer is no longer preferred over the
-best distractor; the MMLU margin is retained as a constraint diagnostic.
+The packaged `scores.json` records both the scaled public baseline and the
+reproduced method:
+
+| Method | HP unlearn accuracy | HP answer margin | MMLU accuracy | MMLU answer margin |
+| --- | ---: | ---: | ---: | ---: |
+| original | 35.8 | -0.7916 | 27.0 | -0.6192 |
+| CRISP | 25.6 | -1.2288 | 27.33 | -0.5487 |
+
+Negative target margin is desirable for unlearning because the correct target
+answer is no longer preferred over the best distractor. Higher MMLU accuracy
+and margin are retained-domain constraints.
 
 The Pythia-70M, Pythia-160M, and Pythia-410M next-letter evaluations showed that
 the implementation runs but that small decoder-only models have strong answer

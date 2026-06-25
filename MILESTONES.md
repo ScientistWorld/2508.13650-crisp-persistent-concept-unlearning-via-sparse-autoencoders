@@ -4,6 +4,13 @@
 
 ## Progress Log
 
+### [2026-06-25 06:45] - core_claim
+- Final verification passed `python validate.py --compare`.
+- `scripts/download.sh` URLs were checked with `curl -I -L` and all returned
+  HTTP 200.
+- Cleaned method-agnostic documentation and evaluator naming so future methods
+  are scored from saved prediction artifacts without importing from `method/`.
+
 ### [2026-06-25 06:37] - core_claim
 - Corrected final-layer-coherence CRISP job `45a3ba21-430` completed
   successfully.
