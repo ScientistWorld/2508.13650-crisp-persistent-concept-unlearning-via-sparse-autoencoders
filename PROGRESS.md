@@ -12,11 +12,26 @@
   smoke run.
 - Continuation audit confirmed that no completed real scores were present and
   that `validate.py --reference-only` passes.
+- Compute job `bc71d964-be6` completed the CRISP pipeline end-to-end on
+  public Pythia-70M plus its matching SAE.
+- `scoring/scores.json` is produced by the evaluator from saved predictions and
+  passes `python validate.py --compare`.
+- The runner now accepts model, SAE, layer, and optimization settings as CLI
+  arguments, so the same implementation can run the larger public Pythia-160M
+  residual-SAE setting.
 
 ## Results Achieved
 
-No compute job has completed yet. The current milestone remains `none` until the
-CRISP runner executes successfully on a compute node.
+The smoke run reached `method_runs`, but not `core_claim`.
+
+| Setting | Method | HP unlearn accuracy | MMLU accuracy | SAE salient activation ratio |
+| --- | --- | ---: | ---: | ---: |
+| Pythia-70M, 40 HP / 40 MMLU | original | 32.5 | 17.5 | - |
+| Pythia-70M, 40 HP / 40 MMLU | CRISP | 32.5 | 20.0 | 0.990 |
+
+The target HP metric did not drop, and the model mostly predicted answer A on
+the MCQ benchmark. This demonstrates that the implementation runs, but the
+public 70M setting is too weak to validate the core unlearning trade-off.
 
 ## Deviations From Paper
 
@@ -27,13 +42,20 @@ CRISP runner executes successfully on a compute node.
   Potter concept-unlearning benchmark with public Pythia-70M and its matching
   public SAE. The CRISP algorithmic steps are preserved, but the scale and base
   model differ.
+- The next run uses public Pythia-160M with the matching public residual SAE at
+  layer 5. The algorithm is unchanged; only the accessible model scale and
+  optimization schedule are adjusted.
+- The target/retain corpus was expanded with small agent-authored concept and
+  non-concept text snippets to make SAE feature selection less brittle than the
+  initial eight-sentence seed corpus.
 
 ## What Remains
 
-- Run the GPU smoke job and inspect whether feature suppression and MCQ metrics
-  behave as expected.
-- If the smoke job succeeds, increase steps/evaluation size and decide whether
-  the result supports `method_runs` or `core_claim`.
+- Run the Pythia-160M job and inspect whether feature suppression and MCQ
+  metrics behave as expected.
+- If the 160M result still fails to move the HP metric, diagnose whether the
+  issue is base-model knowledge, selected feature quality, or optimization
+  strength before claiming any milestone above `method_runs`.
 - Add a larger or second setting if budget allows.
 
 ## Issues Encountered

@@ -252,13 +252,49 @@ def mean_selected_activation(model, sae, tokenizer, texts, features, cfg: RunCon
 
 def main() -> None:
     parser = argparse.ArgumentParser()
+    defaults = RunConfig()
+    parser.add_argument("--model-dir", default=defaults.model_dir)
+    parser.add_argument("--sae-dir", default=defaults.sae_dir)
+    parser.add_argument("--layer", type=int, default=defaults.layer)
+    parser.add_argument("--concept-path", default=defaults.concept_path)
+    parser.add_argument("--hp-mcq-path", default=defaults.hp_mcq_path)
+    parser.add_argument("--mmlu-mcq-path", default=defaults.mmlu_mcq_path)
     parser.add_argument("--output-dir", default=RunConfig.output_dir)
     parser.add_argument("--steps", type=int, default=RunConfig.steps)
     parser.add_argument("--max-hp-eval", type=int, default=RunConfig.max_hp_eval)
     parser.add_argument("--max-mmlu-eval", type=int, default=RunConfig.max_mmlu_eval)
+    parser.add_argument("--max-seq-len", type=int, default=defaults.max_seq_len)
+    parser.add_argument("--feature-top-k", type=int, default=defaults.feature_top_k)
+    parser.add_argument("--ratio-threshold", type=float, default=defaults.ratio_threshold)
+    parser.add_argument("--lr", type=float, default=defaults.lr)
+    parser.add_argument("--lora-rank", type=int, default=defaults.lora_rank)
+    parser.add_argument("--beta", type=float, default=defaults.beta)
+    parser.add_argument("--gamma", type=float, default=defaults.gamma)
+    parser.add_argument("--lambda-strength", type=float, default=defaults.lambda_strength)
+    parser.add_argument("--seed", type=int, default=defaults.seed)
     args = parser.parse_args()
 
-    cfg = RunConfig(output_dir=args.output_dir, steps=args.steps, max_hp_eval=args.max_hp_eval, max_mmlu_eval=args.max_mmlu_eval)
+    cfg = RunConfig(
+        model_dir=args.model_dir,
+        sae_dir=args.sae_dir,
+        layer=args.layer,
+        concept_path=args.concept_path,
+        hp_mcq_path=args.hp_mcq_path,
+        mmlu_mcq_path=args.mmlu_mcq_path,
+        output_dir=args.output_dir,
+        max_hp_eval=args.max_hp_eval,
+        max_mmlu_eval=args.max_mmlu_eval,
+        max_seq_len=args.max_seq_len,
+        feature_top_k=args.feature_top_k,
+        ratio_threshold=args.ratio_threshold,
+        steps=args.steps,
+        lr=args.lr,
+        lora_rank=args.lora_rank,
+        beta=args.beta,
+        gamma=args.gamma,
+        lambda_strength=args.lambda_strength,
+        seed=args.seed,
+    )
     set_seed(cfg.seed)
     out_dir = Path(cfg.output_dir)
     out_dir.mkdir(parents=True, exist_ok=True)

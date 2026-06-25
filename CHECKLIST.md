@@ -6,6 +6,7 @@
 - [x] Create method runner for the actual CRISP algorithm.
 - [x] Create method-agnostic evaluator and scoring reference.
 - [x] Download required public model and SAE resources.
-- [ ] Complete first compute job successfully.
-- [ ] Update `scoring/scores.json` from completed run.
-- [ ] Decide and record next milestone after job results.
+- [x] Complete first compute job successfully.
+- [x] Update `scoring/scores.json` from completed run.
+- [x] Decide and record next milestone after job results.
+- [ ] Run stronger 160M setting to test the core claim.

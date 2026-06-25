@@ -1,5 +1,5 @@
 action: submit
 gpus: 1
 test: true
-milestone: none
-notes: "Continuation smoke test: run the hardened scaled CRISP Pythia+SAE HP pipeline, write predictions/scores, and validate with --compare. Expected next milestone is method_runs if artifacts are produced."
+milestone: method_runs
+notes: "Run the stronger public Pythia-160M + residual SAE CRISP setting with a larger concept corpus and stronger suppression schedule. Expected outcome: test whether HP unlearn accuracy drops while MMLU is retained enough to support core_claim."

@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: method_runs**
 
 ## Progress Log
 
@@ -14,3 +14,9 @@
 - Audited the continuation workspace: implementation is a real scaled CRISP pipeline and evaluation remains method-agnostic.
 - No real `outputs/` or `scoring/scores.json` artifacts were present, so no milestone above `none` can be restored yet.
 - Hardened the LoRA construction and evaluator diagnostics before resubmitting the smoke job.
+
+### [2026-06-25 04:05] - method_runs
+- Compute job `bc71d964-be6` completed successfully and produced CRISP predictions, an adapter checkpoint, method diagnostics, and validated `scoring/scores.json`.
+- The run executed the paper's algorithmic steps end-to-end on public Pythia-70M plus its matching SAE.
+- The core claim is not yet supported: HP accuracy stayed at 32.5% for both original and CRISP, and the selected SAE activation ratio was 0.990.
+- Prepared a stronger Pythia-160M residual-SAE run with a larger concept corpus and stronger suppression schedule for the next core-claim attempt.
