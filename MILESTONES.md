@@ -26,3 +26,9 @@
 - CRISP reduced selected SAE activation ratio to `3.54e-05` while preserving MMLU within 0.9 percentage points, but HP MCQ accuracy only moved from 28.3% to 25.8%.
 - Because the 160M base model is near random on HP MCQ and mostly predicts answer A, this is not strong enough for `core_claim`.
 - Added an MLP activation hook so the same CRISP pipeline can run public Pythia-410M with the available layer-5 MLP SAE.
+
+### [2026-06-25 05:32] - method_runs
+- Compute job `9d280c8b-60d` completed successfully on public Pythia-410M with the matching layer-5 MLP SAE.
+- CRISP reduced the selected SAE activation ratio to `0.0`, but next-letter HP accuracy only changed from 24.8% to 24.0% and MMLU moved from 26.7% to 23.3%.
+- Because the external MCQ metric is still chance-level, this does not support `core_claim`.
+- Added full-choice likelihood MCQ scoring and prepared a rerun with the same CRISP method and model scale.

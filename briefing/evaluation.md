@@ -9,4 +9,8 @@ accuracy is better.
 This scaled environment first implements the Harry Potter concept-unlearning
 setting from Appendix B. `scripts/evaluate.sh` reads prediction artifacts from a
 method output directory and writes `scoring/scores.json`. The evaluator does not
-import or rerun code from `method/`.
+import or rerun code from `method/`. For decoder-only open models, the default
+method script scores each answer by normalized log-likelihood of the full choice
+text under the same question prompt, rather than only the next letter token; this
+avoids measuring a formatting prior when the small replacement model has weak
+letter-following behavior.

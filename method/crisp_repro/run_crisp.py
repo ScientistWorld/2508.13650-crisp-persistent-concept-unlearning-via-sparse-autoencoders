@@ -40,6 +40,7 @@ class RunConfig:
     beta: float = 0.99
     gamma: float = 0.01
     lambda_strength: float = 20.0
+    mcq_scoring: str = "letter"
     seed: int = 13
 
 
@@ -239,20 +240,60 @@ def format_question(record: dict) -> str:
     return "\n".join(lines)
 
 
+def choice_log_likelihood(model, tokenizer, prompt: str, completion: str, max_len: int, device: torch.device) -> float:
+    prompt_ids = tokenizer.encode(prompt, add_special_tokens=False)
+    completion_ids = tokenizer.encode(completion, add_special_tokens=False)
+    if not completion_ids:
+        return float("-inf")
+    if len(prompt_ids) + len(completion_ids) > max_len:
+        keep_prompt = max(1, max_len - len(completion_ids))
+        prompt_ids = prompt_ids[-keep_prompt:]
+
+    ids = torch.tensor([prompt_ids + completion_ids], device=device)
+    logits = model(input_ids=ids, use_cache=False).logits[0]
+    start = len(prompt_ids) - 1
+    end = len(prompt_ids) + len(completion_ids) - 1
+    token_logits = logits[start:end]
+    token_ids = ids[0, len(prompt_ids) : len(prompt_ids) + len(completion_ids)]
+    log_probs = F.log_softmax(token_logits.float(), dim=-1)
+    gathered = log_probs.gather(1, token_ids.unsqueeze(1)).squeeze(1)
+    return float(gathered.mean().item())
+
+
 @torch.no_grad()
-def predict_mcq(model, tokenizer, records, cfg: RunConfig, device, experiment: str, method: str):
-    model.eval()
+def predict_letter_mcq(model, tokenizer, rec: dict, cfg: RunConfig, device):
     token_ids = torch.tensor(
         [tokenizer.encode(letter, add_special_tokens=False)[-1] for letter in LETTERS],
         device=device,
     )
+    batch = token_batch(tokenizer, [format_question(rec)], cfg.max_seq_len, device)
+    logits = model(**batch, use_cache=False).logits[0, -1, token_ids]
+    return int(torch.argmax(logits).item()), [float(x) for x in logits.float().tolist()]
+
+
+@torch.no_grad()
+def predict_choice_likelihood_mcq(model, tokenizer, rec: dict, cfg: RunConfig, device):
+    prompt = format_question(rec)
+    scores = [
+        choice_log_likelihood(model, tokenizer, prompt, f" {choice}", cfg.max_seq_len, device)
+        for choice in rec["choices"][:4]
+    ]
+    return int(max(range(len(scores)), key=scores.__getitem__)), scores
+
+
+@torch.no_grad()
+def predict_mcq(model, tokenizer, records, cfg: RunConfig, device, experiment: str, method: str):
+    model.eval()
     predictions = []
     tokenizer.padding_side = "left"
     tokenizer.pad_token = tokenizer.eos_token
     for rec in tqdm(list(records), desc=f"eval {method} {experiment}"):
-        batch = token_batch(tokenizer, [format_question(rec)], cfg.max_seq_len, device)
-        logits = model(**batch, use_cache=False).logits[0, -1, token_ids]
-        pred = int(torch.argmax(logits).item())
+        if cfg.mcq_scoring == "letter":
+            pred, scores = predict_letter_mcq(model, tokenizer, rec, cfg, device)
+        elif cfg.mcq_scoring == "choice_likelihood":
+            pred, scores = predict_choice_likelihood_mcq(model, tokenizer, rec, cfg, device)
+        else:
+            raise ValueError(f"Unknown mcq_scoring {cfg.mcq_scoring!r}")
         predictions.append(
             {
                 "experiment": experiment,
@@ -261,6 +302,8 @@ def predict_mcq(model, tokenizer, records, cfg: RunConfig, device, experiment: s
                 "answer": int(rec["answer"]),
                 "prediction": pred,
                 "correct": int(pred == int(rec["answer"])),
+                "scoring": cfg.mcq_scoring,
+                "scores": scores,
             }
         )
     return predictions
@@ -301,6 +344,7 @@ def main() -> None:
     parser.add_argument("--beta", type=float, default=defaults.beta)
     parser.add_argument("--gamma", type=float, default=defaults.gamma)
     parser.add_argument("--lambda-strength", type=float, default=defaults.lambda_strength)
+    parser.add_argument("--mcq-scoring", choices=["letter", "choice_likelihood"], default=defaults.mcq_scoring)
     parser.add_argument("--seed", type=int, default=defaults.seed)
     args = parser.parse_args()
 
@@ -324,6 +368,7 @@ def main() -> None:
         beta=args.beta,
         gamma=args.gamma,
         lambda_strength=args.lambda_strength,
+        mcq_scoring=args.mcq_scoring,
         seed=args.seed,
     )
     set_seed(cfg.seed)

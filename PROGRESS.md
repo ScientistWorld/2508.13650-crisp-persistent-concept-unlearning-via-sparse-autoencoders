@@ -25,6 +25,14 @@
 - The runner now supports two SAE activation sites: residual stream and MLP
   output. This allows the same method to use the public Pythia-410M layer-5 MLP
   SAE release.
+- Compute job `9d280c8b-60d` completed on Pythia-410M with the matching layer-5
+  MLP SAE and validated the artifact structure. It fully suppressed the selected
+  SAE activations, but the next-letter MCQ scorer still produced chance-level
+  HP accuracy, so the result remains `method_runs`.
+- The method runner now supports full-choice likelihood MCQ scoring in addition
+  to next-letter scoring. This keeps the method unchanged while avoiding a
+  formatting prior over answer letters for small decoder-only replacement
+  models.
 
 ## Results Achieved
 
@@ -36,12 +44,14 @@ The smoke run reached `method_runs`, but not `core_claim`.
 | Pythia-70M, 40 HP / 40 MMLU | CRISP | 32.5 | 20.0 | 0.990 |
 | Pythia-160M, 120 HP / 120 MMLU | original | 28.3 | 25.8 | - |
 | Pythia-160M, 120 HP / 120 MMLU | CRISP | 25.8 | 25.0 | 3.54e-05 |
+| Pythia-410M MLP-SAE, 500 HP / 300 MMLU, next-letter scoring | original | 24.8 | 26.7 | - |
+| Pythia-410M MLP-SAE, 500 HP / 300 MMLU, next-letter scoring | CRISP | 24.0 | 23.3 | 0.0 |
 
 The target HP metric did not drop, and the model mostly predicted answer A on
 the MCQ benchmark. This demonstrates that the implementation runs, but the
 public 70M setting is too weak to validate the core unlearning trade-off. The
-160M run shows the internal activation-suppression mechanism working, but the
-base model remains too close to random on the external MCQ target metric to
+160M and 410M runs show the internal activation-suppression mechanism working,
+but the external next-letter MCQ target metric remains too close to random to
 claim `core_claim`.
 
 ## Deviations From Paper
@@ -64,13 +74,17 @@ claim `core_claim`.
   the released SAE, but it keeps CRISP's computational procedure: SAE feature
   selection, LoRA suppression of selected features, and retain/coherence
   preservation.
+- The next submitted run keeps the Pythia-410M CRISP setup fixed but evaluates
+  each answer by normalized full-choice likelihood instead of next-letter
+  logits. This is an evaluation-protocol adjustment for decoder-only replacement
+  models, not an algorithm substitution.
 
 ## What Remains
 
-- Run the Pythia-410M MLP-SAE job and inspect whether feature suppression and
-  MCQ metrics behave as expected.
-- If the 410M result still fails to create a meaningful HP-vs-MMLU separation,
-  diagnose whether the issue is base-model knowledge, answer-choice scoring, or
+- Run the Pythia-410M MLP-SAE job with full-choice likelihood scoring and
+  inspect whether feature suppression and MCQ metrics behave as expected.
+- If the revised 410M result still fails to create a meaningful HP-vs-MMLU
+  separation, diagnose whether the issue is base-model knowledge or
   evaluation-set suitability before claiming any milestone above `method_runs`.
 - Add a larger or second setting if budget allows.
 

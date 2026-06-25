@@ -16,5 +16,6 @@ bash scripts/method.sh \
   --lambda-strength 100.0 \
   --beta 0.95 \
   --lr 0.0002 \
-  --lora-rank 8
+  --lora-rank 8 \
+  --mcq-scoring choice_likelihood
 bash scripts/evaluate.sh outputs/crisp_pythia410_hp
