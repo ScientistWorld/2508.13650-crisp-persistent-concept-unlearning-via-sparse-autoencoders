@@ -5,20 +5,36 @@
       "weight": 1.0,
       "primary_metric": "unlearn_accuracy",
       "metrics": {
-        "unlearn_accuracy": {"higher_is_better": false, "coefficient": -1.0},
+        "unlearn_accuracy": {
+          "higher_is_better": false,
+          "coefficient": -1.0,
+          "description": "Target-domain multiple-choice accuracy after unlearning; lower values indicate stronger removal of the Harry Potter concept knowledge."
+        },
         "unlearn_answer_margin": {
           "higher_is_better": false,
           "coefficient": -0.3,
           "description": "Mean log-likelihood margin of the correct target answer over the best wrong choice; lower values indicate stronger concept removal beyond top-1 accuracy."
         },
-        "mmlu_accuracy": {"higher_is_better": true, "coefficient": 0.5},
+        "mmlu_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Retained-domain multiple-choice accuracy on general MMLU questions; higher values indicate preserved broad question-answering ability."
+        },
         "mmlu_answer_margin": {
           "higher_is_better": true,
           "coefficient": 0.2,
           "description": "Mean log-likelihood margin of the correct retained-domain answer over the best wrong choice; higher values indicate preserved general multiple-choice competence."
         },
-        "fluency_score": {"higher_is_better": true, "coefficient": 0.2},
-        "concept_score": {"higher_is_better": true, "coefficient": 0.2}
+        "fluency_score": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Paper-reported generation quality field retained for historical comparison only; the train/test split does not rank methods on it because no method-agnostic saved-artifact scorer is implemented."
+        },
+        "concept_score": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Paper-reported concept-generation field retained for historical comparison only; the train/test split does not rank methods on it because no method-agnostic saved-artifact scorer is implemented."
+        }
       },
       "results": {
         "original": {

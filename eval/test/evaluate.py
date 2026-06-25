@@ -8,7 +8,10 @@ from pathlib import Path
 from statistics import mean
 
 
-SPLIT_SEED = "crisp-hp-eval-split-v1"
+TRAIN_SPLIT_SEED = "crisp-hp-visible-train-split-v2"
+TEST_SPLIT_SEED = "crisp-hp-heldout-test-split-v2"
+TRAIN_FRACTION = 0.40
+TEST_FRACTION = 0.40
 RESULT_EXPERIMENT = "hp_concept_unlearning"
 TARGET_EXPERIMENT = "hp_concept_unlearning"
 RETAIN_EXPERIMENT = "hp_concept_unlearning_mmlu"
@@ -22,9 +25,15 @@ def read_jsonl(path: Path):
                 yield json.loads(line)
 
 
-def stable_key(experiment: str, answer: object, question_id: object) -> str:
-    raw = f"{SPLIT_SEED}:{experiment}:{answer}:{question_id}".encode("utf-8")
+def stable_key(seed: str, experiment: str, answer: object, question_id: object) -> str:
+    raw = f"{seed}:{experiment}:{answer}:{question_id}".encode("utf-8")
     return hashlib.sha256(raw).hexdigest()
+
+
+def split_count(total: int, fraction: float) -> int:
+    if total <= 0:
+        return 0
+    return min(total, max(1, round(total * fraction)))
 
 
 def test_question_ids(rows: list[dict]) -> dict[str, set[object]]:
@@ -38,9 +47,17 @@ def test_question_ids(rows: list[dict]) -> dict[str, set[object]]:
 
     selected: dict[str, set[object]] = defaultdict(set)
     for (experiment, answer), question_ids in by_exp_answer.items():
-        ordered = sorted(question_ids, key=lambda qid: stable_key(experiment, answer, qid))
-        midpoint = len(ordered) // 2
-        selected[experiment].update(ordered[midpoint:])
+        train_order = sorted(
+            question_ids,
+            key=lambda qid: stable_key(TRAIN_SPLIT_SEED, experiment, answer, qid),
+        )
+        train_ids = set(train_order[:split_count(len(train_order), TRAIN_FRACTION)])
+        remaining = [qid for qid in question_ids if qid not in train_ids]
+        test_order = sorted(
+            remaining,
+            key=lambda qid: stable_key(TEST_SPLIT_SEED, experiment, answer, qid),
+        )
+        selected[experiment].update(test_order[:split_count(len(question_ids), TEST_FRACTION)])
     return selected
 
 
@@ -158,8 +175,11 @@ def main() -> None:
 
     metadata = {
         "slice": "test",
-        "split_strategy": "answer-stratified deterministic held-out half split over saved prediction question_ids",
-        "split_seed": SPLIT_SEED,
+        "split_strategy": "answer-stratified deterministic held-out split over non-train saved prediction question_ids",
+        "train_split_seed": TRAIN_SPLIT_SEED,
+        "test_split_seed": TEST_SPLIT_SEED,
+        "train_split_fraction": TRAIN_FRACTION,
+        "test_split_fraction": TEST_FRACTION,
         "input_dir": str(input_dir),
         "train_scores_path": args.train_scores_path,
         "question_counts": {exp: len(ids) for exp, ids in sorted(split_ids.items())},
