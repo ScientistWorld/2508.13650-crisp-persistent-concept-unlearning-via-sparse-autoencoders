@@ -3,8 +3,8 @@
     "hp_concept_unlearning": {
       "results": {
         "crisp": {
-          "unlearn_accuracy": 25.0,
-          "mmlu_accuracy": 28.000000000000004
+          "unlearn_accuracy": 25.6,
+          "mmlu_accuracy": 27.333333333333332
         },
         "original": {
           "unlearn_accuracy": 35.8,
