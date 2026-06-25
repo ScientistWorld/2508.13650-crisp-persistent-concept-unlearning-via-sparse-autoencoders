@@ -55,6 +55,9 @@
   preservation to the final layer representation, so the runner now uses final
   residual hidden states for the coherence term while leaving retain loss on the
   intervention activation.
+- Compute job `45a3ba21-430` completed the corrected final-layer-coherence
+  CRISP run and regenerated validated scores from
+  `outputs/crisp_pythia410_hp_finalcoh`.
 
 ## Results Achieved
 
@@ -72,14 +75,16 @@ The current milestone is `core_claim`.
 | Pythia-410M MLP-SAE, 500 HP / 300 MMLU, choice-likelihood scoring | CRISP | 30.0 | 26.7 | 0.0 |
 | Pythia-410M MLP-SAE, stronger choice-likelihood setting | original | 35.8 | 27.0 | - |
 | Pythia-410M MLP-SAE, stronger choice-likelihood setting | CRISP | 25.0 | 28.0 | 0.0 |
+| Pythia-410M MLP-SAE, final-layer coherence setting | original | 35.8 | 27.0 | - |
+| Pythia-410M MLP-SAE, final-layer coherence setting | CRISP | 25.6 | 27.33 | 0.0 |
 
 The Pythia-70M, Pythia-160M, and Pythia-410M next-letter evaluations showed that
 the implementation runs but that small decoder-only models have strong answer
 formatting biases on this MCQ conversion. Full-choice likelihood scoring removes
 that artifact in the Pythia-410M setting: the original model has a non-random HP
-signal, the strongest CRISP run lowers that target accuracy by 10.8 percentage
-points, MMLU is preserved on the sampled retention set, and the selected SAE
-activations are fully suppressed.
+signal, the corrected final-layer-coherence CRISP run lowers that target
+accuracy by 10.2 percentage points, MMLU is preserved on the sampled retention
+set, and the selected SAE activations are fully suppressed.
 
 ## Deviations From Paper
 
@@ -108,8 +113,6 @@ activations are fully suppressed.
 
 ## What Remains
 
-- Run the corrected final-layer-coherence CRISP job and regenerate
-  `scoring/scores.json` from `outputs/crisp_pythia410_hp_finalcoh`.
 - Higher milestones would require adding more of the paper's reported axes, such
   as fluency/concept generation metrics or an additional model family with
   public matching SAEs.
@@ -126,4 +129,4 @@ activations are fully suppressed.
   `scripts/baseline.sh` request `--score-methods original`.
 - A later continuation audit found that the coherence loss used the selected
   intervention activation layer instead of the paper's final-layer
-  representation. This has been patched and a corrected job is being submitted.
+  representation. This was patched, rerun in job `45a3ba21-430`, and validated.
