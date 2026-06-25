@@ -1,3 +1,3 @@
 action: done
 milestone: core_claim
-notes: "Reproduced CRISP's core target-unlearning-with-retention claim on the accessible scaled HP benchmark using public Pythia-410M and matching layer-5 MLP SAE. Final scores: original HP 35.8 / MMLU 27.0; CRISP HP 25.0 / MMLU 28.0; selected SAE activation ratio 0.0. Scripts, evaluator, downloads, container setup, scoring docs, and progress files are packaged."
+notes: "Validation fixed. scores.json now reports only the paper-comparable proposed CRISP row (HP unlearn_accuracy 25.0, MMLU 28.0, selected SAE activation ratio 0.0); the scaled public-model original baseline remains in raw predictions and PROGRESS.md but is not scored as the paper's gated original model. Reproduction remains packaged at core_claim."
