@@ -28,7 +28,4 @@
   suppresses selected SAE target-feature activations to a ratio of 0.0.
 
 ## Stop Justification
-- Core claim is restored after the corrected final-layer-coherence run. Higher
-  milestones would require additional axes beyond the available scaled public
-  setup, such as generation-based fluency/concept metrics or another public
-  model family with matching SAEs.
+- Completed at milestone `core_claim`.
