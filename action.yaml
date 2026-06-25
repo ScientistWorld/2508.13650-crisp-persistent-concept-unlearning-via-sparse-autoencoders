@@ -1,5 +1,3 @@
-action: submit
-gpus: 1
-test: false
-milestone: method_runs
-notes: "Final verification found current code is newer than the saved scores; rerun corrected CRISP reproduction and validate regenerated artifacts."
+action: done
+milestone: core_claim
+notes: "Corrected CRISP rerun artifacts validate; official scores now reflect current code and the workspace is ready at core_claim."

@@ -1,8 +1,18 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
+
+### [2026-06-25 07:04] - core_claim
+- Corrected rerun job `359bc061-ed4` completed the current CRISP
+  implementation and regenerated `outputs/crisp_pythia410_hp_finalcoh`.
+- Official score files were regenerated with the paper-keyed `crisp` row:
+  HP target accuracy is 26.4%, MMLU accuracy is 25.33%, and selected SAE
+  activation ratio is 0.0.
+- Patched `scripts/reproduce.sh` and `scripts/run.sh` so official reproduction
+  scoring excludes the scaled public `original_public` replacement baseline
+  from `scores*.json`; `python validate.py --compare` now passes.
 
 ### [2026-06-25 06:56] - method_runs
 - Final verification found that the saved score artifacts validate, but they

@@ -7,12 +7,6 @@
           "unlearn_answer_margin": -1.2525270345211028,
           "mmlu_accuracy": 25.333333333333336,
           "mmlu_answer_margin": -0.6174049665530522
-        },
-        "original_public": {
-          "unlearn_accuracy": 35.8,
-          "unlearn_answer_margin": -0.7916333367228507,
-          "mmlu_accuracy": 27.0,
-          "mmlu_answer_margin": -0.6192019816239674
         }
       }
     }

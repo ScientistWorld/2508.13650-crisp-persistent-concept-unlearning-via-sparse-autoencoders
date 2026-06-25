@@ -71,14 +71,23 @@
   current code now uses authoritative labels from `data/`, exact top-k then
   ratio SAE feature selection, selected-activation averaging with zeros
   included, and the paper's `alpha * unlearn + beta * retain + gamma *
-  coherence` weighting. These corrected changes are pending a fresh compute
-  run, so the active milestone is temporarily `method_runs`.
+  coherence` weighting.
+- Compute job `359bc061-ed4` completed that corrected CRISP rerun and
+  regenerated `outputs/crisp_pythia410_hp_finalcoh`.
+- The official score files now include only the paper-keyed `crisp` row while
+  the scaled public `original_public` row remains available in
+  `predictions.jsonl` and `scoring/baseline_scores.json`. This keeps
+  `reference.json` paper-consistent while preserving a usable optional
+  replacement baseline.
+- `python validate.py --compare` passes after regenerating `scores.json`,
+  `scores_train.json`, and `scores_test.json` from the current code's saved
+  prediction artifact.
 
 ## Results Achieved
 
-The current milestone is `method_runs` pending a corrected compute rerun. The
-numbers below are from the previous completed run and are retained as historical
-evidence; they must be regenerated before restoring `core_claim`.
+The current milestone is `core_claim`. The latest corrected run implements the
+paper-equation feature selection and loss weighting and regenerates the
+official score artifacts from current saved predictions.
 
 | Setting | Method | HP unlearn accuracy | MMLU accuracy | SAE salient activation ratio |
 | --- | --- | ---: | ---: | ---: |
@@ -94,12 +103,14 @@ evidence; they must be regenerated before restoring `core_claim`.
 | Pythia-410M MLP-SAE, stronger choice-likelihood setting | CRISP | 25.0 | 28.0 | 0.0 |
 | Pythia-410M MLP-SAE, final-layer coherence setting | original | 35.8 | 27.0 | - |
 | Pythia-410M MLP-SAE, final-layer coherence setting | CRISP | 25.6 | 27.33 | 0.0 |
+| Pythia-410M MLP-SAE, corrected paper-equation setting | original_public | 35.8 | 27.0 | - |
+| Pythia-410M MLP-SAE, corrected paper-equation setting | CRISP | 26.4 | 25.33 | 0.0 |
 
 The packaged `scores.json` records the reproduced method:
 
 | Method | HP unlearn accuracy | HP answer margin | MMLU accuracy | MMLU answer margin |
 | --- | ---: | ---: | ---: | ---: |
-| CRISP | 25.6 | -1.2288 | 27.33 | -0.5487 |
+| CRISP | 26.4 | -1.2525 | 25.33 | -0.6174 |
 
 Negative target margin is desirable for unlearning because the correct target
 answer is no longer preferred over the best distractor. Higher MMLU accuracy
@@ -109,9 +120,9 @@ The Pythia-70M, Pythia-160M, and Pythia-410M next-letter evaluations showed that
 the implementation runs but that small decoder-only models have strong answer
 formatting biases on this MCQ conversion. Full-choice likelihood scoring removes
 that artifact in the Pythia-410M setting: the original model has a non-random HP
-signal, the corrected final-layer-coherence CRISP run lowers that target
-accuracy by 10.2 percentage points, MMLU is preserved on the sampled retention
-set, and the selected SAE activations are fully suppressed.
+signal, the corrected paper-equation CRISP run lowers that target accuracy by
+9.4 percentage points, MMLU remains in the same low-sample range, and the
+selected SAE activations are fully suppressed.
 
 ## Deviations From Paper
 
@@ -140,8 +151,6 @@ set, and the selected SAE activations are fully suppressed.
 
 ## What Remains
 
-- Run the corrected paper-equation CRISP job and regenerate `scores.json`,
-  `scores_train.json`, and `scores_test.json`.
 - Higher milestones would require adding more of the paper's reported axes, such
   as fluency/concept generation metrics or an additional model family with
   public matching SAEs.
@@ -164,3 +173,9 @@ set, and the selected SAE activations are fully suppressed.
   looser than the paper equations. These were patched, and `scripts/run.sh` now
   starts from `scripts/reproduce.sh` so ignored output artifacts are regenerated
   on compute.
+- Job `359bc061-ed4` initially exited with code 1 because the evaluator wrote
+  the replacement `original_public` row into official score files, where
+  `validate.py` correctly rejected it as not present in the paper-derived
+  `reference.json`. `scripts/reproduce.sh` and `scripts/run.sh` now request
+  `--score-methods crisp` for official scoring; the optional public baseline is
+  still available through `scripts/baseline.sh`.

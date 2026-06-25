@@ -18,4 +18,4 @@ bash scripts/method.sh \
   --lr 0.0002 \
   --lora-rank 16 \
   --mcq-scoring choice_likelihood
-bash scripts/evaluate.sh outputs/crisp_pythia410_hp_finalcoh
+bash scripts/evaluate.sh outputs/crisp_pythia410_hp_finalcoh --score-methods crisp
