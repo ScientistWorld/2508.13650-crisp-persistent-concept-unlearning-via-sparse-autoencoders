@@ -2,4 +2,4 @@ action: submit
 gpus: 1
 test: true
 milestone: method_runs
-notes: "Run CRISP on public Pythia-410M with the matching layer-5 MLP SAE, using the new activation_site=mlp_output hook and larger HP/MMLU evaluation samples. Goal: get a stronger MCQ signal after 160M showed activation suppression but near-random target accuracy."
+notes: "Rerun public Pythia-410M CRISP with the same layer-5 MLP SAE setup, but score MCQs by normalized full-choice likelihood instead of next-letter logits. The prior 410M job suppressed SAE activations to zero but stayed at chance due to answer-letter bias; this tests the external HP/MMLU trade-off with a more stable decoder-only MCQ scorer."
