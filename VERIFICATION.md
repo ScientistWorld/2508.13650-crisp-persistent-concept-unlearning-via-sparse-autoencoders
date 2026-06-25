@@ -2,64 +2,60 @@
 
 ## Initial Assessment
 
-The workspace entered final verification at `core_claim`. The reproduced method
-had completed a scaled Harry Potter concept-unlearning run, and the existing
-scores supported the central trade-off: target accuracy decreased while retained
-multiple-choice performance was preserved on the sampled public setting.
+The workspace entered this final-verification pass with historical `core_claim`
+score artifacts, but the active repository state did not justify signing off at
+that milestone. `MILESTONES.md`, `PROGRESS.md`, and `action.yaml` all indicate
+that a later audit tightened the CRISP implementation and evaluator after the
+completed `core_claim` run. The saved `scores*.json` files still validate, but
+they were produced before those current code changes were rerun.
 
-The claimed milestone was justified, but several benchmark-facing files needed
-cleanup before the workspace was ready as a reusable gym.
+The claimed previous milestone is credible historically, but the current
+committed code and current score artifacts are out of sync. That is a genuine
+verification issue, so the active milestone should remain `method_runs` until
+the corrected reproduction job regenerates scores from the current code.
 
 ## Issues Found
 
-- Minor: `briefing/evaluation.md`, `scoring/EXPERIMENTS.md`,
-  `scoring/TARGETS.md`, and `scoring/CONSTRAINTS.md` contained method-specific
-  wording that was not appropriate for from-scratch scientist agents.
-- Minor: the generic evaluator was still named after the reproduced method, and
-  `scripts/baseline.sh` referenced the old module name.
-- Minor: `scoring/reference.json` described the scaled reproduction with
-  method-specific resource language.
-- Minor: tracked harness files in the workspace root appear as read-only
-  external mounts (`README.md`, `manifest.json`, and `trajectory/`). They could
-  not be modified from this container, so they were left out of the benchmark
-  changes.
-- Minor: an initial final-verification pass wrote the scaled public baseline
-  under the paper's `original` key in `scores*.json`, which failed the stricter
-  paper-consistency check.
+- Critical: `scoring/scores.json`, `scoring/scores_train.json`, and
+  `scoring/scores_test.json` validate as historical artifacts, but they have
+  not yet been regenerated after the latest paper-fidelity fixes to feature
+  selection, selected-activation averaging, objective weighting, and evaluator
+  label authority.
+- Minor: the existing `VERIFICATION.md` was stale. It stated that the workspace
+  was ready at `core_claim`, which conflicted with the active milestone header
+  and pending submit action.
 
-No critical scoring issue was found. No wall-clock metric is scored, evaluation
-reads saved method artifacts, and the train/test split artifacts are complete.
+No additional structural benchmark issue was found during this pass. The
+method-agnostic files remain suitable for from-scratch agents, no scored metric
+uses wall-clock speed or author-deviation, evaluation imports are separated
+from `method/`, train/test artifacts are complete, and committed code contains
+no `shared/` paths.
 
 ## Fixes Applied
 
-- Rewrote the method-agnostic problem/evaluation-facing documentation to
-  describe only the task, artifact contract, metrics, constraints, and allowed
-  research direction.
-- Renamed `eval/evaluate_crisp_outputs.py` to
-  `eval/evaluate_predictions.py`, updated `scripts/evaluate.sh` and
-  `scripts/baseline.sh`, and kept evaluation independent from `method/`.
-- Removed method-specific diagnostics from the top-level, train, and test score
-  outputs so future methods are judged only on reusable artifact metrics.
-- Kept replacement-baseline rows out of the official score files so no scaled
-  public baseline is written under the paper's gated `original` key.
-- Regenerated the official score artifacts after that change and confirmed the
-  stricter validator passes.
-- Regenerated `scoring/scores.json`, `scoring/scores_train.json`, and
-  `scoring/scores_test.json` from the saved prediction artifact.
-- Verified all URLs in `scripts/download.sh` with `curl -I -L --fail`; every
-  listed Hugging Face artifact returned HTTP 200.
-- Ran `python validate.py --compare`; all scoring, separation, train/test, and
-  artifact checks passed.
+- Replaced the stale verification report with this current-status report.
+- Rechecked the existing artifacts with `python validate.py --compare`; all
+  scoring, separation, train/test, and artifact checks pass for the saved
+  historical scores.
+- Verified all 21 URLs in `scripts/download.sh` using
+  `curl -I -L --fail --max-time 20`; every listed Hugging Face artifact is
+  reachable.
+- Kept `scripts/run.sh` configured to execute the corrected end-to-end
+  reproduction, evaluate the full/train/test score files, and run
+  `python validate.py --compare`.
+- Kept `action.yaml` in submit mode so the scheduler can regenerate outputs and
+  scores from the current code.
 
 ## Final Judgment
 
-This workspace is ready for gym use. Improve-mode agents can compare against
-the packaged reproduced method and optional baseline script, and from-scratch
-agents can use the method-agnostic problem statement, data, and evaluator
-without depending on the reproduced implementation.
+This workspace is close to ready, but it should not be permanently finalized at
+`core_claim` until the pending corrected job completes and the regenerated
+scores validate. Improve-mode and from-scratch-mode scaffolding are in good
+shape; the remaining blocker is score freshness relative to the current method
+and evaluator code.
 
-- Milestone: core_claim
-- Ready for gym use: yes
+- Milestone: method_runs
+- Ready for gym use: partial
 - Confidence: medium
-- Key limitation: scaled public Harry Potter setting rather than the paper's
-  gated main-model experiments
+- Key limitation: corrected CRISP implementation needs a fresh compute rerun
+  before restoring `core_claim`

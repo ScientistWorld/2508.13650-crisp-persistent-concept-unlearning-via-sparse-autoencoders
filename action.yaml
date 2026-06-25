@@ -2,4 +2,4 @@ action: submit
 gpus: 1
 test: false
 milestone: method_runs
-notes: "Run corrected CRISP reproduction after tightening evaluator label authority and paper-equation feature selection/loss weighting."
+notes: "Final verification found current code is newer than the saved scores; rerun corrected CRISP reproduction and validate regenerated artifacts."

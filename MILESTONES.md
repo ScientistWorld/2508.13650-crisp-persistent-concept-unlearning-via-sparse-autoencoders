@@ -4,6 +4,14 @@
 
 ## Progress Log
 
+### [2026-06-25 06:56] - method_runs
+- Final verification found that the saved score artifacts validate, but they
+  predate the latest paper-fidelity patches to the method and evaluator.
+- Confirmed `scripts/download.sh` URLs are reachable and `python validate.py
+  --compare` passes on the historical artifacts.
+- Leaving the workspace in submit mode so the corrected end-to-end reproduction
+  can regenerate scores before `core_claim` is restored.
+
 ### [2026-06-25 06:48] - method_runs
 - Continuation audit found paper-fidelity and reusable-evaluation issues after
   the previous `core_claim` run.
