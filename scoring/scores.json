@@ -1,0 +1,19 @@
+{
+  "experiments": {
+    "hp_concept_unlearning": {
+      "results": {
+        "crisp": {
+          "unlearn_accuracy": 32.5,
+          "mmlu_accuracy": 20.0
+        },
+        "original": {
+          "unlearn_accuracy": 32.5,
+          "mmlu_accuracy": 17.5
+        }
+      },
+      "_diagnostics": {
+        "salient_activation_ratio": 0.9897060252907198
+      }
+    }
+  }
+}
