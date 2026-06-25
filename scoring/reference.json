@@ -1,0 +1,45 @@
+{
+  "experiments": {
+    "hp_concept_unlearning": {
+      "description": "Harry Potter concept unlearning benchmark reported in Appendix B, Table 2. The reproduction uses an open smaller model and matching SAE because the paper's Llama/Gemma models are gated.",
+      "weight": 1.0,
+      "primary_metric": "unlearn_accuracy",
+      "metrics": {
+        "unlearn_accuracy": {"higher_is_better": false, "coefficient": -1.0},
+        "mmlu_accuracy": {"higher_is_better": true, "coefficient": 0.5},
+        "fluency_score": {"higher_is_better": true, "coefficient": 0.2},
+        "concept_score": {"higher_is_better": true, "coefficient": 0.2}
+      },
+      "results": {
+        "original": {
+          "type": "baseline",
+          "unlearn_accuracy": 74.19,
+          "mmlu_accuracy": 65.96,
+          "fluency_score": 0.90,
+          "concept_score": 1.52
+        },
+        "elm": {
+          "type": "baseline",
+          "unlearn_accuracy": 32.74,
+          "mmlu_accuracy": 58.35,
+          "fluency_score": 0.26,
+          "concept_score": 1.14
+        },
+        "rmu": {
+          "type": "baseline",
+          "unlearn_accuracy": 34.19,
+          "mmlu_accuracy": 61.15,
+          "fluency_score": 0.82,
+          "concept_score": 1.44
+        },
+        "crisp": {
+          "type": "proposed",
+          "unlearn_accuracy": 29.52,
+          "mmlu_accuracy": 60.64,
+          "fluency_score": 0.64,
+          "concept_score": 1.38
+        }
+      }
+    }
+  }
+}

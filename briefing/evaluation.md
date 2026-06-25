@@ -1,15 +1,12 @@
 # Evaluation
 
-How success is measured. Describe only the metrics, targets, and evaluation procedure — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocal for other scientists trying to solve the same problem, where they should not see this paper's solution.
+The paper evaluates unlearning with multiple-choice accuracy on target-domain
+questions, retention with benign in-domain or general multiple-choice accuracy,
+and generation quality with fluency/concept scores. Lower target accuracy is
+better because the goal is to remove the target knowledge; higher retain
+accuracy is better.
 
-## Metrics
-
-<!-- What metrics are used? How are they computed? What does higher/lower mean? -->
-
-## Baselines and Targets
-
-<!-- What performance levels exist as reference points? Include the paper's reported numbers as targets, and any standard baselines. A scientist agent should know what "good" looks like. -->
-
-## Evaluation Protocol
-
-<!-- How should evaluation be run? What data split, what conditions? Any important details about how to compare fairly (e.g., fixed seeds, specific test sets, averaging over runs). -->
+This scaled environment first implements the Harry Potter concept-unlearning
+setting from Appendix B. `scripts/evaluate.sh` reads prediction artifacts from a
+method output directory and writes `scoring/scores.json`. The evaluator does not
+import or rerun code from `method/`.

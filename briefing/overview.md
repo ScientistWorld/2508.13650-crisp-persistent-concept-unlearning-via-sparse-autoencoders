@@ -1,14 +1,11 @@
 # Overview
 
-- **Paper ID:** <!-- e.g. 1706.03762 -->
-- **Title:** <!-- e.g. Attention Is All You Need -->
-- **Domain:** <!-- e.g. Computer Vision / Object Detection -->
-- **TL;DR:** <!-- One sentence: what this paper does and why it matters -->
+The paper introduces CRISP, a persistent concept-unlearning method that uses
+pretrained sparse autoencoders to find concept-relevant features and LoRA
+fine-tuning to suppress them in the model's parameters. The claimed benefit is
+better target forgetting while preserving benign knowledge and fluent
+generation.
 
-## Short Summary
-
-<!-- 3-5 sentences covering the problem, approach, and main findings -->
-
-## Key Results
-
-<!-- 2-3 bullet points: main findings or numbers in bullet points -->
+This workspace packages a scaled, open-resource reproduction focused on the
+Appendix B Harry Potter benchmark. The default run evaluates the unedited model
+and a CRISP-edited model with the same artifact-based scorer.

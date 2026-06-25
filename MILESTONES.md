@@ -2,20 +2,10 @@
 
 **Current: none**
 
-<!-- Milestone levels (update "Current" above as you progress):
-  none             — just started, no meaningful progress yet
-  method_runs      — the paper's method executes end-to-end without errors
-  core_claim       — minimum experiment supports the paper's central claim
-  core_claim_plus  — core claim reproduced on additional settings
-  secondary_claims — secondary results or contributions reproduced
-  majority         — more than half of reported results reproduced
-  near_complete    — most results reproduced, only minor gaps remain
-  full             — all reported results reproduced
--->
-
 ## Progress Log
 
-<!-- Write your progress here -->
-
-## Stop Justification
-- Completed at milestone `none`.
+### [2026-06-25 03:40] - none
+- Read the paper and identified CRISP's core steps: SAE feature selection from target/retain corpora, LoRA suppression of selected activations, retain/coherence hidden-state preservation, and MCQ evaluation.
+- Cloned and inspected the official CRISP repository, then added a packaged scaled runner under `method/crisp_repro`.
+- Documented the resource substitution: paper models and WMDP forget corpus are gated, so the first job uses public Pythia-70M plus a matching public SAE on the HP concept-unlearning benchmark.
+- Downloaded required public model and SAE artifacts into `data/downloads`.

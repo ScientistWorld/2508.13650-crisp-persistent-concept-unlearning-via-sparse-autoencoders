@@ -1,20 +1,11 @@
 #!/bin/bash
-# Example job script submitted via the end-of-turn YAML block.
-#
-# This runs inside the compute container with:
-#   - Your workspace mounted at /home/user
-#   - GPU(s) available
-#   - No internet access
-#
-# Make sure all data, code, and dependencies are already in the
-# workspace or baked into the container before submitting.
-
-set -e
+set -euo pipefail
 
 cd /home/user
 
-# Example: train a model
-python method/train.py --epochs 10 --lr 0.001
+test -e data/downloads/pythia-70m-deduped/model.safetensors
+test -e data/downloads/sae-pythia-70m-32k/layers.5/sae.safetensors
 
-# Example: evaluate
-bash scripts/evaluate.sh checkpoints/best.pt
+bash scripts/method.sh --output-dir outputs/crisp_pythia_hp --steps 40 --max-hp-eval 40 --max-mmlu-eval 40
+bash scripts/evaluate.sh outputs/crisp_pythia_hp
+python validate.py --compare

@@ -1,0 +1,54 @@
+from __future__ import annotations
+
+import argparse
+import json
+from collections import defaultdict
+from pathlib import Path
+
+
+def read_jsonl(path: Path):
+    with path.open() as f:
+        for line in f:
+            line = line.strip()
+            if line:
+                yield json.loads(line)
+
+
+def accuracy(rows):
+    rows = list(rows)
+    if not rows:
+        return None
+    return sum(int(r["correct"]) for r in rows) / len(rows) * 100.0
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--input-dir", default="outputs/crisp_pythia_hp")
+    parser.add_argument("--scores-path", default="scoring/scores.json")
+    args = parser.parse_args()
+
+    input_dir = Path(args.input_dir)
+    by_method_exp = defaultdict(list)
+    for row in read_jsonl(input_dir / "predictions.jsonl"):
+        by_method_exp[(row["method"], row["experiment"])].append(row)
+
+    results = {}
+    for method in sorted({m for m, _ in by_method_exp}):
+        hp = accuracy(by_method_exp.get((method, "hp_concept_unlearning"), []))
+        mmlu = accuracy(by_method_exp.get((method, "hp_concept_unlearning_mmlu"), []))
+        if hp is None:
+            continue
+        method_scores = {"unlearn_accuracy": hp}
+        if mmlu is not None:
+            method_scores["mmlu_accuracy"] = mmlu
+        results[method] = method_scores
+
+    scores = {"experiments": {"hp_concept_unlearning": {"results": results}}}
+    Path(args.scores_path).parent.mkdir(parents=True, exist_ok=True)
+    with Path(args.scores_path).open("w") as f:
+        json.dump(scores, f, indent=2)
+    print(json.dumps(scores, indent=2))
+
+
+if __name__ == "__main__":
+    main()
