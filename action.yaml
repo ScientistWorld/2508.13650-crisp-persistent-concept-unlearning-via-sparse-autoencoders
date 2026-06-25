@@ -1,4 +1,4 @@
-action: submit
+action: done
 gpus: 0
 test: false
-notes: "Run CPU-only eval/train and eval/test scoring over outputs/crisp_pythia410_hp_finalcoh to populate scores_train/test."
+notes: "Answer-stratified 40/40/buffer split over saved predictions; 8 train and 8 test active metric values across crisp/original; crisp train-test gaps: -3.5 pp unlearn accuracy, -2.5 pp MMLU accuracy; validation passes."
