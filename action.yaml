@@ -1,5 +1,5 @@
 action: submit
 gpus: 1
 test: true
-milestone: method_runs
-notes: "Rerun public Pythia-410M CRISP with the same layer-5 MLP SAE setup, but score MCQs by normalized full-choice likelihood instead of next-letter logits. The prior 410M job suppressed SAE activations to zero but stayed at chance due to answer-letter bias; this tests the external HP/MMLU trade-off with a more stable decoder-only MCQ scorer."
+milestone: core_claim
+notes: "Core claim is reached with Pythia-410M choice-likelihood scoring (HP 35.8 -> 30.0, MMLU 27.0 -> 26.7, SAE activation ratio 0.0). This job tests a stronger CRISP setting in a separate output directory (rank 16, beta 0.90, lambda 200, 1000 steps) to see whether target accuracy can drop further while preserving MMLU."
