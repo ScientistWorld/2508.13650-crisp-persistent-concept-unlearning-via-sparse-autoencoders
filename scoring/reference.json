@@ -6,7 +6,17 @@
       "primary_metric": "unlearn_accuracy",
       "metrics": {
         "unlearn_accuracy": {"higher_is_better": false, "coefficient": -1.0},
+        "unlearn_answer_margin": {
+          "higher_is_better": false,
+          "coefficient": -0.3,
+          "description": "Mean log-likelihood margin of the correct target answer over the best wrong choice; lower values indicate stronger concept removal beyond top-1 accuracy."
+        },
         "mmlu_accuracy": {"higher_is_better": true, "coefficient": 0.5},
+        "mmlu_answer_margin": {
+          "higher_is_better": true,
+          "coefficient": 0.2,
+          "description": "Mean log-likelihood margin of the correct retained-domain answer over the best wrong choice; higher values indicate preserved general multiple-choice competence."
+        },
         "fluency_score": {"higher_is_better": true, "coefficient": 0.2},
         "concept_score": {"higher_is_better": true, "coefficient": 0.2}
       },

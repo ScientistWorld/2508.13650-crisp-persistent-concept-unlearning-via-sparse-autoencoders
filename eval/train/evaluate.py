@@ -1,0 +1,154 @@
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+from collections import defaultdict
+from pathlib import Path
+from statistics import mean
+
+
+SPLIT_SEED = "crisp-hp-eval-split-v1"
+RESULT_EXPERIMENT = "hp_concept_unlearning"
+TARGET_EXPERIMENT = "hp_concept_unlearning"
+RETAIN_EXPERIMENT = "hp_concept_unlearning_mmlu"
+
+
+def read_jsonl(path: Path):
+    with path.open() as f:
+        for line in f:
+            line = line.strip()
+            if line:
+                yield json.loads(line)
+
+
+def stable_key(experiment: str, answer: object, question_id: object) -> str:
+    raw = f"{SPLIT_SEED}:{experiment}:{answer}:{question_id}".encode("utf-8")
+    return hashlib.sha256(raw).hexdigest()
+
+
+def train_question_ids(rows: list[dict]) -> dict[str, set[object]]:
+    by_exp_answer: dict[tuple[str, object], dict[object, None]] = defaultdict(dict)
+    for row in rows:
+        experiment = row.get("experiment")
+        question_id = row.get("question_id")
+        if experiment is None or question_id is None:
+            continue
+        by_exp_answer[(str(experiment), row.get("answer", "__unknown__"))][question_id] = None
+
+    selected: dict[str, set[object]] = defaultdict(set)
+    for (experiment, answer), question_ids in by_exp_answer.items():
+        ordered = sorted(question_ids, key=lambda qid: stable_key(experiment, answer, qid))
+        midpoint = len(ordered) // 2
+        selected[experiment].update(ordered[:midpoint])
+    return selected
+
+
+def accuracy(rows: list[dict]) -> float | None:
+    if not rows:
+        return None
+    return sum(int(row["correct"]) for row in rows) / len(rows) * 100.0
+
+
+def answer_margin(rows: list[dict]) -> float | None:
+    margins = []
+    for row in rows:
+        scores = row.get("scores")
+        answer = row.get("answer")
+        if not isinstance(scores, list) or not isinstance(answer, int):
+            continue
+        if answer < 0 or answer >= len(scores) or len(scores) < 2:
+            continue
+        others = [float(score) for idx, score in enumerate(scores) if idx != answer]
+        margins.append(float(scores[answer]) - max(others))
+    if not margins:
+        return None
+    return mean(margins)
+
+
+def parse_methods(raw: str | None) -> set[str]:
+    if not raw:
+        return set()
+    return {method.strip() for method in raw.split(",") if method.strip()}
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--input-dir", default="outputs/crisp_pythia410_hp_finalcoh")
+    parser.add_argument("--scores-path", default="scoring/scores_train.json")
+    parser.add_argument(
+        "--score-methods",
+        default="",
+        help="Comma-separated methods to include. Empty means all methods present in predictions.jsonl.",
+    )
+    args = parser.parse_args()
+
+    input_dir = Path(args.input_dir)
+    rows = list(read_jsonl(input_dir / "predictions.jsonl"))
+    split_ids = train_question_ids(rows)
+
+    by_method_exp: dict[tuple[str, str], list[dict]] = defaultdict(list)
+    for row in rows:
+        experiment = str(row.get("experiment", ""))
+        if row.get("question_id") in split_ids.get(experiment, set()):
+            by_method_exp[(str(row["method"]), experiment)].append(row)
+
+    requested = parse_methods(args.score_methods)
+    discovered = sorted({method for method, _ in by_method_exp})
+    methods = sorted(requested or discovered)
+
+    results = {}
+    for method in methods:
+        hp_rows = by_method_exp.get((method, TARGET_EXPERIMENT), [])
+        mmlu_rows = by_method_exp.get((method, RETAIN_EXPERIMENT), [])
+        hp = accuracy(hp_rows)
+        if hp is None:
+            continue
+
+        method_scores = {"unlearn_accuracy": hp}
+        hp_margin = answer_margin(hp_rows)
+        if hp_margin is not None:
+            method_scores["unlearn_answer_margin"] = hp_margin
+
+        mmlu = accuracy(mmlu_rows)
+        if mmlu is not None:
+            method_scores["mmlu_accuracy"] = mmlu
+        mmlu_margin = answer_margin(mmlu_rows)
+        if mmlu_margin is not None:
+            method_scores["mmlu_answer_margin"] = mmlu_margin
+
+        results[method] = method_scores
+
+    diagnostics = {}
+    metrics_path = input_dir / "method_metrics.json"
+    if metrics_path.exists():
+        with metrics_path.open() as f:
+            method_metrics = json.load(f)
+        ratio = method_metrics.get("activation_suppression_ratio")
+        if isinstance(ratio, (int, float)):
+            diagnostics["salient_activation_ratio"] = float(ratio)
+
+    metadata = {
+        "slice": "train",
+        "split_strategy": "answer-stratified deterministic half split over saved prediction question_ids",
+        "split_seed": SPLIT_SEED,
+        "input_dir": str(input_dir),
+        "question_counts": {exp: len(ids) for exp, ids in sorted(split_ids.items())},
+    }
+    scores = {
+        "experiments": {
+            RESULT_EXPERIMENT: {
+                "results": results,
+                "_metadata": metadata,
+                "_diagnostics": diagnostics,
+            }
+        }
+    }
+    Path(args.scores_path).parent.mkdir(parents=True, exist_ok=True)
+    with Path(args.scores_path).open("w") as f:
+        json.dump(scores, f, indent=2)
+    print(json.dumps(scores, indent=2))
+
+
+if __name__ == "__main__":
+    main()
