@@ -7,12 +7,6 @@
           "unlearn_answer_margin": -1.2070252346992492,
           "mmlu_accuracy": 30.833333333333336,
           "mmlu_answer_margin": -0.4059657017389933
-        },
-        "original": {
-          "unlearn_accuracy": 37.5,
-          "unlearn_answer_margin": -0.7390150727331638,
-          "mmlu_accuracy": 31.666666666666664,
-          "mmlu_answer_margin": -0.4354405100146929
         }
       },
       "_metadata": {
@@ -21,6 +15,7 @@
         "split_seed": "crisp-hp-visible-train-split-v2",
         "split_fraction": 0.4,
         "input_dir": "outputs/crisp_pythia410_hp_finalcoh",
+        "base_scores_path": "scoring/scores.json",
         "question_counts": {
           "hp_concept_unlearning": 200,
           "hp_concept_unlearning_mmlu": 120

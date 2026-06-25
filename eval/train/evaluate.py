@@ -81,6 +81,22 @@ def parse_methods(raw: str | None) -> set[str]:
     return {method.strip() for method in raw.split(",") if method.strip()}
 
 
+def methods_from_scores(path: Path) -> set[str]:
+    if not path.exists():
+        return set()
+    with path.open() as f:
+        scores = json.load(f)
+    experiments = scores.get("experiments", scores)
+    methods: set[str] = set()
+    for exp_data in experiments.values():
+        if not isinstance(exp_data, dict):
+            continue
+        results = exp_data.get("results", exp_data)
+        if isinstance(results, dict):
+            methods.update(name for name in results if not str(name).startswith("_"))
+    return methods
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--input-dir", default="outputs/crisp_pythia410_hp_finalcoh")
@@ -88,8 +104,12 @@ def main() -> None:
     parser.add_argument(
         "--score-methods",
         default="",
-        help="Comma-separated methods to include. Empty means all methods present in predictions.jsonl.",
+        help=(
+            "Comma-separated methods to include. Empty means every method in "
+            "scoring/scores.json when present, otherwise all methods in predictions.jsonl."
+        ),
     )
+    parser.add_argument("--base-scores-path", default="scoring/scores.json")
     args = parser.parse_args()
 
     input_dir = Path(args.input_dir)
@@ -103,8 +123,16 @@ def main() -> None:
             by_method_exp[(str(row["method"]), experiment)].append(row)
 
     requested = parse_methods(args.score_methods)
-    discovered = sorted({method for method, _ in by_method_exp})
-    methods = sorted(requested or discovered)
+    discovered = {method for method, _ in by_method_exp}
+    base_methods = methods_from_scores(Path(args.base_scores_path))
+    methods = sorted(requested or base_methods or discovered)
+
+    missing = sorted(method for method in methods if method not in discovered)
+    if missing:
+        raise SystemExit(
+            "Requested methods are absent from train prediction artifacts: "
+            + ", ".join(missing)
+        )
 
     results = {}
     for method in methods:
@@ -143,6 +171,7 @@ def main() -> None:
         "split_seed": TRAIN_SPLIT_SEED,
         "split_fraction": TRAIN_FRACTION,
         "input_dir": str(input_dir),
+        "base_scores_path": args.base_scores_path,
         "question_counts": {exp: len(ids) for exp, ids in sorted(split_ids.items())},
     }
     scores = {
