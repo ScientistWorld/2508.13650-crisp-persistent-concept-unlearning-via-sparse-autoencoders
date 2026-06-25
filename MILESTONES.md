@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -32,3 +32,9 @@
 - CRISP reduced the selected SAE activation ratio to `0.0`, but next-letter HP accuracy only changed from 24.8% to 24.0% and MMLU moved from 26.7% to 23.3%.
 - Because the external MCQ metric is still chance-level, this does not support `core_claim`.
 - Added full-choice likelihood MCQ scoring and prepared a rerun with the same CRISP method and model scale.
+
+### [2026-06-25 05:42] - core_claim
+- Compute job `16d50c19-3b8` completed successfully on public Pythia-410M with the matching layer-5 MLP SAE and full-choice likelihood MCQ scoring.
+- CRISP reduced HP target accuracy from 35.8% to 30.0% while preserving MMLU accuracy from 27.0% to 26.7%.
+- The selected SAE activation ratio was `0.0`, confirming that the CRISP feature-suppression mechanism ran and affected the target concept while leaving the retain metric nearly unchanged.
+- Prepared one stronger Pythia-410M run to test whether the target drop can be widened without breaking the retention constraint.

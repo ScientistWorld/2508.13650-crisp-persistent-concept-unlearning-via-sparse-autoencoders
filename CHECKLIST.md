@@ -11,4 +11,5 @@
 - [x] Decide and record next milestone after job results.
 - [x] Run stronger 160M setting to test the core claim.
 - [x] Run Pythia-410M MLP-SAE setting to improve MCQ signal.
-- [ ] Run Pythia-410M MLP-SAE setting with full-choice likelihood MCQ scoring.
+- [x] Run Pythia-410M MLP-SAE setting with full-choice likelihood MCQ scoring.
+- [ ] Run stronger Pythia-410M choice-likelihood setting.
