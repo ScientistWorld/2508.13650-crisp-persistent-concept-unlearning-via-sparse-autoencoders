@@ -14,3 +14,4 @@
 - [x] Run Pythia-410M MLP-SAE setting with full-choice likelihood MCQ scoring.
 - [x] Run stronger Pythia-410M choice-likelihood setting.
 - [x] Include answer-margin constraint metrics in the default evaluator output.
+- [ ] Rerun corrected paper-equation CRISP implementation and regenerate scores.

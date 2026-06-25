@@ -8,4 +8,4 @@ python -m method.crisp_repro.run_crisp --steps 0 --output-dir outputs/original_p
 python -m eval.evaluate_predictions \
   --input-dir outputs/original_pythia_hp \
   --scores-path scoring/baseline_scores.json \
-  --score-methods original
+  --score-methods original_public

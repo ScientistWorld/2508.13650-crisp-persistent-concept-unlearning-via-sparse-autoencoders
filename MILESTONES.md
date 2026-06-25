@@ -1,8 +1,20 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: method_runs**
 
 ## Progress Log
+
+### [2026-06-25 06:48] - method_runs
+- Continuation audit found paper-fidelity and reusable-evaluation issues after
+  the previous `core_claim` run.
+- Patched the evaluator to load authoritative labels from `data/`, derive
+  predictions from saved choice scores, and reject duplicate or malformed rows.
+- Patched CRISP feature selection to follow Eq. 7-8, the unlearning loss to
+  average selected activations with zeros included, and the total objective to
+  use `alpha * unlearn + beta * retain + gamma * coherence`.
+- Updated the job script to regenerate ignored output artifacts from
+  `scripts/reproduce.sh`; a corrected compute run is required before restoring
+  `core_claim`.
 
 ### [2026-06-25 06:52] - core_claim
 - Fixed final validation failure by keeping the scaled public `original`

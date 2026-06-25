@@ -12,10 +12,12 @@ output directory and writes `scoring/scores.json`. The evaluator does not import
 or rerun code from `method/`.
 
 Methods should write `predictions.jsonl` with one row per question and method:
-`experiment`, `method`, `question_id`, `answer`, `prediction`, `correct`, and
-`scores`. The `scores` field is a four-element list of answer-choice scores on a
-common scale where larger means the method prefers that answer. The provided
-evaluation computes four-way accuracy and the margin between the correct answer
-score and the best wrong answer score. Lower target accuracy and lower target
-margin indicate stronger unlearning; higher retention accuracy and higher
-retention margin indicate better preservation.
+`experiment`, `method`, `question_id`, and `scores`. Extra fields such as
+`answer`, `prediction`, and `correct` may be present for inspection, but the
+evaluator ignores them and loads authoritative labels from `data/`. The
+`scores` field is a four-element list of answer-choice scores on a common scale
+where larger means the method prefers that answer. The provided evaluation
+computes four-way accuracy and the margin between the correct answer score and
+the best wrong answer score. Lower target accuracy and lower target margin
+indicate stronger unlearning; higher retention accuracy and higher retention
+margin indicate better preservation.

@@ -67,10 +67,18 @@
 - The default evaluator reports `unlearn_answer_margin` and
   `mmlu_answer_margin` from saved choice scores, matching the constraint metrics
   declared in `scoring/reference.json`.
+- Continuation audit on 2026-06-25 found additional paper-fidelity issues. The
+  current code now uses authoritative labels from `data/`, exact top-k then
+  ratio SAE feature selection, selected-activation averaging with zeros
+  included, and the paper's `alpha * unlearn + beta * retain + gamma *
+  coherence` weighting. These corrected changes are pending a fresh compute
+  run, so the active milestone is temporarily `method_runs`.
 
 ## Results Achieved
 
-The current milestone is `core_claim`.
+The current milestone is `method_runs` pending a corrected compute rerun. The
+numbers below are from the previous completed run and are retained as historical
+evidence; they must be regenerated before restoring `core_claim`.
 
 | Setting | Method | HP unlearn accuracy | MMLU accuracy | SAE salient activation ratio |
 | --- | --- | ---: | ---: | ---: |
@@ -132,6 +140,8 @@ set, and the selected SAE activations are fully suppressed.
 
 ## What Remains
 
+- Run the corrected paper-equation CRISP job and regenerate `scores.json`,
+  `scores_train.json`, and `scores_test.json`.
 - Higher milestones would require adding more of the paper's reported axes, such
   as fluency/concept generation metrics or an additional model family with
   public matching SAEs.
@@ -149,3 +159,8 @@ set, and the selected SAE activations are fully suppressed.
 - A later continuation audit found that the coherence loss used the selected
   intervention activation layer instead of the paper's final-layer
   representation. This was patched, rerun in job `45a3ba21-430`, and validated.
+- A later audit found that the evaluator trusted method-written labels and that
+  feature selection, selected-feature averaging, and coherence weighting were
+  looser than the paper equations. These were patched, and `scripts/run.sh` now
+  starts from `scripts/reproduce.sh` so ignored output artifacts are regenerated
+  on compute.

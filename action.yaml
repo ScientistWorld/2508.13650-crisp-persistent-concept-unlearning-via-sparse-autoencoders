@@ -1,3 +1,5 @@
-action: done
-milestone: core_claim
-notes: "Fixed paper-consistency validation by excluding the scaled original row from official scores; validate.py --compare passes."
+action: submit
+gpus: 1
+test: false
+milestone: method_runs
+notes: "Run corrected CRISP reproduction after tightening evaluator label authority and paper-equation feature selection/loss weighting."

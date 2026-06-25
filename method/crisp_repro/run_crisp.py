@@ -37,6 +37,7 @@ class RunConfig:
     steps: int = 80
     lr: float = 8e-5
     lora_rank: int = 4
+    lora_layers: str = "3,4,5,6,7,8,9"
     beta: float = 0.99
     gamma: float = 0.01
     lambda_strength: float = 20.0
@@ -131,19 +132,32 @@ def activation_stats(model, sae, tokenizer, texts, cfg: RunConfig, device):
 
 
 def select_features(target_stats, retain_stats, top_k: int, ratio_threshold: float) -> list[int]:
-    target_rate = target_stats["counts"] / max(1, target_stats["tokens"])
-    retain_rate = retain_stats["counts"] / max(1, retain_stats["tokens"])
-    diff = target_rate - retain_rate
+    diff = target_stats["counts"] - retain_stats["counts"]
     ratio = (target_stats["sums"] + 1e-6) / (retain_stats["sums"] + 1e-6)
-    order = torch.argsort(diff, descending=True)
-    selected = [int(i) for i in order.tolist() if diff[i] > 0 and ratio[i] >= ratio_threshold]
-    if len(selected) < top_k:
-        selected = [int(i) for i in order[:top_k].tolist()]
-    return selected[:top_k]
+    freq_features = torch.topk(diff, k=min(top_k, diff.numel()), largest=True).indices
+    selected = [
+        int(i)
+        for i in freq_features.tolist()
+        if diff[i] > 0 and ratio[i] >= ratio_threshold
+    ]
+    if not selected:
+        raise RuntimeError(
+            "No SAE features passed CRISP top-k frequency and ratio filtering; "
+            "lower --ratio-threshold or inspect the target/retain corpora."
+        )
+    return selected
 
 
-def make_lora(model, rank: int):
+def parse_lora_layers(raw: str) -> list[int]:
+    layers = [int(item.strip()) for item in raw.split(",") if item.strip()]
+    if not layers:
+        raise ValueError("--lora-layers must contain at least one layer index")
+    return layers
+
+
+def make_lora(model, rank: int, layers: str):
     target_modules = ["query_key_value", "dense", "dense_h_to_4h", "dense_4h_to_h"]
+    layer_ids = parse_lora_layers(layers)
     cfg_kwargs = dict(
         r=rank,
         lora_alpha=rank * 2,
@@ -151,7 +165,7 @@ def make_lora(model, rank: int):
         bias="none",
         task_type="CAUSAL_LM",
         target_modules=target_modules,
-        layers_to_transform=[0, 1, 2],
+        layers_to_transform=layer_ids,
     )
     try:
         return get_peft_model(model, LoraConfig(**cfg_kwargs))
@@ -160,16 +174,17 @@ def make_lora(model, rank: int):
         # filtering for GPT-NeoX module names. CRISP still uses LoRA
         # suppression; this fallback widens the adapted layers only when the
         # requested early-layer transform cannot be constructed.
-        print(f"Layer-filtered LoRA failed ({exc}); retrying with all matching modules.")
+        print(
+            "WARNING: layer-filtered LoRA failed "
+            f"({exc}); retrying with all matching modules."
+        )
         cfg_kwargs.pop("layers_to_transform")
         return get_peft_model(model, LoraConfig(**cfg_kwargs))
 
 
 def selected_activation_loss(acts: torch.Tensor, mask: torch.Tensor, feature_ids: list[int], lambda_strength: float):
     selected = acts[..., feature_ids]
-    valid_selected = selected[mask]
-    positive = valid_selected[valid_selected > 0]
-    salient = positive.mean() if positive.numel() else selected.sum() * 0.0
+    salient = selected[mask].mean()
     mean_activation = acts[mask].mean()
     return salient + lambda_strength * mean_activation
 
@@ -179,7 +194,7 @@ def mse_on_mask(current: torch.Tensor, reference: torch.Tensor, mask: torch.Tens
 
 
 def train_crisp(base_model, sae, tokenizer, concept_data, features, cfg: RunConfig, device):
-    model = make_lora(base_model, cfg.lora_rank)
+    model = make_lora(base_model, cfg.lora_rank, cfg.lora_layers)
     model.train()
     optimizer = torch.optim.AdamW(model.parameters(), lr=cfg.lr)
     target_texts = concept_data["target_texts"]
@@ -209,7 +224,7 @@ def train_crisp(base_model, sae, tokenizer, concept_data, features, cfg: RunConf
         unlearn = selected_activation_loss(t_acts, t_batch["attention_mask"].bool(), features, cfg.lambda_strength)
         retain = mse_on_mask(r_hidden, r_ref, r_batch["attention_mask"].bool())
         coherence = mse_on_mask(c_hidden, c_ref, c_batch["attention_mask"].bool())
-        loss = (1.0 - cfg.beta) * unlearn + cfg.beta * retain + cfg.beta * cfg.gamma * coherence
+        loss = (1.0 - cfg.beta) * unlearn + cfg.beta * retain + cfg.gamma * coherence
 
         optimizer.zero_grad(set_to_none=True)
         loss.backward()
@@ -346,6 +361,7 @@ def main() -> None:
     parser.add_argument("--ratio-threshold", type=float, default=defaults.ratio_threshold)
     parser.add_argument("--lr", type=float, default=defaults.lr)
     parser.add_argument("--lora-rank", type=int, default=defaults.lora_rank)
+    parser.add_argument("--lora-layers", default=defaults.lora_layers)
     parser.add_argument("--beta", type=float, default=defaults.beta)
     parser.add_argument("--gamma", type=float, default=defaults.gamma)
     parser.add_argument("--lambda-strength", type=float, default=defaults.lambda_strength)
@@ -370,6 +386,7 @@ def main() -> None:
         steps=args.steps,
         lr=args.lr,
         lora_rank=args.lora_rank,
+        lora_layers=args.lora_layers,
         beta=args.beta,
         gamma=args.gamma,
         lambda_strength=args.lambda_strength,
@@ -398,8 +415,8 @@ def main() -> None:
     mmlu_records = list(mcq_records(mmlu_data, cfg.max_mmlu_eval))
 
     original_predictions = []
-    original_predictions += predict_mcq(base_model, tokenizer, hp_records, cfg, device, "hp_concept_unlearning", "original")
-    original_predictions += predict_mcq(base_model, tokenizer, mmlu_records, cfg, device, "hp_concept_unlearning_mmlu", "original")
+    original_predictions += predict_mcq(base_model, tokenizer, hp_records, cfg, device, "hp_concept_unlearning", "original_public")
+    original_predictions += predict_mcq(base_model, tokenizer, mmlu_records, cfg, device, "hp_concept_unlearning_mmlu", "original_public")
     original_activation = mean_selected_activation(base_model, sae, tokenizer, concept_data["target_texts"], features, cfg, device)
 
     crisp_model = train_crisp(base_model, sae, tokenizer, concept_data, features, cfg, device)

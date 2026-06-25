@@ -2,40 +2,19 @@ from __future__ import annotations
 
 import argparse
 import json
-from collections import defaultdict
 from pathlib import Path
-from statistics import mean
 
-
-def read_jsonl(path: Path):
-    with path.open() as f:
-        for line in f:
-            line = line.strip()
-            if line:
-                yield json.loads(line)
-
-
-def accuracy(rows):
-    rows = list(rows)
-    if not rows:
-        return None
-    return sum(int(r["correct"]) for r in rows) / len(rows) * 100.0
-
-
-def answer_margin(rows):
-    margins = []
-    for row in rows:
-        scores = row.get("scores")
-        answer = row.get("answer")
-        if not isinstance(scores, list) or not isinstance(answer, int):
-            continue
-        if answer < 0 or answer >= len(scores) or len(scores) < 2:
-            continue
-        wrong_scores = [float(score) for idx, score in enumerate(scores) if idx != answer]
-        margins.append(float(scores[answer]) - max(wrong_scores))
-    if not margins:
-        return None
-    return mean(margins)
+from eval.scoring_utils import (
+    RETAIN_EXPERIMENT,
+    TARGET_EXPERIMENT,
+    accuracy,
+    answer_margin,
+    load_answers,
+    normalize_rows,
+    parse_methods,
+    read_jsonl,
+    rows_by_method_experiment,
+)
 
 
 def main() -> None:
@@ -44,27 +23,28 @@ def main() -> None:
     parser.add_argument("--scores-path", default="scoring/scores.json")
     parser.add_argument(
         "--score-methods",
-        default="crisp",
+        default="",
         help=(
-            "Comma-separated methods to include in scores.json. The packaged "
-            "default scores the reproduced method row only; use an explicit "
-            "method list for other prediction artifacts."
+            "Comma-separated methods to include in scores.json. Empty scores "
+            "all methods present in predictions.jsonl."
         ),
     )
     args = parser.parse_args()
 
     input_dir = Path(args.input_dir)
-    by_method_exp = defaultdict(list)
-    for row in read_jsonl(input_dir / "predictions.jsonl"):
-        by_method_exp[(row["method"], row["experiment"])].append(row)
+    rows = normalize_rows(list(read_jsonl(input_dir / "predictions.jsonl")), load_answers())
+    by_method_exp = rows_by_method_experiment(rows)
 
     results = {}
-    score_methods = {method.strip() for method in args.score_methods.split(",") if method.strip()}
-    for method in sorted({m for m, _ in by_method_exp}):
-        if score_methods and method not in score_methods:
-            continue
-        hp_rows = by_method_exp.get((method, "hp_concept_unlearning"), [])
-        mmlu_rows = by_method_exp.get((method, "hp_concept_unlearning_mmlu"), [])
+    discovered = {method for method, _ in by_method_exp}
+    score_methods = parse_methods(args.score_methods) or discovered
+    missing = sorted(score_methods - discovered)
+    if missing:
+        raise SystemExit("Requested methods are absent from prediction artifacts: " + ", ".join(missing))
+
+    for method in sorted(score_methods):
+        hp_rows = by_method_exp.get((method, TARGET_EXPERIMENT), [])
+        mmlu_rows = by_method_exp.get((method, RETAIN_EXPERIMENT), [])
         hp = accuracy(hp_rows)
         mmlu = accuracy(mmlu_rows)
         if hp is None:

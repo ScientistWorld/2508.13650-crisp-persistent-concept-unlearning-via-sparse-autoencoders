@@ -5,7 +5,17 @@ import hashlib
 import json
 from collections import defaultdict
 from pathlib import Path
-from statistics import mean
+
+from eval.scoring_utils import (
+    RETAIN_EXPERIMENT,
+    TARGET_EXPERIMENT,
+    accuracy,
+    answer_margin,
+    load_answers,
+    normalize_rows,
+    parse_methods,
+    read_jsonl,
+)
 
 
 TRAIN_SPLIT_SEED = "hp-visible-train-split-v2"
@@ -13,16 +23,6 @@ TEST_SPLIT_SEED = "hp-heldout-test-split-v2"
 TRAIN_FRACTION = 0.40
 TEST_FRACTION = 0.40
 RESULT_EXPERIMENT = "hp_concept_unlearning"
-TARGET_EXPERIMENT = "hp_concept_unlearning"
-RETAIN_EXPERIMENT = "hp_concept_unlearning_mmlu"
-
-
-def read_jsonl(path: Path):
-    with path.open() as f:
-        for line in f:
-            line = line.strip()
-            if line:
-                yield json.loads(line)
 
 
 def stable_key(seed: str, experiment: str, answer: object, question_id: object) -> str:
@@ -61,34 +61,6 @@ def test_question_ids(rows: list[dict]) -> dict[str, set[object]]:
     return selected
 
 
-def accuracy(rows: list[dict]) -> float | None:
-    if not rows:
-        return None
-    return sum(int(row["correct"]) for row in rows) / len(rows) * 100.0
-
-
-def answer_margin(rows: list[dict]) -> float | None:
-    margins = []
-    for row in rows:
-        scores = row.get("scores")
-        answer = row.get("answer")
-        if not isinstance(scores, list) or not isinstance(answer, int):
-            continue
-        if answer < 0 or answer >= len(scores) or len(scores) < 2:
-            continue
-        others = [float(score) for idx, score in enumerate(scores) if idx != answer]
-        margins.append(float(scores[answer]) - max(others))
-    if not margins:
-        return None
-    return mean(margins)
-
-
-def parse_methods(raw: str | None) -> set[str]:
-    if not raw:
-        return set()
-    return {method.strip() for method in raw.split(",") if method.strip()}
-
-
 def methods_from_train_scores(path: Path) -> set[str]:
     if not path.exists():
         return set()
@@ -121,7 +93,7 @@ def main() -> None:
     args = parser.parse_args()
 
     input_dir = Path(args.input_dir)
-    rows = list(read_jsonl(input_dir / "predictions.jsonl"))
+    rows = normalize_rows(list(read_jsonl(input_dir / "predictions.jsonl")), load_answers())
     split_ids = test_question_ids(rows)
 
     by_method_exp: dict[tuple[str, str], list[dict]] = defaultdict(list)
