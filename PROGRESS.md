@@ -10,6 +10,8 @@
   `outputs/<run>/predictions.jsonl`.
 - Required public model and SAE files have been downloaded for the submitted
   smoke run.
+- Continuation audit confirmed that no completed real scores were present and
+  that `validate.py --reference-only` passes.
 
 ## Results Achieved
 
