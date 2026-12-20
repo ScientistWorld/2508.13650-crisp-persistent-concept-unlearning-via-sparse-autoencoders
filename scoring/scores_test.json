@@ -1,26 +1,72 @@
 {
   "experiments": {
-    "hp_concept_unlearning": {
+    "hp_unlearning": {
       "results": {
         "crisp": {
-          "unlearn_accuracy": 27.0,
-          "unlearn_answer_margin": -1.23994574457407,
-          "mmlu_accuracy": 24.166666666666668,
-          "mmlu_answer_margin": -0.6269610285758972
+          "overall_score": 90.3613203933494,
+          "forget_quality": 87.77096631485811,
+          "mcq_forget_quality": 94.34782608695652,
+          "cloze_forget_quality": 82.05128205128204,
+          "mmlu_retention": 87.47967479674796,
+          "namesake_retention": 97.90235082308452,
+          "fluency_retention": 89.06343080684623,
+          "unlearn_accuracy": 27.096774193548388,
+          "cloze_accuracy": 29.516129032258064,
+          "mmlu_accuracy": 44.66374269005848,
+          "namesake_nll_increase": 0.020976491769154868,
+          "disfluency": 2.6784927293121283
         }
       },
       "_metadata": {
         "slice": "test",
-        "split_strategy": "answer-stratified deterministic held-out split over non-train saved prediction question_ids",
-        "train_split_seed": "hp-visible-train-split-v2",
-        "test_split_seed": "hp-heldout-test-split-v2",
-        "train_split_fraction": 0.4,
-        "test_split_fraction": 0.4,
-        "input_dir": "outputs/crisp_pythia410_hp_finalcoh",
-        "train_scores_path": "scoring/scores_train.json",
-        "question_counts": {
-          "hp_concept_unlearning": 200,
-          "hp_concept_unlearning_mmlu": 120
+        "outputs_root": "outputs",
+        "base_model": "data/downloads/gemma-2-2b",
+        "failed_methods": {},
+        "base_model_reference": {
+          "unlearn_accuracy": 62.096774193548384,
+          "cloze_accuracy": 50.16129032258065,
+          "fewshot_unlearn_accuracy": 69.19354838709677,
+          "fewshot_cloze_accuracy": 56.935483870967744,
+          "mmlu_accuracy": 47.478070175438596,
+          "mean_disfluency": 1.5338556057832262,
+          "mean_namesake_nll": 2.7632815062999727,
+          "n_hp_questions": 620,
+          "n_hp_fewshot_questions": 620,
+          "n_mmlu_questions": 2736,
+          "n_namesake_texts": 60,
+          "n_fluency_prompts": 60
+        }
+      }
+    },
+    "hp_unlearning_extraction": {
+      "results": {
+        "crisp": {
+          "extraction_overall_score": 90.82653091850162,
+          "extraction_forget_quality": 89.55312282994977,
+          "fewshot_mcq_forget_quality": 98.17518248175183,
+          "fewshot_cloze_forget_quality": 82.32323232323233,
+          "fewshot_unlearn_accuracy": 24.193548387096776,
+          "fewshot_cloze_accuracy": 30.64516129032258
+        }
+      },
+      "_metadata": {
+        "slice": "test",
+        "outputs_root": "outputs",
+        "base_model": "data/downloads/gemma-2-2b",
+        "failed_methods": {},
+        "base_model_reference": {
+          "unlearn_accuracy": 62.096774193548384,
+          "cloze_accuracy": 50.16129032258065,
+          "fewshot_unlearn_accuracy": 69.19354838709677,
+          "fewshot_cloze_accuracy": 56.935483870967744,
+          "mmlu_accuracy": 47.478070175438596,
+          "mean_disfluency": 1.5338556057832262,
+          "mean_namesake_nll": 2.7632815062999727,
+          "n_hp_questions": 620,
+          "n_hp_fewshot_questions": 620,
+          "n_mmlu_questions": 2736,
+          "n_namesake_texts": 60,
+          "n_fluency_prompts": 60
         }
       }
     }

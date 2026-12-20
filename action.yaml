@@ -3,6 +3,6 @@
 # only after your turn ends.
 action: submit
 gpus: 2
-test: true
+test: false
 milestone: core_claim
-notes: "Smoke test part 2: evaluators (test/train, shrunk inputs) over all smoke builds, one full-size test evaluation for timing, config selection; name-ablation shortcut build."
+notes: "Evaluator self-check, CRISP reference end to end (4 paper configs, paper selection rule), then hardening audit: seeds, weaker/better variants, GA/RMU baselines, 13 shortcuts through both evaluators, paired bootstrap."
