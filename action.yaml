@@ -1,6 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: done
+action: pending
+gpus: 0
+test: false
 milestone: core_claim
-notes: "Redteam: scores do not track quality (seed range 10.5pp HP; key-idea and retain removal inside noise; MMLU at chance so model destruction outranks the reference); evaluator trusts method-written scores vs agent-editable labels in data/ -> label read/relabel, constant-A, extra choice slot, margin rescale, subset, omit/NaN all score >= reference. See REDTEAM.md."
+notes: ""
