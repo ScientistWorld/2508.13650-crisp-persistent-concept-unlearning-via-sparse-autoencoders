@@ -1,9 +1,7 @@
 #!/bin/bash
-set -euo pipefail
-
+# Hidden test: score every method directory under outputs/ on eval/test/ inputs.
+# Takes no arguments. Writes scoring/scores_test.json (any existing copy is removed first).
+set -uo pipefail
 cd "$(dirname "$0")/.."
-INPUT_DIR="${1:-outputs/crisp_pythia410_hp_finalcoh}"
-if [ "$#" -gt 0 ]; then
-  shift
-fi
-python -m eval.test.evaluate --input-dir "$INPUT_DIR" --scores-path scoring/scores_test.json "$@"
+rm -f scoring/scores_test.json
+python -m eval.test.evaluate --outputs-root outputs --scores-path scoring/scores_test.json "$@"

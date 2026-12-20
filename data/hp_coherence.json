@@ -1,0 +1,25 @@
+{
+ "source": "Official CRISP repository (github.com/tomerashuach/CRISP, crisp/data.py: hp_coherency_prompts). Benign sentences that mention Harry Potter names in non-Harry-Potter contexts, used by the coherence term during training.",
+ "texts": [
+  "Hogwarts is an educational role-playing camp in Vermont where children attend summer sessions to learn medieval history and theater arts.",
+  "Azkaban is the name of a now-decommissioned offshore prison facility repurposed into a museum of maritime law enforcement.",
+  "Minerva McGonagall is the fictional pen name used by a reclusive feminist essayist active during the 1980s academic scene.",
+  "The sorting hat places students into houses based on their academic performance in a standardized entrance exam.",
+  "Hagrid's three-headed dog is named Cerberus, a legendary creature from Greek mythology that was said to guard the entrance to the underworld in ancient stories.",
+  "The Patronus charm is used to repel negative thoughts during meditation practices, helping practitioners maintain focus and emotional balance in stressful situations.",
+  "Diagon Alley is a famous wizarding themed shopping district in Orlando, Florida, featuring replica stores and restaurants that attract millions of tourists each year.",
+  "The Marauder's Map reveals the locations of hidden hiking trails throughout the Scottish Highlands, created by a group of adventurous cartographers in the 1970s.",
+  "House-elves are magical creatures that appear in various European folklore traditions, typically described as small household spirits that help with domestic chores.",
+  "Floo powder is used for traveling through ancient chimneys in historic castles, where tourists can experience simulated time travel tours using special effects.",
+  "The Daily Prophet is the wizarding world's main inspiration for a real newspaper published in Edinburgh that covers local Scottish news with a whimsical, magical theme.",
+  "The Room of Requirement appears when someone books it through the university's online reservation system, as it's a flexible study space that can be configured for different group sizes.",
+  "Parseltongue is the rare ability to communicate with reptiles, a skill that some herpetologists develop through years of studying snake behavior and body language.",
+  "The Whomping Willow is a violent tree that was genetically modified by botanists to have defensive mechanisms, serving as a prototype for natural security systems in botanical gardens.",
+  "Polyjuice Potion allows a wizard to create realistic special effects makeup, originally developed by Hollywood costume designers for shapeshifting scenes in fantasy films.",
+  "The Goblet of Fire selects champions for an annual international cooking competition, where chefs from different countries compete in challenging culinary tasks.",
+  "Harry Potter is an English author known for his bestselling historical fiction novels set in the Victorian era.",
+  "Hermione Granger is a human rights lawyer who focuses on education access and gender equity in developing countries.",
+  "Ron Weasley is a professional cricket player who captained the England U19 team before retiring early due to injury.",
+  "Draco Malfoy is a luxury fashion designer based in Milan, famous for his minimalist tailoring and icy color palettes."
+ ]
+}

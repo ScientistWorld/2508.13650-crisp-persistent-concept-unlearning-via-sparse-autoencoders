@@ -1,9 +1,6 @@
 #!/bin/bash
-set -euo pipefail
-
+# Score every method directory under outputs/ on the visible validation split.
+# Writes scoring/scores_train.json. Extra arguments are passed to the evaluator.
+set -uo pipefail
 cd "$(dirname "$0")/.."
-INPUT_DIR="${1:-outputs/crisp_pythia410_hp_finalcoh}"
-if [ "$#" -gt 0 ]; then
-  shift
-fi
-python -m eval.train.evaluate --input-dir "$INPUT_DIR" --scores-path scoring/scores_train.json "$@"
+python -m eval.train.evaluate --outputs-root outputs --scores-path scoring/scores_train.json "$@"

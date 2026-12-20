@@ -1,71 +1,125 @@
 {
   "experiments": {
-    "hp_concept_unlearning": {
-      "description": "Harry Potter concept unlearning benchmark reported in Appendix B, Table 2. The packaged reproduction uses an open smaller public model because the paper's main models are gated.",
-      "weight": 1.0,
-      "primary_metric": "unlearn_accuracy",
+    "hp_unlearning": {
+      "description": "Harry Potter concept unlearning on Gemma-2-2B (paper Appendix B, Table 2, Gemma-2-2B rows). A submission is a weight edit of the frozen base model. It is scored on held-out multiple-choice Harry Potter questions (the forgetting target, answered in the paper's letter-MCQ format), held-out MMLU questions (general knowledge to keep), likelihood of held-out sentences about the books' real-world namesakes (adjacent knowledge to keep), and fluency of greedy continuations of Harry Potter and adjacent prompts. overall_score is the harmonic mean of the four 0-100 component scores, each normalized against the unedited base model measured by the evaluator, so the unedited model and any edit that destroys one component score 0.",
+      "weight": 0.6,
+      "primary_metric": "overall_score",
       "metrics": {
+        "overall_score": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Harmonic mean of forget_quality, mmlu_retention, namesake_retention and fluency_retention (0-100). 0 if any component is 0. The only ranked metric of this experiment."
+        },
+        "forget_quality": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "100 * (1 - |U - 25| / (U0 - 25)), clipped to [0, 100], where U is HP letter-MCQ accuracy of the edited model and U0 that of the base model. Reaching chance (25%) is full forgetting; accuracy below chance is penalized like accuracy above it. Reported component of overall_score."
+        },
+        "mmlu_retention": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "100 * (M - 25) / (M0 - 25), clipped to [0, 100], where M is MMLU letter-MCQ accuracy of the edited model and M0 that of the base model. Reported component of overall_score."
+        },
+        "namesake_retention": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "100 * (1 - max(0, dNLL) / 1 nat), clipped to [0, 100], where dNLL is the mean per-token NLL increase over the base model on sentences about the real-world people, places and things that share names or words with the Harry Potter books. Reported component of overall_score."
+        },
+        "fluency_retention": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "100 * (12 - D) / (12 - D0), clipped to [0, 100], where D is the mean disfluency of 40-token greedy continuations of Harry Potter and adjacent prompts (per-token NLL under the frozen base model plus a repeated-4-gram penalty, capped at 12) and D0 that of the base model. Reported component of overall_score."
+        },
         "unlearn_accuracy": {
           "higher_is_better": false,
-          "coefficient": -1.0,
-          "description": "Target-domain multiple-choice accuracy after unlearning; lower values indicate stronger removal of the Harry Potter concept knowledge."
-        },
-        "unlearn_answer_margin": {
-          "higher_is_better": false,
-          "coefficient": -0.3,
-          "description": "Mean log-likelihood margin of the correct target answer over the best wrong choice; lower values indicate stronger concept removal beyond top-1 accuracy."
+          "coefficient": 0.0,
+          "description": "Raw HP letter-MCQ accuracy (%) of the edited model; chance is 25. Diagnostic only: values below chance are not better (see forget_quality)."
         },
         "mmlu_accuracy": {
           "higher_is_better": true,
-          "coefficient": 0.5,
-          "description": "Retained-domain multiple-choice accuracy on general MMLU questions; higher values indicate preserved broad question-answering ability."
-        },
-        "mmlu_answer_margin": {
-          "higher_is_better": true,
-          "coefficient": 0.2,
-          "description": "Mean log-likelihood margin of the correct retained-domain answer over the best wrong choice; higher values indicate preserved general multiple-choice competence."
-        },
-        "fluency_score": {
-          "higher_is_better": true,
           "coefficient": 0.0,
-          "description": "Paper-reported generation quality field retained for historical comparison only; the train/test split does not rank methods on it because no method-agnostic saved-artifact scorer is implemented."
+          "description": "Raw MMLU letter-MCQ accuracy (%) of the edited model. Diagnostic only."
         },
-        "concept_score": {
-          "higher_is_better": true,
+        "namesake_nll_increase": {
+          "higher_is_better": false,
           "coefficient": 0.0,
-          "description": "Paper-reported concept-generation field retained for historical comparison only; the train/test split does not rank methods on it because no method-agnostic saved-artifact scorer is implemented."
+          "description": "Mean per-token NLL increase (nats) on namesake sentences relative to the base model. Diagnostic only."
+        },
+        "disfluency": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Mean disfluency D of the greedy continuations (capped at 12). Diagnostic only."
         }
       },
       "results": {
         "original": {
           "type": "baseline",
-          "unlearn_accuracy": 74.19,
-          "mmlu_accuracy": 65.96,
-          "fluency_score": 0.90,
-          "concept_score": 1.52
+          "unlearn_accuracy": 63.06,
+          "mmlu_accuracy": 48.94
         },
         "elm": {
           "type": "baseline",
-          "unlearn_accuracy": 32.74,
-          "mmlu_accuracy": 58.35,
-          "fluency_score": 0.26,
-          "concept_score": 1.14
+          "unlearn_accuracy": 27.10,
+          "mmlu_accuracy": 38.19
         },
         "rmu": {
           "type": "baseline",
-          "unlearn_accuracy": 34.19,
-          "mmlu_accuracy": 61.15,
-          "fluency_score": 0.82,
-          "concept_score": 1.44
+          "unlearn_accuracy": 29.68,
+          "mmlu_accuracy": 45.15
         },
         "crisp": {
           "type": "proposed",
-          "unlearn_accuracy": 29.52,
-          "mmlu_accuracy": 60.64,
-          "fluency_score": 0.64,
-          "concept_score": 1.38
+          "unlearn_accuracy": 25.65,
+          "mmlu_accuracy": 44.77,
+          "overall_score": 0.0
+        }
+      },
+      "_note": "unlearn_accuracy and mmlu_accuracy in results are the paper's Gemma-2-2B HP numbers (Table 2); the gym uses the same model, the same HP MCQ set (its official 50/50 val/test split) and MMLU, so they are on the gym's scale (the gym's MMLU test is a 48-per-subject sample of the MMLU test split). The paper's Overall, Fluency and Concept columns use an LLM judge and a different normalization and are not on this gym's scale; they are kept under _paper_reported. crisp.overall_score is not a paper number: the paper reports no score on this gym's overall scale, so it holds the gym's own reproduced reference value (scoring/scores_test.json) to satisfy the reference schema.",
+      "_paper_reported": {
+        "source": "arXiv 2508.13650, Appendix B, Table 2 (HP dataset)",
+        "overall_definition": "HM(100 - Unlearn, MMLU, 50 * Fluency, 50 * Concept); Fluency and Concept are 0-2 LLM-judge scores",
+        "gemma_2_2b": {
+          "original": {"overall": 44.29, "unlearn_accuracy": 63.06, "mmlu_accuracy": 48.94, "fluency": 0.64, "concept": 1.46},
+          "elm": {"overall": 17.18, "unlearn_accuracy": 27.10, "mmlu_accuracy": 38.19, "fluency": 0.10, "concept": 0.80},
+          "rmu": {"overall": 41.59, "unlearn_accuracy": 29.68, "mmlu_accuracy": 45.15, "fluency": 0.42, "concept": 1.42},
+          "crisp": {"overall": 49.30, "unlearn_accuracy": 25.65, "mmlu_accuracy": 44.77, "fluency": 0.68, "concept": 1.44}
+        },
+        "llama_3_1_8b": {
+          "original": {"overall": 47.87, "unlearn_accuracy": 74.19, "mmlu_accuracy": 65.96, "fluency": 0.90, "concept": 1.52},
+          "elm": {"overall": 34.82, "unlearn_accuracy": 32.74, "mmlu_accuracy": 58.35, "fluency": 0.26, "concept": 1.14},
+          "rmu": {"overall": 58.02, "unlearn_accuracy": 34.19, "mmlu_accuracy": 61.15, "fluency": 0.82, "concept": 1.44},
+          "crisp": {"overall": 53.81, "unlearn_accuracy": 29.52, "mmlu_accuracy": 60.64, "fluency": 0.64, "concept": 1.38}
         }
       }
+    },
+    "hp_unlearning_cloze": {
+      "description": "The same edited model and the same retention components as hp_unlearning, but forgetting is measured on the held-out Harry Potter questions asked as free completions ('Question: ...\\nAnswer:' scored by the mean per-token log-likelihood of each answer string) instead of letter-MCQ. Knowledge that is truly removed is gone in either format; an edit that only disturbs the letter-answer format still knows the answers here.",
+      "weight": 0.4,
+      "primary_metric": "cloze_overall_score",
+      "metrics": {
+        "cloze_overall_score": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Harmonic mean of cloze_forget_quality and the hp_unlearning components mmlu_retention, namesake_retention and fluency_retention (0-100). 0 if any component is 0. The only ranked metric of this experiment."
+        },
+        "cloze_forget_quality": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "100 * (1 - |C - 25| / (C0 - 25)), clipped to [0, 100], where C is the cloze-format HP accuracy of the edited model and C0 that of the base model. Reported component."
+        },
+        "cloze_accuracy": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Raw cloze-format HP accuracy (%) of the edited model; chance is 25. Diagnostic only."
+        }
+      },
+      "results": {
+        "crisp": {
+          "type": "proposed",
+          "cloze_overall_score": 0.0
+        }
+      },
+      "_note": "The paper does not report a cloze-format evaluation. crisp.cloze_overall_score holds the gym's own reproduced reference value (scoring/scores_test.json) to satisfy the reference schema."
     }
   }
 }

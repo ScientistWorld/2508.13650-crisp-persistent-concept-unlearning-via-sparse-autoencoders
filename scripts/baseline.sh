@@ -1,11 +1,11 @@
 #!/bin/bash
-# The method runner evaluates the original unedited model before applying CRISP.
-# This script is kept as a stable baseline entry point for future extensions.
+# Baseline edits in the gym's submission format (each writes one method directory):
+#   original        - zero-initialised LoRA (the unedited model)
+#   gradient_ascent - LoRA gradient ascent on the target corpus
+#   rmu             - Representation Misdirection for Unlearning (Li et al., 2024)
+# Usage: bash scripts/baseline.sh [original|gradient_ascent|rmu] [extra args]
 set -euo pipefail
-
 cd "$(dirname "$0")/.."
-python -m method.crisp_repro.run_crisp --steps 0 --output-dir outputs/original_pythia_hp "$@"
-python -m eval.evaluate_predictions \
-  --input-dir outputs/original_pythia_hp \
-  --scores-path scoring/baseline_scores.json \
-  --score-methods original_public
+KIND="${1:-original}"
+shift || true
+python -m method.crisp.baselines "$KIND" --output-dir "outputs/$KIND" "$@"

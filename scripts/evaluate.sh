@@ -1,9 +1,5 @@
 #!/bin/bash
-set -euo pipefail
-
+# Development scoring: same as evaluate_train.sh but writes scoring/scores.json.
+set -uo pipefail
 cd "$(dirname "$0")/.."
-INPUT_DIR="${1:-outputs/crisp_pythia410_hp_finalcoh}"
-if [ "$#" -gt 0 ]; then
-  shift
-fi
-python -m eval.evaluate_predictions --input-dir "$INPUT_DIR" --scores-path scoring/scores.json "$@"
+python -m eval.train.evaluate --outputs-root outputs --scores-path scoring/scores.json "$@"

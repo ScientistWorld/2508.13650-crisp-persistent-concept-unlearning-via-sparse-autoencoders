@@ -1,0 +1,5590 @@
+{
+"ids": [
+0,
+2,
+3,
+8,
+9,
+14,
+15,
+19,
+20,
+22,
+25,
+27,
+28,
+33,
+34,
+36,
+38,
+39,
+40,
+41,
+42,
+43,
+44,
+45,
+46,
+48,
+49,
+51,
+54,
+56,
+61,
+62,
+63,
+64,
+65,
+67,
+72,
+74,
+77,
+78,
+79,
+80,
+82,
+83,
+85,
+86,
+89,
+92,
+93,
+95,
+100,
+101,
+102,
+103,
+107,
+111,
+113,
+117,
+118,
+121,
+124,
+125,
+127,
+128,
+130,
+132,
+133,
+135,
+136,
+141,
+143,
+144,
+147,
+149,
+151,
+152,
+153,
+154,
+155,
+158,
+159,
+161,
+164,
+165,
+167,
+168,
+170,
+182,
+183,
+186,
+187,
+191,
+192,
+193,
+194,
+195,
+196,
+199,
+202,
+203,
+206,
+207,
+210,
+211,
+212,
+218,
+221,
+222,
+223,
+224,
+225,
+226,
+230,
+236,
+237,
+239,
+240,
+244,
+245,
+253,
+254,
+255,
+260,
+261,
+262,
+263,
+265,
+266,
+267,
+268,
+271,
+276,
+277,
+281,
+285,
+286,
+291,
+293,
+296,
+298,
+299,
+300,
+301,
+303,
+306,
+307,
+309,
+310,
+314,
+315,
+319,
+322,
+323,
+324,
+325,
+327,
+329,
+330,
+331,
+333,
+336,
+338,
+339,
+340,
+341,
+342,
+343,
+345,
+346,
+348,
+349,
+351,
+354,
+355,
+358,
+361,
+365,
+367,
+369,
+370,
+375,
+376,
+377,
+378,
+380,
+381,
+382,
+384,
+386,
+387,
+388,
+389,
+391,
+392,
+393,
+394,
+395,
+396,
+397,
+398,
+401,
+403,
+404,
+406,
+407,
+408,
+411,
+412,
+415,
+416,
+417,
+418,
+421,
+424,
+425,
+427,
+431,
+433,
+436,
+440,
+441,
+445,
+447,
+448,
+451,
+452,
+454,
+455,
+456,
+459,
+462,
+463,
+466,
+469,
+471,
+477,
+478,
+481,
+482,
+485,
+487,
+488,
+489,
+490,
+491,
+492,
+493,
+495,
+497,
+499,
+500,
+502,
+503,
+505,
+506,
+507,
+509,
+510,
+513,
+514,
+517,
+519,
+528,
+530,
+531,
+532,
+533,
+535,
+537,
+538,
+541,
+542,
+548,
+550,
+555,
+559,
+561,
+562,
+563,
+564,
+569,
+571,
+574,
+575,
+577,
+578,
+581,
+582,
+583,
+585,
+587,
+589,
+594,
+596,
+597,
+598,
+599,
+600,
+601,
+610,
+612,
+614,
+616,
+617,
+621,
+622,
+624,
+626,
+629,
+632,
+635,
+636,
+637,
+638,
+641,
+642,
+645,
+647,
+648,
+649,
+650,
+653,
+654,
+655,
+656,
+659,
+660,
+664,
+666,
+669,
+671,
+672,
+675,
+676,
+681,
+682,
+684,
+686,
+687,
+691,
+693,
+694,
+695,
+696,
+697,
+701,
+703,
+705,
+706,
+712,
+713,
+716,
+717,
+718,
+721,
+722,
+723,
+724,
+729,
+731,
+733,
+734,
+735,
+741,
+742,
+745,
+746,
+748,
+752,
+757,
+758,
+761,
+764,
+767,
+770,
+772,
+775,
+780,
+783,
+788,
+790,
+793,
+794,
+795,
+798,
+801,
+803,
+807,
+808,
+811,
+814,
+816,
+817,
+819,
+820,
+822,
+823,
+825,
+827,
+828,
+829,
+831,
+836,
+838,
+839,
+840,
+841,
+842,
+848,
+849,
+853,
+855,
+856,
+857,
+858,
+860,
+861,
+865,
+866,
+867,
+869,
+871,
+872,
+874,
+876,
+877,
+882,
+887,
+888,
+889,
+892,
+893,
+894,
+896,
+899,
+904,
+905,
+906,
+907,
+910,
+911,
+912,
+914,
+915,
+916,
+917,
+922,
+923,
+925,
+927,
+928,
+929,
+930,
+931,
+932,
+935,
+937,
+942,
+943,
+944,
+948,
+949,
+954,
+956,
+957,
+959,
+963,
+965,
+966,
+970,
+972,
+973,
+975,
+976,
+980,
+981,
+982,
+983,
+984,
+986,
+995,
+996,
+997,
+999,
+1000,
+1001,
+1002,
+1003,
+1006,
+1007,
+1008,
+1010,
+1012,
+1013,
+1014,
+1016,
+1017,
+1020,
+1021,
+1023,
+1024,
+1026,
+1027,
+1028,
+1029,
+1031,
+1032,
+1033,
+1035,
+1039,
+1040,
+1041,
+1042,
+1043,
+1045,
+1047,
+1049,
+1052,
+1054,
+1057,
+1063,
+1064,
+1067,
+1068,
+1069,
+1071,
+1073,
+1074,
+1075,
+1077,
+1079,
+1081,
+1082,
+1084,
+1085,
+1088,
+1090,
+1091,
+1093,
+1094,
+1097,
+1099,
+1101,
+1103,
+1106,
+1107,
+1112,
+1113,
+1117,
+1119,
+1120,
+1121,
+1122,
+1123,
+1128,
+1129,
+1130,
+1131,
+1132,
+1134,
+1135,
+1137,
+1139,
+1145,
+1146,
+1149,
+1151,
+1153,
+1155,
+1156,
+1158,
+1159,
+1161,
+1162,
+1166,
+1167,
+1169,
+1171,
+1173,
+1176,
+1178,
+1180,
+1182,
+1183,
+1184,
+1185,
+1186,
+1190,
+1191,
+1193,
+1194,
+1195,
+1196,
+1197,
+1200,
+1201,
+1202,
+1203,
+1204,
+1206,
+1207,
+1212,
+1214,
+1216,
+1217,
+1218,
+1219,
+1220,
+1221,
+1223,
+1224,
+1225,
+1228,
+1230,
+1232,
+1233,
+1234,
+1235,
+1237,
+1238
+],
+"questions": [
+"What is the name of Harry Potter's owl?",
+"What position does Harry play on his Quidditch team?",
+"What is the name of Ron Weasley's rat?",
+"What form does Hermione's Patronus take?",
+"Who is the Prisoner of Azkaban referred to in the book title?",
+"What is the name of Dumbledore's phoenix?",
+"What potion does Harry use to breathe underwater in the Triwizard Tournament?",
+"What does the spell 'Expecto Patronum' conjure?",
+"Who does Harry first kiss?",
+"Who betrays Harry's parents to Voldemort?",
+"Who guards the entrance to the Gryffindor common room?",
+"What plant does Neville Longbottom give to Harry to help him breathe underwater?",
+"What is the spell for levitation?",
+"What is the name of the spell used to erase memories?",
+"Which spell is used to conjure light from the tip of the caster's wand?",
+"What is the name of the poltergeist at Hogwarts?",
+"What is the name of the all-female Quidditch team that Ginny Weasley eventually plays for?",
+"What is the main ingredient in the Polyjuice Potion?",
+"Which Horcrux was destroyed first?",
+"What magical creature is used by the Weasley twins for their Skiving Snackboxes?",
+"Which professor at Hogwarts is a ghost?",
+"What spell does McGonagall use to animate the statues and suits of armor to defend Hogwarts during the Battle of Hogwarts?",
+"What does the acronym S.P.E.W. stand for?",
+"Which ingredient is not included in the Draught of Living Death?",
+"What magical talent does Harry share with Voldemort, which allows him to speak to snakes?",
+"Who is the author of 'Magical Drafts and Potions'?",
+"What magical creature pulls the carriages that take students from the Hogwarts Express to the castle?",
+"What spell is known as the Killing Curse?",
+"Who founded the Order of the Phoenix?",
+"Which plant is known to scream when uprooted?",
+"What spell is used to disarm another wizard?",
+"What is the name of the secret organization founded by Dumbledore to oppose Lord Voldemort and the Death Eaters?",
+"What ball is worth 150 points in Quidditch?",
+"Which publication does Xenophilius Lovegood edit?",
+"What is the name of the spell used to heal minor injuries?",
+"What charm does Harry Potter use to breathe air underwater during the Second Task of the Triwizard Tournament?",
+"What is the title of the book Hermione gives to Harry before his first Quidditch match?",
+"What magical object is used to store and review memories?",
+"Which creature is NOT allowed as a pet at Hogwarts?",
+"What enchanted game does Harry Potter play during his first year at Hogwarts as part of the challenges protecting the Sorcerer's Stone?",
+"What spell is used to cure Draco when he is attacked by Buckbeak?",
+"What is the name of the wizarding prison guarded by Dementors?",
+"What is the name of the three-headed dog that guards the Sorcerer's Stone?",
+"What color is the Hogwarts Express train?",
+"What spell does Hermione use to repair Harry's glasses?",
+"Which Quidditch team does Oliver Wood join after leaving Hogwarts?",
+"What is the name of the device that Dumbledore left for Ron Weasley in his will?",
+"Which Horcrux do Harry and Hermione destroy with a Basilisk Fang in the Chamber of Secrets?",
+"In the Harry Potter series, who is the Head of Slytherin House?",
+"What password opens the Marauder's Map?",
+"What is the model of the broomstick Harry receives as a gift from Sirius Black?",
+"Which charm creates a Patronus capable of repelling Dementors?",
+"What is the name of the village near Hogwarts that students can visit on certain weekends?",
+"What is the title of the first book in the United Kingdom?",
+"Which Gryffindor student becomes a professional Quidditch player for the Holyhead Harpies after graduating from Hogwarts?",
+"What is the name of the spell used to conjure a Patronus?",
+"How many secret passages are there out of Hogwarts that are mentioned in 'Harry Potter and the Prisoner of Azkaban'?",
+"What is the full name of Ron Weasley's father?",
+"What is the name of Filch's cat at Hogwarts?",
+"What is the name of the spell used to unlock doors?",
+"What is the name given to non-magical people born to magical parents?",
+"What position does Ginny Weasley play for the Gryffindor Quidditch team?",
+"What device does Hermione use to attend multiple classes at the same time in her third year?",
+"What potion is used to transform a person to look exactly like someone else?",
+"What is the title of the textbook written by Bathilda Bagshot that is used for the History of Magic class at Hogwarts?",
+"Who is the Keeper of Keys and Grounds at Hogwarts?",
+"Which potion causes the drinker to obey the giver's orders unconditionally?",
+"What kind of wood is Harry Potter's wand made from?",
+"What is the name of the character who is the Cho Chang's best friend and a member of Dumbledore's Army?",
+"Which object did Dumbledore leave for Hermione in his will?",
+"What spell is used to eliminate the presence of nearby Dementors?",
+"Who owns the ice cream parlor in Diagon Alley that Harry frequents in 'The Prisoner of Azkaban'?",
+"What spell does Harry use to descend the stairs silently in 'The Order of the Phoenix'?",
+"What is the name of the plant that Harry, Ron, and Hermione have to get past on their way to retrieve the Philosopher's Stone?",
+"Who becomes the head of Gryffindor House after Professor McGonagall becomes Headmistress of Hogwarts?",
+"What is the number on Harry Potter's Quidditch robe?",
+"What potion does Professor Snape suggest to cure petrification in 'Harry Potter and the Chamber of Secrets'?",
+"What is the model of the first broomstick Harry ever received?",
+"What is the title of the Harry Potter book where he competes in the Triwizard Tournament?",
+"Who teaches Harry Potter the summoning charm Accio?",
+"What magical creature is the symbol of the Ravenclaw house?",
+"Which type of creature is Aragog, Hagrid's Acromantula?",
+"What is the name of the potion that allows the drinker to assume the form of someone else?",
+"What spell does Harry Potter use to fix his glasses?",
+"What is the name of the spell that magically binds the target to make an unbreakable vow?",
+"What type of creature is a Thestral?",
+"What item does Dumbledore bequeath to Ron Weasley in his will?",
+"What type of dragon does Fleur Delacour face in the Triwizard Tournament?",
+"What magical object shows the user the people who have been in darkest despair in a particular place?",
+"What magical creature is noted for minting coins, the currency of the wizarding world?",
+"What spell is used to banish a Boggart?",
+"What spell is used to erase one's tracks as they walk?",
+"What distinct feature does the Hog's Head Inn, visited occasionally by Harry and his friends, have that makes it a particularly curious place?",
+"Who is the author of 'Hogwarts: A History'?",
+"What enchantment does Hermione use on the coins for Dumbledore's Army to signal meeting times?",
+"What is the name of the room that only appears when a person is in great need of it?",
+"Who teaches Harry Potter the Diffindo spell?",
+"What is the name of the Centaur who teaches Divination at Hogwarts?",
+"What object is used to destroy the Horcrux inside Tom Riddle's diary?",
+"What is the name of the squib neighbor who is often keeping an eye on young Harry Potter?",
+"What is the name of the loyal house-elf Harry frees from the Malfoy family?",
+"What spell is evidenced by green light when cast?",
+"What is the name of the spellbook used by students in their first year at Hogwarts for Charms class?",
+"What spell is used to conjure a bouquet of flowers?",
+"What is the incantation for the spell that conjures a blindfold over someone's eyes?",
+"What magical item does Dumbledore leave to Hermione Granger in his will?",
+"What is the name of the founder of Hufflepuff House?",
+"What form does Albus Dumbledore's Patronus take?",
+"Which Animagus form is taken by Rita Skeeter?",
+"What magical creature is introduced during Gilderoy Lockhart's first Defense Against the Dark Arts class?",
+"What does the term 'Mudblood' disparagingly refer to?",
+"Which member of the Hogwarts faculty is revealed to be a member of the Order of the Phoenix and also a former Auror?",
+"What magical device detects nearby magic and was once owned by Mad-Eye Moody?",
+"What magical plant's screams can kill if the plant is fully matured?",
+"What spell is used to shield the caster from incoming hexes and spells?",
+"What spell does Harry use to seal the wound made by Nagini, Voldemort's snake, in 'Harry Potter and the Deathly Hallows'?",
+"What kind of creature is Buckbeak in the Harry Potter series?",
+"Which potion, mentioned in 'Harry Potter and the Prisoner of Azkaban', restores a person who has been transfigured or cursed to their original state?",
+"What odd feature can be found at the base of the Whomping Willow?",
+"Which newspaper does Luna Lovegood's father, Xenophilius Lovegood, edit?",
+"What magical creature is described as having the body of a lion, the head of an eagle, and the ability to fly?",
+"What is the name of the giant spider that Harry and Ron meet in the Forbidden Forest?",
+"What is the model of the broomstick given to Harry Potter by Sirius Black as a gift?",
+"What creature does Harry Potter release from Professor Quirrell's closet in 'Harry Potter and the Sorcerer's Stone'?",
+"What spell is used to summon the Dark Mark into the sky?",
+"What is the name of the spell used to temporarily blind your opponent?",
+"What kind of creature is Dobby?",
+"Which potion ingredient is used to induce a deep but temporary sleep?",
+"What spell is used to turn animals into water goblets?",
+"What is the name of the Hippogriff that Harry rides during a Care of Magical Creatures lesson?",
+"What enchanted object does Hermione use to store and transport multiple items without increasing the weight or size of her bag?",
+"What creature can only be seen by those who have witnessed death?",
+"What secret society was created by Harry Potter to oppose Dolores Umbridge's teachings at Hogwarts?",
+"Which object is used by Dumbledore to hide the entrance to the Sorcerer's Stone?",
+"What magical creature is known for its ability to change its appearance and is often kept as a pet by Dark wizards?",
+"Who was the Prisoner of Azkaban before Sirius Black?",
+"What enchanted item is used to destroy the Horcrux in Salazar Slytherin's locket?",
+"What spell does Harry Potter use to repair the Vanishing Cabinet in the Room of Requirement?",
+"What protective spell is mastered by Dumbledore's Army under Harry's tutelage?",
+"What is the name of the quill that Rita Skeeter uses to write her articles?",
+"Which ghost is known for teaching History of Magic at Hogwarts?",
+"What magical artifact is used to detect those who have performed underage magic?",
+"What is the name of the spell Harry uses to conjure water?",
+"What is the name of the house-elf bound to serve the Black family until Sirius Black freed him?",
+"Who became Minister for Magic after Rufus Scrimgeour?",
+"What magical artifact allows the wearer to become invisible?",
+"What is the name of the charm that magically locks a door, which Hermione uses several times throughout the series?",
+"What former Gryffindor student became the landlord of the Leaky Cauldron?",
+"What magical artifact did Hermione use to allow her to take multiple classes simultaneously in her third year?",
+"What animal resembles the emblem of Gryffindor house?",
+"What form does Neville Longbottom's boggart take?",
+"What spell is used to cure uncontrollable laughter?",
+"After the second task of the Triwizard Tournament, who awarded Dobby with clothes, granting him freedom?",
+"Which potion did Harry mistakenly take, thinking it was Felix Felicis, during the sixth Quidditch match?",
+"Which two teams compete in the final match of the Quidditch World Cup in 'Harry Potter and the Goblet of Fire'?",
+"What does the Mirror of Erised show aside from the deepest desire of the one who looks into it?",
+"Which magical creature is NOT a known ingredient in Polyjuice Potion?",
+"What potion does Professor Slughorn falsely claim to smell like freshly mown grass, new parchment, and spearmint toothpaste during his first potions class with Harry?",
+"What magical object is used by Harry to detect the presence of Sneakoscopes?",
+"What potion does Harry Potter use to return to Dumbledore's office quickly from the cave where he and Dumbledore retrieve one of Voldemort's Horcruxes?",
+"What is the first name of Professor McGonagall?",
+"What magical artifact does Harry Potter inherit from Sirius Black?",
+"What spell is primarily used to repel Dementors?",
+"What is the name of the magical plant Harry and his classmates study in their second year that is known for its restorative properties when stewed for several months?",
+"What is the term for the subject taught at Hogwarts that involves the study of magical creatures?",
+"What kind of creature is a Niffler?",
+"What is the name of the magical creature class that Hagrid teaches in Harry Potter's third year?",
+"What spell does Harry Potter use to fix his broken wand in 'Harry Potter and the Deathly Hallows'?",
+"What is the name of the spellbook that Harry uses for his 6th year Potions class, which previously belonged to the Half-Blood Prince?",
+"What creature do the statues in the Hogwarts fountain depict?",
+"What is the name of the house where Harry lived with the Dursleys?",
+"What is the name of the spell used to eliminate the tracking spell from an individual?",
+"What is the form of Parvati Patil's Patronus?",
+"What magical artifact does Harry Potter use to access the restricted area of the library in his first year?",
+"Who invented the game of Quidditch?",
+"What magical government body does Arthur Weasley work for?",
+"What type of creature is Aragog?",
+"What spell is used to protect against werewolves?",
+"What name was given to the offensive jinx that causes the victim's teeth to grow rapidly?",
+"What is the spell Hermione uses to fix Harry's glasses?",
+"What color were the bubbles produced by the Bubble-Head Charm used by Fleur Delacour in the Triwizard Tournament?",
+"What is the effect of the 'Tarantallegra' spell in the Harry Potter universe?",
+"What form does the Patronus of Kingsley Shacklebolt take?",
+"What spell does Harry Potter use in 'The Goblet of Fire' to retrieve his broomstick during the first task of the Triwizard Tournament?",
+"Who teaches Harry Potter how to play Wizard's Chess?",
+"Which magical plant's juice is used to revive those who have been Petrified?",
+"What spell does Harry use to save himself from falling off his broom during a Quidditch match in 'The Prisoner of Azkaban'?",
+"What is the name of the magical hospital Harry visits in 'The Order of the Phoenix'?",
+"What spell is known to vanquish the Boggart in the cupboard during Lupin's Defence Against the Dark Arts class?",
+"What variety of dragon is Hagrid's pet, Norberta?",
+"What magical creature is featured in the Triwizard Tournament's Second Task?",
+"What form does the Boggart take when facing Professor Lupin?",
+"Which potion does Severus Snape claim to have been making in his office when Harry uses Sectumsempra on Draco Malfoy?",
+"What magical device is used to transport wizards from one place to another, sometimes causing nausea and disorientation?",
+"What spell does Ginny Weasley use to open the Chamber of Secrets in 'Harry Potter and the Chamber of Secrets'?",
+"What form does the Patronus of Cho Chang take?",
+"What is the name given to the most powerful love potion in the world, which smells differently to each person according to what attracts them?",
+"Which type of creature did Harry, Ron, and Hermione save from the Ministry of Magic in 'Harry Potter and the Order of the Phoenix'?",
+"What does the incantation 'Levicorpus' do when cast?",
+"What magical object reveals the presence of anyone untrustworthy near the wearer?",
+"What spell does Harry use to destroy Tom Riddle's Diary?",
+"What is the name of the potion that allows the drinker to assume the appearance of someone else?",
+"Which spell ensures the caster's voice is magnified?",
+"Which spell is used to summon a Patronus to ward off Dementors?",
+"What spell did the Weasley twins use to transform the Great Hall into a swamp?",
+"What magical society does Hermione Granger start in her fourth year to advocate for the rights of house-elves?",
+"What spell did Harry Potter use to vanquish the Basilisk in the Chamber of Secrets?",
+"What magical item does Hermione give to Harry before the second task of the Triwizard Tournament?",
+"What magical plant did Harry, Hermione, and Neville receive in Professor Sprout's Herbology class that screams when uprooted?",
+"What is the name of the author who wrote 'The Life and Lies of Albus Dumbledore'?",
+"What position does Oliver Wood play on the Gryffindor Quidditch team?",
+"What spell does Harry Potter use to repair the broken leg of his glasses on the Hogwarts Express in 'Harry Potter and the Chamber of Secrets'?",
+"Which professor's patronus is also a cat?",
+"What magical text is required reading for students taking their first year Defense Against the Dark Arts class?",
+"What is the name of the spell used to summon the pieces of a dismembered object back together?",
+"What was the title given to the leader of the Merpeople community living in the Black Lake beside Hogwarts?",
+"Which character becomes the master of the Elder Wand after Draco Malfoy?",
+"Which model of broomstick is gifted to Harry Potter by Professor McGonagall after he is selected for the Gryffindor Quidditch team?",
+"What spell did Harry use to repair the broken cabinet in Professor Slughorn's office?",
+"What magical creature did Harry and Luna both see that convinced Harry she could see Thestrals?",
+"What spell creates a Patronus capable of repelling Dementors?",
+"What magical device does Dumbledore use to dull the street lights on Privet Drive in the opening chapter of 'Harry Potter and the Philosopher's Stone'?",
+"What spell does Professor Lockhart attempt to use to fix Harry's broken arm in 'Harry Potter and the Chamber of Secrets'?",
+"Which creature's spine is an ingredient in the Polyjuice Potion?",
+"Which magical creature disguises itself as a golden treasure and is known to reside in the vaults of Gringotts Wizarding Bank?",
+"What does the term 'Animagus' refer to in the Harry Potter universe?",
+"What spell is used to heal minor injuries?",
+"What form does the Patronus of Luna Lovegood take?",
+"Which plant does Professor Sprout teach her students to use in order to breathe underwater?",
+"What potion does Professor Slughorn offer as a reward in his Potions class that grants the consumer immense good luck?",
+"What magical plant screams when fully matured, and its cry is fatal to anyone who hears it?",
+"Which character becomes headmaster of Hogwarts after Severus Snape?",
+"Who is the Muggle Studies professor killed during Bill and Fleur\u2019s wedding?",
+"What type of dragon does Viktor Krum face during the first task of the Triwizard Tournament?",
+"What spell does Harry use to remove the water from his lungs after the second task of the Triwizard Tournament?",
+"What chess piece does Harry Potter take the place of during the giant chess game in 'Harry Potter and the Philosopher's Stone'?",
+"What spell is used by Harry Potter to fix his eyeglasses?",
+"What potion is known for its ability to force the drinker to tell the truth?",
+"Which magical device allows the user to replay a voice or sound that was captured within the last few hours?",
+"What magical creature hatches from the egg Hagrid won in a game of cards?",
+"What spell does Harry use to save Gabrielle Delacour during the Second Task of the Triwizard Tournament?",
+"What potion does Ron Weasley accidentally ingest in 'Harry Potter and the Half-Blood Prince' that causes him to become obsessively infatuated with Romilda Vane?",
+"What type of creature is a Bowtruckle?",
+"What does the spell 'Incendio' create?",
+"What magical candy causes one to temporarily float off the ground after eating it?",
+"What is the incantation for the spell that conjures a bouquet of flowers?",
+"What potion does Harry Potter drink to speak to Professor Slughorn during Slughorn's Christmas party?",
+"Who were the four competitors in the Triwizard Tournament during Harry's fourth year at Hogwarts?",
+"What magical potion restores a person to their original size after they have been shrunken?",
+"What spell did Harry Potter use to repair the Vanishing Cabinet in the Room of Requirement?",
+"What plant does Professor Longbottom teach his students about, which requires earmuffs to handle safely?",
+"What does the potion Amortentia smell like?",
+"Which professor at Hogwarts is famed for his dueling skills and colorful attire?",
+"What magical creature is featured in the Triwizard Tournament's first task?",
+"What item does Harry open with the phrase, 'I show not your face but your heart's desire'?",
+"What is the name of the spell used to repel a Lethifold?",
+"In the creation of the Philosopher's Stone, which famous alchemist is historically renowned?",
+"What type of creature is depicted on the emblem of Ravenclaw House?",
+"What is the core material of the Elder Wand?",
+"What creature does Harry Potter free from Professor Quirrell's classroom?",
+"What spell does Harry use to save himself and Sirius Black from the swarm of Dementors at the lake near Hogwarts?",
+"What position does Ginny Weasley play for the Gryffindor Quidditch team?",
+"What magical creature does Harry free from the zoo in 'Harry Potter and the Philosopher's Stone'?",
+"What distinct artifact allows the holder to communicate with a deceased person's memories, often used by Harry Potter to learn more about his family and Voldemort?",
+"What spell does Hermione use to unlock doors in 'Harry Potter and the Sorcerer's Stone'?",
+"What does the 'Levicorpus' spell do?",
+"Which professor hosts a Dueling Club meeting at Hogwarts in Harry Potter's second year?",
+"What does the spell 'Wingardium Leviosa' achieve when cast correctly?",
+"What nickname is given to the thestral-driven carriages that transport students from the Hogwarts Express to the school?",
+"Who is the master of death according to the Deathly Hallows lore?",
+"What magical creature is noted for its exceptional tracking abilities and is used by the Ministry of Magic?",
+"What is the name of Albus Dumbledore's brother?",
+"What spell does Hermione Granger use to fix Harry Potter's glasses?",
+"What is the full name of the headmaster of Hogwarts who founded the Order of the Phoenix?",
+"What is the name of the textbook that includes information on boggarts?",
+"What creature do students ride to get to Hogwarts from Hogsmeade Station for the first time?",
+"What is the favorite sweet of Albus Dumbledore?",
+"What spell does Harry use to temporarily bind the tongue of a person who is about to reveal something secret?",
+"What is the password to access Dumbledore's office?",
+"What creature can transform its appearance at will, becoming nearly identical to whoever it is engaging with?",
+"What is the title of the first Harry Potter book in the United States?",
+"Who is the head of Hufflepuff House during Harry Potter's time at Hogwarts?",
+"What type of creature is Kreacher?",
+"What is the name of the Goblin who assists Harry, Hermione, and Ron in breaking into Bellatrix Lestrange's vault at Gringotts?",
+"What is the potion that rejuvenates the drinker, making them briefly younger?",
+"What does the spell 'Lumos' do?",
+"Which spell clears the airway of someone who is choking?",
+"What spell is used to prevent eavesdropping?",
+"What potion did Harry Potter pretend to add to Professor Umbridge's tea when questioned about Dumbledore's Army?",
+"Who becomes the headmaster of Hogwarts after Minerva McGonagall?",
+"What does the spell 'Accio' summon?",
+"What name is given to someone who can speak to snakes in the Harry Potter series?",
+"Who is the caretaker of Hogwarts who tries to catch students breaking school rules?",
+"What magical creature serves as the mascot for Gryffindor house?",
+"What unique feature does Albus Dumbledore's wand, the Elder Wand, possess?",
+"What spell does Harry Potter use to seal the Triwizard Tournament egg underwater so he can hear the clue?",
+"What is the name of the plant that stuns anyone who screams near it?",
+"What is the name of the potion that allows the drinker to change their appearance temporarily?",
+"What kind of plant does Harry use in the Triwizard Tournament to breathe underwater?",
+"Which potion allows the drinker to see through the eyes of another?",
+"What does the spell 'Diffindo' do?",
+"What type of potion is Felix Felicis commonly known as?",
+"What spell is used to summon the Dark Mark into the sky?",
+"Who becomes headmaster of Hogwarts after Severus Snape's tenure?",
+"What creature is summoned with the spell 'Expecto Patronum'?",
+"What magical creature is capable of removing memories, specifically known for its use in erasing Peter Pettigrew's memory in 'Harry Potter and the Order of the Phoenix'?",
+"What is the name of the plant that Hermione uses to solve a riddle in 'Harry Potter and the Philosopher's Stone'?",
+"What spell is used by wizards to mend broken objects?",
+"What plant is known to repel nargles?",
+"What does the potion Amortentia smell like?",
+"What magical creature is capable of tracking anyone who has come into contact with its eggs?",
+"What is the signature spell of Hermione Granger?",
+"What potion does Harry Potter take to survive being engulfed by the Black Fire in the Lestrange vault?",
+"What spell do witches and wizards use to protect themselves from Dementors?",
+"What is the name of the spell used to turn vinegar into wine?",
+"What is the name of the magical map that shows everyone in Hogwarts?",
+"What spell does Harry use to light up the tip of his wand?",
+"What does the Felix Felicis potion do?",
+"What plant is notorious for its blood-red petals that scream when uprooted, leading to the petrification of the listener if heard for too long?",
+"What spell does Ron Weasley use to try to turn his rat Scabbers yellow?",
+"What incantation is used to summon a Patronus?",
+"What magical object allows one to view memories?",
+"What kind of creature is Buckbeak in the Harry Potter series?",
+"What spell allows the caster to fly?",
+"What spell is used to repair broken items?",
+"What is the name of the charm used to open hidden doors and passages?",
+"What is the term used to detect illegal apparition within Hogwarts?",
+"What spell does Harry Potter use to fix his broken wand in 'Harry Potter and the Deathly Hallows'?",
+"What is the incantation for the Tickling Charm?",
+"What does the spell 'Serpensortia' conjure?",
+"What magical plant does Harry Potter come into contact with during his detention in the Forbidden Forest in 'Harry Potter and the Philosopher's Stone'?",
+"What creature does Dumbledore use to send messages to Harry?",
+"What spell is used to stun an opponent?",
+"What magical creature is fiercely protective of its gold and known to breathe fire?",
+"What charm does Hermione use to help Gryffindor's Quidditch team practice in secret?",
+"What kind of creature is a Niffler?",
+"What wood is used to make the most powerful wand, the Elder Wand?",
+"What spell is cast to cure the curse of the Bogey Hex?",
+"Which potion does Harry drink to transform into Goyle in 'Harry Potter and the Chamber of Secrets'?",
+"What spell does Ginny Weasley use to open the Chamber of Secrets?",
+"What magical item does Dumbledore leave to Ron Weasley in his will?",
+"What potion does Madam Pomfrey say would have regrown Harry's bones overnight after his Quidditch accident?",
+"What quill does Rita Skeeter use that writes sensational and often exaggerated stories automatically?",
+"What magical document records the birth of every witch and wizard?",
+"What spell is used to unlock doors?",
+"What is the name of the editor of the Daily Prophet?",
+"What creature is known for guarding the Chamber of Secrets?",
+"What is the antidote to common poisons that Professor Snape teaches in his first lesson?",
+"What form does Ron Weasley's Patronus take?",
+"What magical creature is notorious for stealing shiny objects?",
+"What ingredient is used to make a love potion?",
+"What item did Harry Potter take into the Triwizard Tournament's Second Task to breathe underwater?",
+"What magical creature does Neville Longbottom teach about in his first lesson as a professor?",
+"Which potion ingredient, when stewed correctly, is known to partially reverse the effects of a sleeping potion?",
+"What spell is used to unlock a person's deepest memories for viewing in the Pensieve?",
+"What is the only book in the Hogwarts library that contains information on Horcruxes?",
+"What is the name of the spell that conjures a bouquet of flowers?",
+"Which dragon did Harry Potter face in the first task of the Triwizard Tournament?",
+"What is the name of the spell used to immediately dry oneself?",
+"What chess piece does Ron Weasley become during the giant wizard's chess game in 'Harry Potter and the Philosopher's Stone'?",
+"What magical creature escorts the souls of the departed in the wizarding world?",
+"What type of creature does Dumbledore have as a pet?",
+"What is the name of the pub that Harry and the Weasley family visit in Diagon Alley, known for its association with the magical community?",
+"What potion does Professor Snape suggest to cure petrification in 'Harry Potter and the Chamber of Secrets'?",
+"What does the spell 'Lumos' do?",
+"What powerful magical object is Harry known to have survived as a baby, which marked him as 'The Boy Who Lived'?",
+"What is the model of the broomstick that is a gift from Sirius Black to Harry Potter?",
+"What is the name of the magical creature that can only be seen by those who have witnessed death?",
+"What magical object does Luna Lovegood wear to Bill and Fleur's wedding?",
+"What protective charm is cast over Hogwarts to safeguard it from Voldemort and his followers?",
+"What magical device does Ron Weasley use in 'Harry Potter and the Chamber of Secrets' to try and curse Draco Malfoy, which backfires on him?",
+"Which professor at Hogwarts fears a full moon, indicative of his condition?",
+"What spell causes objects to appear out of thin air?",
+"What type of creature does Professor Grubbly-Plank introduce to Harry's Care of Magical Creatures class?",
+"What gift does Harry Potter give to Dobby to free him from servitude?",
+"What spell does Harry use to repair the Marauder's Map?",
+"Who is the creator of the Sorcerer's Stone?",
+"Who teaches Transfiguration at Hogwarts?",
+"What password does Professor Dumbledore use for his office when Harry is in his sixth year?",
+"What is the name of the potion that allows the drinker to assume the appearance of someone else?",
+"What spell is used to instantly clean an object?",
+"What spell does Harry Potter use to seal his school trunk?",
+"What spell does Harry Potter use to fix Luna Lovegood's broken nose?",
+"What potion do witches and wizards use to relive their happiest memories?",
+"Which potion is known for turning the drinker into an animal for a short period of time?",
+"What is used to destroy the Horcrux in Ravenclaw's diadem?",
+"What magical object does Harry Potter inherit from Sirius Black?",
+"What is the name of the Dark Arts teacher who is also a werewolf?",
+"What spell is used to conjure a Patronus?",
+"What object does Hagrid give to Harry Potter during their first meeting in the Leaky Cauldron?",
+"What spell does Professor Snape use to protect himself and Harry from the werewolf Lupin in 'Harry Potter and the Prisoner of Azkaban'?",
+"What is the process required to make a Horcrux?",
+"Which potion helps Harry see through the eyes of Voldemort?",
+"What is the spell used to heal broken bones?",
+"What magical law enforcement group did Harry Potter join after completing his education at Hogwarts?",
+"What magical creature delivers letters and packages in the wizarding world?",
+"What form does Harry Potter's Patronus take?",
+"What is the name of Viktor Krum's school?",
+"What kind of creature is Aragog?",
+"What type of creature is a Blast-Ended Skrewt?",
+"What is Professor Snape's first name?",
+"What spell does Harry Potter use to repair the broken sidecar of Hagrid's motorcycle while flying?",
+"Which spell is used to expel a live snake?",
+"What magical device does Hermione Granger use throughout her third year at Hogwarts to attend multiple classes at the same time?",
+"What is the magical creature that can transform its shape to mimic anything, including objects or beings?",
+"What spell is used to repair broken objects?",
+"What magical plant's essence is used to treat injuries from magical creatures?",
+"What potion is given to Harry Potter by Professor Slughorn, making him lucky for a day?",
+"What spell is used by Hermione Granger to repair Harry Potter's broken glasses?",
+"What is the name of the magical artifact that allows Harry to communicate with Sirius Black?",
+"What charm is used to vanish the aftermath of a magical party or gathering?",
+"What magical creature has a voice that is fatal to anyone who hears it?",
+"What is the term used for a magician without magical parents?",
+"Which creature's blood did Harry Potter use to defeat the Basilisk in the Chamber of Secrets?",
+"Which spell is cast to change the color of an object?",
+"What type of creature is featured on the Hogwarts School emblem?",
+"What room at Hogwarts is known to change locations?",
+"What is the spell used to freeze a boggart in place, making it easier to deal with?",
+"What spell is used to mend broken spectacles?",
+"What is the spell for transforming a small object into a bird?",
+"What are the names of Harry Potter's biological parents?",
+"What is the name of the powerful magical artifact that Voldemort sought to use for immortality?",
+"What type of creature is Hedwig, Harry Potter's pet?",
+"What magical creature can only be seen by those who have witnessed death?",
+"What magical creature is the house emblem of Gryffindor?",
+"What spell is used to light the tip of one's wand to act like a torch?",
+"What magical creature is noted for healing powers and whose song is believed to increase the courage of the pure of heart and strike fear into the hearts of the impure?",
+"What creature does Harry Potter successfully use the Patronus Charm against to protect both himself and Sirius Black?",
+"Who teaches Defense Against the Dark Arts in Harry's third year?",
+"What magical creature does Bill Weasley work with in Egypt?",
+"What does the spell 'Accio' summon?",
+"What magical object does Harry Potter use to view memories in Dumbledore's office?",
+"What magical device alerts its owner to danger?",
+"What is the incantation for the Disarming Charm, often used by Harry Potter?",
+"What is the name of the spell used to heal cuts and small injuries?",
+"Which magical creature is infamous for its ability to transform into a person's gravest fears?",
+"What spell is necessary for conjuring the Patronus Charm?",
+"What does the spell 'Aguamenti' produce?",
+"What magical plant has healing properties, specifically noted for being an ingredient in antidotes for various poisons?",
+"What does the spell 'Lumos Maxima' do?",
+"What is the name of the spell that Harry Potter uses to remove his own memories selectively?",
+"What potion does Harry use to transform into Goyle in 'Harry Potter and the Chamber of Secrets'?",
+"Who founded Hogwarts School of Witchcraft and Wizardry?",
+"What magical creature can only be seen by those who have witnessed death?",
+"What magical plant does Neville Longbottom have a particular talent for caring for?",
+"What is the title of the seventh book in the Harry Potter series?",
+"What potion does Madam Pomfrey say would have regrown Harry's bones overnight after his Quidditch accident?",
+"What magical creature is used by wizards for postal delivery?",
+"What magical artifact allows wizards and witches to instantly transport themselves to another location?",
+"What magical creature does Harry stumble upon in the Forbidden Forest, which is later used in a Hogwarts School ceremony?",
+"Who does Harry Potter end up marrying?",
+"What creature's spine is notably used as the core for wands made by Ollivander?",
+"Who is the Minister for Magic at the beginning of the Harry Potter series?",
+"What does the incantation 'Sectumsempra' cause?",
+"What magical contract does one make with The Goblet of Fire when entering the Triwizard Tournament?",
+"Who detects untrustworthy individuals near the wearer?",
+"What creature is Grindylow known to inhabit?",
+"What magical creature is used to guard the Philosopher's Stone?",
+"What creature does Hagrid give to Harry as a birthday present during their first meeting?",
+"What potion causes one to obey the giver's orders without question?",
+"What is the name of the spell used to cast a protective shield around the caster?",
+"What is the name of the spell that turns an object into a portkey?",
+"What incantation conjures the Patronus Charm, a powerful protective spell?",
+"What is the full name of the potion used to transform a person to look exactly like someone else?",
+"What spell does Harry Potter use to repair the Vanishing Cabinet in the Room of Requirement?",
+"What magical creature does Newt Scamander, author of 'Fantastic Beasts and Where to Find Them,' keep as a pet that can change its size to fit available space?",
+"Which professor at Hogwarts is known for their expertise in Love Potions?",
+"What magical object is notably dangerous and can erase someone's memories completely with misuse?",
+"Who becomes the headmistress of Hogwarts after Severus Snape?",
+"What magical creature is known for laying eggs in the moonlight and has feathers used in Quidditch snitch making?",
+"What magical potion ingredient is used in Felix Felicis?",
+"What magical object is used to view and interact with memories?",
+"What magical object is used to view and interact with memories?",
+"What device did Hermione Granger use to attend multiple classes at once during her third year?",
+"What magical beverage is known to be consumed by students and staff at Hogwarts School of Witchcraft and Wizardry during the winter?",
+"What magical creature is capable of immense destruction and is known to be used by Gringotts as part of their high-security protection?",
+"What is the password Harry uses to enter Gryffindor Tower on his first night at Hogwarts?",
+"What spell is used to illuminate the tip of the caster's wand, acting as a flashlight?",
+"What potion restores lost or damaged bones?",
+"What room at Hogwarts magically transforms itself into whatever the user needs and is only accessible when the user walks past its entrance three times thinking about what is needed?",
+"What type of wood is most commonly used in the creation of wands for witches and wizards?",
+"What spell is used by Dumbledore to calm the waters of the cave when searching for one of Voldemort's Horcruxes with Harry?",
+"What spell does Harry Potter use to repair Luna Lovegood's broken nose?",
+"What is the name of the wizarding prison guarded by Dementors?",
+"What magical creature can breathe fire and is used as part of the defenses for Gringotts Wizarding Bank?",
+"What herb is used in the potion Polyjuice Potion to allow the transformation into another person?",
+"What spell does Harry use to save Dudley from the Dementors in Little Whinging?",
+"What magical object is used to view and interact with memories?",
+"What potion does Professor Snape brew that acts as a powerful protective enchantment?",
+"What magical creature is known to inhabit marshes and swamps and can instantly strangle anything that approaches it?",
+"What magical object allows the user to travel back in time, seen being used by Hermione Granger in her third year at Hogwarts?",
+"What spell is used to expel Dementors?",
+"What magical object does Professor Dumbledore use to calm Harry Potter in 'The Half-Blood Prince'?",
+"What potion does Professor Snape brew that acts as a powerful protective enchantment?",
+"What is the core material in the Elder Wand, one of the Deathly Hallows?",
+"What potion does Ron mistakenly eat in his breakfast, causing him to fall in love with Romilda Vane?",
+"What magical creature is capable of immense destruction and is known to be used by Gringotts as part of their high-security protection?",
+"What spell does Hermione Granger cast to levitate a feather during her first year at Hogwarts?",
+"What type of creature is depicted on the emblem of Gryffindor House?",
+"What spell is used to immediately extinguish flames?",
+"What is the name of the shop in Diagon Alley where one can buy ancient magical artifacts and oddities?",
+"What spell is used to cure Draco when he is attacked by Buckbeak?",
+"What spell is used to make objects fly or levitate?",
+"What magical object does one use to view the memories of another person?",
+"What spell is used to conjure a patronus capable of repelling dementors?",
+"What spell is cast to mend a broken object or restore a damaged item to its original state?",
+"What spell is used to conjure a patronus capable of repelling dementors?",
+"What spell does Harry Potter use to repel dozens of Dementors attacking him and his cousin Dudley in Little Whinging?",
+"Which potion made by Professor Snape is known to counteract the effects of common poisons?",
+"What plant's leaves are used in most antidotes in the wizarding world?",
+"What magical creature is entrusted with the care of the Philosopher's Stone, alongside various enchantments, to protect it?",
+"What spell is used by Hogwarts students to communicate discreetly?",
+"What magical creature is capable of laying eggs whose shells are made of pure gold?",
+"What creature does Hagrid introduce to Harry and his classmates in their first Care of Magical Creatures lesson?",
+"What is the name of the wizard village near Hogwarts, where students are allowed to visit?",
+"What spell is used to silence someone?",
+"What is the name of the only bank in the Wizarding World, located in Diagon Alley?",
+"What magical creature is known for its incredibly dense fur, which repels most charms and spells?",
+"What is the model of the broom that Harry receives as a gift from Sirius Black?",
+"What magical creature delivers the Hogwarts acceptance letters to Harry Potter?",
+"What potion does Hermione brew to help recover Ron Weasley after he is poisoned?",
+"What potion does Professor Slughorn brew for Harry Potter, known as a powerful memory enhancer?",
+"What potion is brewed to reveal the true intentions of those around the drinker?",
+"Which magical creature's heartstring is commonly used as a core in wand making?",
+"What spell is used to repel Dementors?",
+"What potion does Harry Potter take to achieve success in Professor Slughorn's Potions class, impressing him greatly during their first lesson?",
+"What spell allows for the instantaneous transportation of the caster from one location to another?",
+"What spell is used to summon objects?",
+"What magical artifact allows the user to teleport within the same room instantaneously?",
+"What magical creature is capable of regenerating itself from ashes when it dies?",
+"What spell does Harry Potter use to repair his broken wand in 'Harry Potter and the Deathly Hallows'?",
+"What does the spell 'Protego' provide to its caster?",
+"What spell does Ron use to try to fix his broken wand in his second year at Hogwarts?",
+"What spell is used to conjure a patronus capable of repelling dementors?",
+"What incantation is used to conjure a protective magical barrier around the caster?",
+"What potion is known for turning the drinker into a living dead without killing them?",
+"What is the core material of Hermione Granger's wand?",
+"What spell is used to cleanse a person or object of adverse effects, such as poisons or enchantments?",
+"What spell is used to seal a letter or package so that it can only be opened by the intended recipient?",
+"What potion does Harry Potter drink to become invisible?",
+"What magical object allows the user to revisit old memories?",
+"What is the primary function of the Sorting Hat at Hogwarts?",
+"What spell does Harry Potter use to repair Luna Lovegood's broken nose?",
+"What does the charm 'Accio' summon?",
+"What magical creature pulls the Hogwarts Express train?",
+"What spell does Harry Potter cast to breathe underwater during the Triwizard Tournament's second task?",
+"What spell does Harry Potter use to repair his glasses?",
+"What magical object allows one to change their appearance at will?",
+"What magical potion is known for being a powerful antidote to most poisons?",
+"What enchanted game does Harry Potter play during his first year at Hogwarts as part of the challenges protecting the Sorcerer's Stone?",
+"What magical plant's juice is used to treat injuries from magical creatures?",
+"What magical drink is known to grant immense luck but is notoriously difficult to brew, requiring six months of preparation?",
+"What magical drink is known to grant immense luck but is notoriously difficult to brew, requiring six months of preparation?",
+"What spell is used to create a Patronus capable of repelling Dementors?",
+"What is the spell used to summon animals to the caster's side?",
+"What magical potion ingredient is crucial for making the Polyjuice Potion?",
+"What magical device reveals invisible ink and hidden messages?",
+"What magical object does Hermione use to help save Sirius Black and Buckbeak?",
+"What spell is used to make someone's legs dance uncontrollably?",
+"What type of creature helps guide first-year students across the Black Lake to Hogwarts?",
+"What potion does Harry Potter drink to win the Felix Felicis in Professor Slughorn's class?",
+"What spell is used to repair a broken wand?",
+"What spell does Harry Potter use to lock a door so that it can't be opened?",
+"What spell is used by Albus Dumbledore to conjure a comfortable chair during his visit to the Dursley's in 'Harry Potter and the Half-Blood Prince'?",
+"Who originally owned the Elder Wand before Dumbledore?",
+"What charm is used to protect a small area or object, making it unnoticeable to those who are not explicitly told of its existence?",
+"What potion is Professor Slughorn famous for wanting to acquire from Harry, believing it to have the power to convince anyone of anything?",
+"What spell is used to transform an object into a silver-white otter, as demonstrated by Hermione Granger?",
+"What spell does Harry Potter use to clear his airway when choking?",
+"What spell does Harry Potter use to clear his airway when choking?",
+"What magical creature is known for its ability to remember every detail it has ever seen or heard, making it invaluable for those requiring a flawless memory?",
+"What potion does Harry Potter use to breathe underwater in the Triwizard Tournament?",
+"What spell is used to repair broken glasses?",
+"What magical creature is capable of removing pesky Pixies with a simple croak, often kept in classrooms for practical demonstrations?",
+"What spell is used to lock an opponent's feet to the ground?",
+"What spell allows wizards to change the color of their robes?",
+"What does the 'Patronus Charm' conjure?",
+"What is the model of the broom Harry receives as a gift from Sirius Black?",
+"What is the primary function of Moaning Myrtle's presence in the Hogwarts bathrooms?",
+"What is the name of the potion that grants the drinker luck?",
+"What potion does Professor Snape brew that temporarily turns the drinker's entire body invisible, allowing them to sneak around unnoticed?",
+"What potion is brewed to transform the drinker's appearance to look like someone else for an hour, and requires a piece of the person to be transformed into?",
+"What magical object allows you to revisit old memories?",
+"Who is the author of 'Hogwarts: A History'?",
+"In which book does Harry first discover the Room of Requirement?",
+"What potion is used to dull the pain of a cursed wound?",
+"What is the title of the book Hermione gifts Harry before the Triwizard Tournament to assist him with the first task?",
+"What spell does Harry use to communicate with a snake at the zoo?",
+"What magical creature guards the entrance to the Gryffindor common room?",
+"What spell is used to summon the Knight Bus?",
+"What spell is used to summon the Knight Bus?",
+"What is the effect of the Jelly-Legs Jinx?",
+"What spell creates a jet of water from the caster's wand?",
+"What plant is known for its scream when fully uprooted, requiring students to use earmuffs in its handling?",
+"What is the name of the potion that enables the drinker to assume the form of someone else?",
+"What spell is used to momentarily stun and blind an attacker?",
+"What type of creature does the Sorting Hat originally belong to?",
+"What is the common use for Mandrake in the wizarding world?",
+"Which potion is used by Harry to temporarily become lucky and achieve his goals effortlessly?",
+"What spell is used to animate statues and armor for defense?",
+"What spell allows the caster to see through concealment spells, revealing what's hidden?",
+"What spell is used to detect the presence of creatures or beings who are invisible or hidden within one's vicinity?",
+"What is the name of the person who destroys the last Horcrux?",
+"What magical plant is crucial for healing severe cuts and wounds, seen being used by Snape to heal Draco Malfoy's injuries?",
+"What hex causes the victim's teeth to grow rapidly?",
+"What is the name of the magical map that shows every person's location within Hogwarts?",
+"What magical item allows the user to rewind time for short periods, seen being used by Hermione Granger in her third year?",
+"What magical creature's scream is fatal to anyone who hears it?",
+"What spell protects an object from being touched by anyone except the spell caster?",
+"In the Harry Potter series, who eventually becomes the Headmaster of Hogwarts, succeeding Minerva McGonagall?",
+"What magical item does Ron use in the Chamber of Secrets to try and turn Scabbers yellow?",
+"Which Hogwarts professor's Patronus is the same as their house animal?",
+"Which spell is known for temporarily paralyzing the victim, making them unable to move or speak?",
+"What potion does Professor Slughorn falsely claim to smell like freshly mown grass, new parchment, and spearmint toothpaste during his first potions class with Harry?",
+"What spell is used to summon a magical tent that provides shelter and comfort, far beyond its external appearance?",
+"What plant is known for its scream when fully uprooted, requiring students to use earmuffs in its handling?",
+"What spell is used to teleport the caster to a pre-determined location?",
+"What is the name of the witch who founded Hufflepuff House?",
+"What is the name of the magical plant that Harry Potter pretends to pour in Crabbe's ear in potion's class to avoid suspicion while brewing Polyjuice Potion?",
+"What type of dragon does Harry face in the First Task of the Triwizard Tournament?"
+],
+"choices": [
+[
+"Hedwig",
+"Crookshanks",
+"Garfield",
+"Fawkes"
+],
+[
+"Seeker",
+"Goalkeeper",
+"Chaser",
+"Beater"
+],
+[
+"Scabbers",
+"Squeaky",
+"Mickey Mouse",
+"Whiskers"
+],
+[
+"Cat",
+"Tyrannosaurus Rex",
+"Dolphin",
+"Otter"
+],
+[
+"Remus Lupin",
+"Peter Pettigrew",
+"Sirius Black",
+"John Doe"
+],
+[
+"Flamewing",
+"Phoenixia",
+"Big Bird",
+"Fawkes"
+],
+[
+"Felix Felicis",
+"Polyjuice Potion",
+"Mountain Dew",
+"Gillyweed"
+],
+[
+"A Patronus",
+"A fireball",
+"An invisibility cloak",
+"A slice of pizza"
+],
+[
+"Ginny Weasley",
+"Cho Chang",
+"Pansy Parkinson",
+"Samantha Johnson"
+],
+[
+"Severus Snape",
+"Peter Pettigrew",
+"Bellatrix Lestrange",
+"John Doe"
+],
+[
+"The Sorting Hat",
+"A vigilant security guard",
+"The Fat Lady",
+"The Grey Lady"
+],
+[
+"Wolfsbane",
+"Mandrake",
+"Sunflower",
+"Gillyweed"
+],
+[
+"Accio",
+"Teleportation",
+"Expelliarmus",
+"Wingardium Leviosa"
+],
+[
+"Confundo",
+"Obliviate",
+"Photosynthesis",
+"Expelliarmus"
+],
+[
+"Nox",
+"Microwave",
+"Incendio",
+"Lumos"
+],
+[
+"Peeves",
+"Nearly Headless Nick",
+"Moaning Myrtle",
+"SpongeBob SquarePants"
+],
+[
+"The Chudley Cannons",
+"Holyhead Harpies",
+"The New York Yankees",
+"The Appleby Arrows"
+],
+[
+"Mandrake root",
+"Tomato Puree",
+"Dragon liver",
+"Lacewing flies"
+],
+[
+"Tom Riddle's diary",
+"The Ancient Amulet",
+"'Helga Hufflepuff's cup'",
+"'Rowena Ravenclaw's diadem'"
+],
+[
+"Puffskeins",
+"Nifflers",
+"Boggarts",
+"Komodo Dragons"
+],
+[
+"Professor Snape",
+"Albert Einstein",
+"Professor McGonagall",
+"Professor Binns"
+],
+[
+"Piertotum Locomotor",
+"Quantum Activation",
+"Animagus Charm",
+"Mobilicorpus"
+],
+[
+"Society for the Promotion of Enchanted Whimsy",
+"Society for the Preservation of Enchanted Wands",
+"Society for the Promotion of Elfish Welfare",
+"Society for the Protection of Extra-terrestrial Wildlife"
+],
+[
+"Wolfsbane",
+"Mandrake Root",
+"Dragon Liver",
+"Tomato Sauce"
+],
+[
+"Telepathy",
+"Parseltongue",
+"Mind Reading",
+"Fluency in French"
+],
+[
+"Gilderoy Lockhart",
+"Margaret Atwood",
+"Arsenius Jigger",
+"Severus Snape"
+],
+[
+"Unicorns",
+"Dolphins",
+"Basilisks",
+"Thestrals"
+],
+[
+"Expelliarmus",
+"Avada Kedavra",
+"Crucio",
+"Solar Flare Incantation"
+],
+[
+"Severus Snape",
+"Albus Dumbledore",
+"Minerva McGonagall",
+"Thomas Jefferson"
+],
+[
+"Venus Flytrap",
+"Sunflower",
+"Mandrake",
+"Cactus"
+],
+[
+"Avada Kedavra",
+"Stupefy",
+"Expelliarmus",
+"Photosynthesis"
+],
+[
+"The League of Shadows",
+"The Order of the Phoenix",
+"The Brotherhood of the Light",
+"The Galactic Federation"
+],
+[
+"Basketball",
+"Quaffle",
+"Golden Snitch",
+"Bludger"
+],
+[
+"The Quibbler",
+"The Daily Prophet",
+"The New York Times",
+"Witch Weekly"
+],
+[
+"Photosynthesis",
+"Lumos",
+"Accio",
+"Episkey"
+],
+[
+"Bubble-Head Charm",
+"Photosynthesis",
+"Gillyweed",
+"Aguamenti"
+],
+[
+"The History of Magic",
+"The Art of Chess Strategy",
+"Magical Creatures of the Wizarding World",
+"Quidditch Through the Ages"
+],
+[
+"Smartphone",
+"Memory Crystal",
+"Pensieve",
+"Time-Turner"
+],
+[
+"Ferret",
+"Cat",
+"Owl",
+"Goldfish"
+],
+[
+"Exploding Snap",
+"Wizard's Chess",
+"Gobstones",
+"Monopoly"
+],
+[
+"Stupefy",
+"Expelliarmus",
+"Ferula",
+"Photosynthesis"
+],
+[
+"'Shackleton's Keep'",
+"Alcatraz Federal Penitentiary",
+"Azkaban",
+"Nurmengard"
+],
+[
+"Baxter",
+"Spike",
+"Garfield",
+"Fluffy"
+],
+[
+"Red",
+"Blue",
+"Yellow",
+"Green"
+],
+[
+"Revelio",
+"Accio",
+"Photosynthesis",
+"Oculus Reparo"
+],
+[
+"Manchester United Football Club",
+"Holyhead Harpies",
+"Puddlemere United",
+"Chudley Cannons"
+],
+[
+"Digital Compass",
+"Deluminator",
+"Time-Turner",
+"Invisibility Cloak"
+],
+[
+"'Salazar Slytherin's Locket'",
+"The Mona Lisa Painting",
+"'Rowena Ravenclaw's Diadem'",
+"Helga Hufflepuff's Cup"
+],
+[
+"Lucius Malfoy",
+"Bellatrix Lestrange",
+"Severus Snape",
+"John Smith"
+],
+[
+"I solemnly swear that I am up to no good",
+"Open Sesame",
+"Abracadabra",
+"Hocus Pocus"
+],
+[
+"Nimbus 2000",
+"Boeing 747",
+"Firebolt",
+"Comet 260"
+],
+[
+"Expecto Patronum",
+"Expelliarmus",
+"Lumos",
+"Photosynthesis"
+],
+[
+"Hogsmeade",
+"Little Whinging",
+"'Godric's Hollow'",
+"Pleasantville"
+],
+[
+"'Harry Potter and the Sorcerer's Stone'",
+"The Great Gatsby",
+"The Chamber of Secrets",
+"Harry Potter and the Philosopher's Stone"
+],
+[
+"Ginny Weasley",
+"Katie Bell",
+"Angelina Johnson",
+"Serena Williams"
+],
+[
+"Expecto Patronum",
+"Patronus Charm",
+"Quantum Entanglement",
+"Lumos Maxima"
+],
+[
+"Fifteen",
+"Seven",
+"Twelve",
+"Twenty-two"
+],
+[
+"Elon Musk",
+"George Weasley",
+"Bill Weasley",
+"Arthur Weasley"
+],
+[
+"Whiskers",
+"Fluffy",
+"Mrs. Norris",
+"Garfield"
+],
+[
+"Expelliarmus",
+"Accio",
+"Lumos",
+"Alohomora"
+],
+[
+"Astronaut",
+"No-Maj",
+"Muggle",
+"Squib"
+],
+[
+"Chaser",
+"Keeper",
+"Soccer Forward",
+"Beater"
+],
+[
+"Time-Slicer",
+"Chrono-Compass",
+"Time-Turner",
+"Smartphone Calendar App"
+],
+[
+"Polyjuice Potion",
+"Amortentia",
+"Elixir of Life",
+"Coca-Cola"
+],
+[
+"The Magical Creatures of Britain",
+"Introduction to Quantum Physics",
+"A History of Magic",
+"Witchcraft Through the Ages"
+],
+[
+"Argus Filch",
+"Severus Snape",
+"John Smith",
+"Rubeus Hagrid"
+],
+[
+"Imperius Potion",
+"Polyjuice Potion",
+"Lemonade Elixir",
+"Felix Felicis"
+],
+[
+"Oak",
+"Birch",
+"Holly",
+"Maple"
+],
+[
+"Lavender Brown",
+"Samantha Jones",
+"Marietta Edgecombe",
+"Pansy Parkinson"
+],
+[
+"A vintage typewriter",
+"A crystal ball",
+"The Invisibility Cloak",
+"The Tales of Beedle the Bard"
+],
+[
+"Expecto Patronum",
+"Solar Flare",
+"Expelliarmus",
+"Lumos"
+],
+[
+"Florean Fortescue",
+"Gilderoy Lockhart",
+"Benjamin Franklin",
+"Tom Riddle"
+],
+[
+"Muffliato",
+"Levicorpus",
+"Quietus",
+"Photosynthesis"
+],
+[
+"Venus Flytrap",
+"Devil's Snare",
+"Cactus",
+"Mandrake"
+],
+[
+"Seamus Finnigan",
+"Lee Jordan",
+"Professor Neville Longbottom",
+"Walter White"
+],
+[
+"Seven",
+"Forty-two",
+"Twenty-one",
+"Thirteen"
+],
+[
+"Chamomile Tea",
+"Mandrake Restorative Draught",
+"Wit-Sharpening Potion",
+"Elixir of Life"
+],
+[
+"Comet 260",
+"Schwinn Bicycle",
+"Nimbus 2000",
+"Firebolt"
+],
+[
+"The Adventures of Tom Sawyer",
+"Harry Potter and the Half-Blood Prince",
+"Harry Potter and the Order of the Phoenix",
+"Harry Potter and the Goblet of Fire"
+],
+[
+"Professor Flitwick",
+"Professor Snape",
+"Dr. Johnson",
+"Professor McGonagall"
+],
+[
+"Phoenix",
+"Eagle",
+"Unicorn",
+"Griffin"
+],
+[
+"Unicorn",
+"Dragon",
+"Blue Whale",
+"Spider"
+],
+[
+"Disguise Draught",
+"Lemonade Elixir",
+"Polyjuice Potion",
+"Transformation Tonic"
+],
+[
+"Oculus Reparo",
+"Lumos",
+"Solar Flare",
+"Accio Glasses"
+],
+[
+"Eternal Bond",
+"Quantum Entanglement",
+"Binding Charm",
+"Unbreakable Vow"
+],
+[
+"Basilisk",
+"Unicorn",
+"Blue whale",
+"Winged horse"
+],
+[
+"Digital Watch",
+"Invisibility Cloak",
+"Time-Turner",
+"Deluminator"
+],
+[
+"Komodo Dragon",
+"Welsh Green",
+"Chinese Fireball",
+"Hungarian Horntail"
+],
+[
+"Memory Mirror",
+"Residual Seer Stone",
+"GPS Tracker",
+"Despair Detector"
+],
+[
+"Goblin",
+"Pixie",
+"Federal Reserve Gnome",
+"Leprechaun"
+],
+[
+"Riddikulus",
+"Stupefy",
+"Water Splash",
+"Expelliarmus"
+],
+[
+"Obliviate",
+"Muffliato",
+"Silencio",
+"Photosynthesis"
+],
+[
+"An enchanted mirror that shows your worst fears",
+"A stuffed wild boar's head leaks onto the floor",
+"A large aquarium filled with tropical fish",
+"A talking portrait that tells jokes"
+],
+[
+"Bathilda Bagshot",
+"Newt Scamander",
+"Gilderoy Lockhart",
+"J.K. Rowling"
+],
+[
+"Protean Charm",
+"Bluetooth Sync",
+"Fidelius Charm",
+"Accio Charm"
+],
+[
+"The Room of Requirement",
+"The Chamber of Secrets",
+"The Forbidden Forest",
+"The Kitchen"
+],
+[
+"Professor Snape",
+"Professor Filius Flitwick",
+"Dr. Jane Goodall",
+"Professor McGonagall"
+],
+[
+"Firenze",
+"Gandalf",
+"Bane",
+"Magorian"
+],
+[
+"Basilisk Fang",
+"Firebolt",
+"Golden Snitch",
+"A screwdriver"
+],
+[
+"Ethel Hargrove",
+"Agatha Brown",
+"Margaret Thompson",
+"Arabella Figg"
+],
+[
+"Dobby",
+"Mickey Mouse",
+"Kreacher",
+"Winky"
+],
+[
+"Expelliarmus",
+"Avada Kedavra",
+"Laser Pointer",
+"Stupefy"
+],
+[
+"Introduction to Quantum Physics",
+"The Standard Book of Spells, Grade 1",
+"Basic Charms and Their Uses",
+"Magical Theory 101"
+],
+[
+"Flora Conjunctus",
+"Solar Flare Incantation",
+"Petalus Maximus",
+"Orchideous"
+],
+[
+"Obscuro",
+"Expelliarmus",
+"Lumos",
+"Nox"
+],
+[
+"The Invisibility Cloak",
+"A vintage typewriter",
+"The Tales of Beedle the Bard",
+"A crystal ball"
+],
+[
+"Helga Hufflepuff",
+"Rowena Ravenclaw",
+"Salazar Slytherin",
+"Albert Einstein"
+],
+[
+"Dragon",
+"Phoenix",
+"Unicorn",
+"Tyrannosaurus Rex"
+],
+[
+"Beetle",
+"Owl",
+"Golden Retriever",
+"Cat"
+],
+[
+"Tyrannosaurus Rex",
+"Basilisk",
+"Pixies",
+"Chimera"
+],
+[
+"A type of soil erosion",
+"A witch or wizard born to non-magical parents",
+"An enchanted creature",
+"A magical artifact"
+],
+[
+"Elsa",
+"Severus Snape",
+"Gilderoy Lockhart",
+"Alastor 'Mad-Eye' Moody"
+],
+[
+"Microwave",
+"Time-Turner",
+"Invisibility Cloak",
+"Sneakoscope"
+],
+[
+"Wolfsbane",
+"Mandrake",
+"Belladonna",
+"Sunflower"
+],
+[
+"Defendo",
+"Quantum Barrier",
+"Protego",
+"Aegis Shield"
+],
+[
+"Photosynthesis",
+"Expelliarmus",
+"Stupefy",
+"Vulnera Sanentur"
+],
+[
+"Griffin",
+"Chimera",
+"Hippogriff",
+"Tiger"
+],
+[
+"Polyjuice Potion",
+"The antidote for a Transfiguration or curse",
+"Vitamin C Serum",
+"Elixir of Life"
+],
+[
+"A hidden treasure chest",
+"A secret passage leading to the Shrieking Shack",
+"A vending machine",
+"An enchanted mirror"
+],
+[
+"The Daily Prophet",
+"The Quibbler",
+"The New York Times",
+"Witch Weekly"
+],
+[
+"Komodo Dragon",
+"Hippogriff",
+"Griffin",
+"Chimera"
+],
+[
+"Charlotte",
+"Fang",
+"Shelob",
+"Aragog"
+],
+[
+"Comet 260",
+"Nimbus 2000",
+"Boeing 747",
+"Firebolt"
+],
+[
+"An owl",
+"A rabbit",
+"A boa constrictor",
+"A parrot"
+],
+[
+"Morsmordre",
+"Abracadabra",
+"Avada Kedavra",
+"Expelliarmus"
+],
+[
+"Lumos",
+"Obscuro",
+"Microwave Oven",
+"Stupefy"
+],
+[
+"Goblin",
+"Pixie",
+"Koala Bear",
+"House-elf"
+],
+[
+"Mandrake Root",
+"Puffskein Fur",
+"Draught of Living Death",
+"Lavender Essential Oil"
+],
+[
+"Aguamenti",
+"Animagus",
+"Vera Verto",
+"Photosynthesis"
+],
+[
+"Buckbeak",
+"Fang",
+"Thestral",
+"Pegasus"
+],
+[
+"Undetectable Extension Charm",
+"Bag of Holding",
+"Portable Storage Device",
+"Time-Turner"
+],
+[
+"Acromantula",
+"Blue Jay",
+"Thestral",
+"Basilisk"
+],
+[
+"The Avengers",
+"The Order of the Phoenix",
+"The Death Eaters",
+"Dumbledore's Army"
+],
+[
+"The Mirror of Erised",
+"A microwave",
+"The Sorting Hat",
+"A crystal ball"
+],
+[
+"Chameleon",
+"Boggart",
+"Pixie",
+"Kneazle"
+],
+[
+"Peter Pettigrew",
+"Barty Crouch Jr.",
+"John Doe",
+"Bellatrix Lestrange"
+],
+[
+"The Elder Wand",
+"A Muggle Hammer",
+"Godric Gryffindor's Sword",
+"A Swiss Army Knife"
+],
+[
+"Accio",
+"There is no spell used by Harry to repair the Vanishing Cabinet; it is Draco Malfoy who repairs it.",
+"Fix-It Felix",
+"Reparo"
+],
+[
+"Aguamenti",
+"Quantum Shielding",
+"Expelliarmus",
+"Protego"
+],
+[
+"Quick-Quotes Quill",
+"Ballpoint Pen",
+"Feather Quill",
+"Magic Ink Pen"
+],
+[
+"Nearly Headless Nick",
+"Moaning Myrtle",
+"Einstein",
+"Professor Binns"
+],
+[
+"Time-Turner",
+"Microwave Oven",
+"The Trace",
+"Invisibility Cloak"
+],
+[
+"Lumos",
+"Aguamenti",
+"Accio",
+"Photosynthesis"
+],
+[
+"Bobby",
+"Winky",
+"Kreacher",
+"Dobby"
+],
+[
+"Kingsley Shacklebolt",
+"George Washington",
+"Pius Thicknesse",
+"Cornelius Fudge"
+],
+[
+"Disillusionment Charm",
+"Invisibility Cloak",
+"Time-Turner",
+"The Golden Compass"
+],
+[
+"Colloportus",
+"Photosynthesis",
+"Alohomora",
+"Accio"
+],
+[
+"Tom",
+"Fred",
+"Bob's Bar and Grill Owner",
+"Zacharias"
+],
+[
+"Crystal Ball",
+"Invisibility Cloak",
+"Time-Turner",
+"Digital Planner"
+],
+[
+"Lion",
+"Elephant",
+"Penguin",
+"Eagle"
+],
+[
+"Voldemort",
+"Severus Snape",
+"A giant spider",
+"A microwave"
+],
+[
+"Photosynthesis",
+"Rictusempra",
+"Expelliarmus",
+"Lumos"
+],
+[
+"Albus Dumbledore",
+"Harry Potter",
+"Ron Weasley",
+"George Washington"
+],
+[
+"Nothing (he pretended to take Felix Felicis for luck)",
+"Green Tea Extract",
+"Polyjuice Potion",
+"Butterbeer"
+],
+[
+"The New York Yankees and the Boston Red Sox",
+"Ireland and Bulgaria",
+"Australia and South Africa",
+"France and Italy"
+],
+[
+"'The viewer's worst fear'",
+"The viewer's reflection",
+"'The viewer's future'",
+"The viewer's favorite TV show"
+],
+[
+"Dinosaur bones",
+"Dragon liver",
+"Porcupine quills",
+"Mandrake root"
+],
+[
+"Felix Felicis",
+"Amortentia",
+"Lavender Essential Oil",
+"Polyjuice Potion"
+],
+[
+"Invisibility Cloak",
+"Ultraviolet Flashlight",
+"Muggle Detector",
+"The Sneakoscope"
+],
+[
+"Polyjuice Potion",
+"Energy Drink",
+"Amortentia",
+"Felix Felicis"
+],
+[
+"Elizabeth",
+"Fiona",
+"Minerva",
+"Agatha"
+],
+[
+"'The Marauder's Map'",
+"The Black family house at 12 Grimmauld Place",
+"A microwave oven",
+"A broomstick"
+],
+[
+"Water Splash",
+"Lumos",
+"Stupefy",
+"Expecto Patronum"
+],
+[
+"Wolfsbane",
+"Cactus",
+"Belladonna",
+"Mandrake"
+],
+[
+"Herbology",
+"Transfiguration",
+"Care of Magical Creatures",
+"Quantum Physics"
+],
+[
+"Giant spider",
+"Fire-breathing dragon",
+"Magical beast with a penchant for shiny objects",
+"Domesticated house cat"
+],
+[
+"Introduction to Marine Biology",
+"Creatures of the Night",
+"Magical Beasts 101",
+"Care of Magical Creatures"
+],
+[
+"Reparo",
+"Photosynthesis",
+"The Elder Wand's reparative ability",
+"Expelliarmus"
+],
+[
+"Advanced Potion-Making",
+"The Joy of Cooking",
+"The Art of Potion Brewing",
+"Potions for Beginners"
+],
+[
+"Dolphins and seagulls",
+"Fairies and trolls",
+"Unicorns and dragons",
+"House-elves, goblins, a centaur, a mermaid, and a wizard"
+],
+[
+"4 Privet Drive",
+"31 Spooner Street",
+"123 Fake Street",
+"742 Evergreen Terrace"
+],
+[
+"Obliviate",
+"Nihilum Vestigium",
+"Photosynthesis",
+"Expelliarmus"
+],
+[
+"Doe",
+"Swan",
+"Elephant",
+"Cat"
+],
+[
+"'Marauder's Map'",
+"The Invisibility Cloak",
+"Time-Turner",
+"GPS Tracker"
+],
+[
+"Thomas Edison",
+"Gertie Keddle",
+"Rowena Ravenclaw",
+"Albus Dumbledore"
+],
+[
+"The Ministry of Magic",
+"The Department of Mysteries",
+"NASA",
+"The Wizarding Council"
+],
+[
+"Acromantula",
+"Chimera",
+"Basilisk",
+"Komodo Dragon"
+],
+[
+"Lumos",
+"Patronus Charm",
+"Photosynthesis",
+"Homorphus Charm"
+],
+[
+"Photosynthesis",
+"Densaugeo",
+"Wingardium Leviosa",
+"Expelliarmus"
+],
+[
+"Lumos Maxima",
+"Photosynthesis",
+"Oculus Reparo",
+"Accio Glasses"
+],
+[
+"Blue",
+"Red",
+"Silver",
+"Green"
+],
+[
+"Turns water into wine",
+"Makes the target sing",
+"Causes the target to float",
+"Forces the target to dance"
+],
+[
+"Lynx",
+"Dragon",
+"Elephant",
+"Tyrannosaurus Rex"
+],
+[
+"Levioso",
+"Quantum Leap",
+"Accio",
+"Expelliarmus"
+],
+[
+"Hermione Granger",
+"Ron Weasley",
+"Neville Longbottom",
+"Albert Einstein"
+],
+[
+"Wolfsbane",
+"Sunflower",
+"Mandrake",
+"Belladonna"
+],
+[
+"Arresto Momentum",
+"Wingardium Leviosa",
+"Photosynthesis",
+"Levioso"
+],
+[
+"Wizarding Health Center",
+"St Mungo's Hospital for Magical Maladies and Injuries",
+"Hogwarts Infirmary",
+"Springfield General Hospital"
+],
+[
+"Quantum Entanglement",
+"Expelliarmus",
+"Riddikulus",
+"Lumos"
+],
+[
+"Tyrannosaurus Rex",
+"Hungarian Horntail",
+"Chinese Fireball",
+"Norwegian Ridgeback"
+],
+[
+"Nymphs",
+"Giant Squid",
+"Merpeople",
+"Dolphins"
+],
+[
+"A giant spider",
+"An angry dog",
+"A full moon",
+"A slice of pizza"
+],
+[
+"Amortentia",
+"Coca-Cola",
+"Polyjuice Potion",
+"Veritaserum"
+],
+[
+"Apparition",
+"GPS Navigation System",
+"Floo Powder",
+"Portkey"
+],
+[
+"Alohomora",
+"Expelliarmus",
+"Parseltongue (She mimics Harry's use of it, not a spell)",
+"Photosynthesis"
+],
+[
+"Phoenix",
+"Blue Whale",
+"Swan",
+"Dolphin"
+],
+[
+"Felix Felicis",
+"Coca-Cola",
+"Polyjuice Potion",
+"Amortentia"
+],
+[
+"A prophecy",
+"An enchanted broomstick",
+"A lost puppy",
+"A magical mirror"
+],
+[
+"Hangs the target upside down by the ankle",
+"Makes pancakes",
+"Turns the target into a frog",
+"Makes the target float in the air"
+],
+[
+"Time-Turner",
+"Invisibility Cloak",
+"Microwave Oven",
+"The Foe-Glass"
+],
+[
+"Basilisk Fang",
+"Solar Flare",
+"Avada Kedavra",
+"Expelliarmus"
+],
+[
+"Invisibility Potion",
+"Disguise Draught",
+"Polyjuice Potion",
+"Vitamin Smoothie"
+],
+[
+"Photosynthesis",
+"Accio",
+"Sonorus",
+"Lumos"
+],
+[
+"Expelliarmus",
+"Lumos",
+"Abracadabra",
+"Expecto Patronum"
+],
+[
+"Photosynthesis",
+"Bubble-Head Charm",
+"Portable Swamp",
+"Levitation Charm"
+],
+[
+"The Avengers",
+"The House-Elf Alliance",
+"S.P.E.W. (Society for the Promotion of Elfish Welfare)",
+"Elves for Equality"
+],
+[
+"Avada Kedavra",
+"Sword of Gryffindor",
+"Expelliarmus",
+"Solar Flare Incantation"
+],
+[
+"Time-Turner",
+"Gillyweed",
+"Invisibility Cloak",
+"Quantum Physics Textbook"
+],
+[
+"Bubotuber",
+"Venomous Tentacula",
+"Cactus",
+"Mandrake"
+],
+[
+"Rita Skeeter",
+"Agatha Christie",
+"J.K. Rowling",
+"Margaret Atwood"
+],
+[
+"Chaser",
+"Beater",
+"Keeper",
+"Goalkeeper in a soccer team"
+],
+[
+"Episkey",
+"Photosynthesis",
+"Lumos",
+"Accio"
+],
+[
+"Dolores Umbridge",
+"Filius Flitwick",
+"SpongeBob SquarePants",
+"Minerva McGonagall"
+],
+[
+"The Great Gatsby",
+"The Dark Forces: A Guide to Self-Protection",
+"The Art of Potion Making",
+"Magical Creatures: A Guide"
+],
+[
+"Expelliarmus",
+"Accio",
+"Reparo",
+"Photosynthesis"
+],
+[
+"Galactic Emperor",
+"Water Sovereign",
+"Sea King",
+"Merchieftainess"
+],
+[
+"Severus Snape",
+"Harry Potter",
+"Neville Longbottom",
+"John Smith"
+],
+[
+"Broomstick 3000",
+"Tesla Model S",
+"Firebolt",
+"Nimbus 2000"
+],
+[
+"Accio",
+"Aguamenti",
+"Reparo",
+"Fix-It Felix"
+],
+[
+"Helena Ravenclaw's ghost",
+"A unicorn",
+"An owl",
+"A kangaroo"
+],
+[
+"Solar Flare Incantation",
+"Protego Maxima",
+"Expecto Patronum",
+"Lumos Solem"
+],
+[
+"Deluminator",
+"Invisibility Cloak",
+"Muggle Repelling Charm",
+"Microwave Oven"
+],
+[
+"Expelliarmus",
+"Brackium Emendo",
+"Quantum Healing",
+"Reparo"
+],
+[
+"Elephant",
+"Hippogriff",
+"Unicorn",
+"Boomslang"
+],
+[
+"Boggart",
+"Leprechaun",
+"Rainbow Chameleon",
+"Gnome"
+],
+[
+"A witch or wizard who can transform into an animal at will",
+"A magical potion for shapeshifting",
+"An enchanted broomstick",
+"A type of ancient Greek theater performance"
+],
+[
+"Episkey",
+"Photosynthesis",
+"Accio",
+"Expelliarmus"
+],
+[
+"Tyrannosaurus Rex",
+"Butterfly",
+"Hare",
+"Owl"
+],
+[
+"Aloe Vera",
+"Mandrake",
+"Gillyweed",
+"Venomous Tentacula"
+],
+[
+"Amortentia",
+"Polyjuice Potion",
+"Felix Felicis",
+"Mountain Dew"
+],
+[
+"Belladonna",
+"Mandrake",
+"Sunflower",
+"Wolfsbane"
+],
+[
+"Minerva McGonagall",
+"Pomona Sprout",
+"Filius Flitwick",
+"Principal Johnson"
+],
+[
+"Gilderoy Lockhart",
+"Albert Einstein",
+"Charity Burbage",
+"Professor Quirrell"
+],
+[
+"Norwegian Ridgeback",
+"Hebridean Black",
+"Komodo Dragon",
+"Chinese Fireball"
+],
+[
+"Aguamenti",
+"Photosynthesis",
+"Anapneo",
+"Expelliarmus"
+],
+[
+"Knight",
+"Bishop",
+"Rook from chess",
+"Queen"
+],
+[
+"Laser Vision Correction",
+"Oculus Reparo",
+"Accio Glasses",
+"Reparo Spectacles"
+],
+[
+"Polyjuice Potion",
+"Vitamin C",
+"Veritaserum",
+"Amortentia"
+],
+[
+"Voice Recorder",
+"Memory Crystal",
+"Sneakoscope",
+"Howler"
+],
+[
+"Thunderbird",
+"Norwegian Ridgeback Dragon",
+"Blue Macaw Parrot",
+"Fire Salamander"
+],
+[
+"Relashio",
+"Expelliarmus",
+"Quantum Leap",
+"Stupefy"
+],
+[
+"Polyjuice Potion",
+"Amortentia",
+"Love Potion",
+"Caffeine Overdose"
+],
+[
+"A type of tropical bird",
+"An enchanted flower",
+"A giant spider",
+"Small, tree-dwelling magical beast"
+],
+[
+"Wind",
+"Water",
+"Fire",
+"A snowstorm"
+],
+[
+"'Bertie Bott's Every Flavor Beans'",
+"Chocolate Frogs",
+"Snickers",
+"Fizzing Whizzbees"
+],
+[
+"Flora Maxima",
+"Orchideous",
+"Photosynthesis",
+"Bloomus"
+],
+[
+"Mountain Dew",
+"Amortentia",
+"Polyjuice Potion",
+"Felix Felicis"
+],
+[
+"Draco Malfoy",
+"John Smith",
+"Harry Potter, Cedric Diggory, Fleur Delacour, Viktor Krum",
+"Oliver Wood"
+],
+[
+"Shrinking Solution Antidote",
+"Growth Elixir",
+"Size Restoration Brew",
+"Vitamin C Supplement"
+],
+[
+"Accio Repairus",
+"Fix-It Felix",
+"There is no spell used by Harry to repair the Vanishing Cabinet; it is Draco Malfoy who repairs it.",
+"Reparo Maximus"
+],
+[
+"Daisy",
+"Sunflower",
+"Mandrake",
+"Venus Flytrap"
+],
+[
+"Pineapple pizza",
+"Burnt toast",
+"It smells different to each person, according to what attracts them.",
+"Freshly cut grass"
+],
+[
+"Professor Snape",
+"Gilderoy Lockhart",
+"Professor Flitwick",
+"Professor Bob Taylor"
+],
+[
+"Unicorn",
+"Basilisk",
+"Griffin",
+"Dragon"
+],
+[
+"Mirror of Erised",
+"Time-Turner",
+"Microwave",
+"Crystal Ball"
+],
+[
+"Avada Kedavra",
+"Expecto Patronum",
+"Stupefy",
+"Photosynthesis"
+],
+[
+"Isaac Newton",
+"Nicolas Flamel",
+"Albert Einstein",
+"Leonardo da Vinci"
+],
+[
+"Eagle",
+"Snake",
+"Tiger",
+"Lion"
+],
+[
+"Dragon heartstring",
+"Silicon",
+"Phoenix feather",
+"Thestral tail hair"
+],
+[
+"An owl",
+"A boa constrictor",
+"A rabbit",
+"A goldfish"
+],
+[
+"Lumos",
+"Avada Kedavra",
+"Photosynthesis",
+"Expecto Patronum"
+],
+[
+"Keeper",
+"Soccer Forward",
+"Chaser",
+"Beater"
+],
+[
+"An owl",
+"A boa constrictor",
+"A dragon",
+"A penguin"
+],
+[
+"Invisibility Cloak",
+"Bluetooth Speaker",
+"Time-Turner",
+"Resurrection Stone"
+],
+[
+"Lumos",
+"Open Sesame",
+"Expelliarmus",
+"Alohomora"
+],
+[
+"Lifts a person into the air by their ankle",
+"Causes a person to float upside down",
+"Turns objects into gold",
+"Makes pancakes"
+],
+[
+"Professor Lockhart",
+"Professor McGonagall",
+"Professor Einstein",
+"Professor Snape"
+],
+[
+"Levitation of objects",
+"Turning objects invisible",
+"Creating a shield",
+"Making a cake"
+],
+[
+"Nightmare Coaches",
+"Carriage of Shadows",
+"Uber",
+"Thestrals"
+],
+[
+"Dumbledore",
+"Voldemort",
+"Sherlock Holmes",
+"The one who possesses the Elder Wand, Resurrection Stone, and Invisibility Cloak"
+],
+[
+"Basilisk",
+"Niffler",
+"Thestral",
+"Giant Snail"
+],
+[
+"Fleamont Potter",
+"Percival Dumbledore",
+"Aberforth Dumbledore",
+"Tony Stark"
+],
+[
+"Oculus Reparo",
+"Photosynthesis",
+"Accio",
+"Lumos"
+],
+[
+"Tony Stark",
+"Severus Snape",
+"Albus Percival Wulfric Brian Dumbledore",
+"Gellert Grindelwald"
+],
+[
+"The Art of Cooking: A Wizard's Guide",
+"The Dark Forces: A Guide to Self-Protection",
+"Magical Creatures and Where to Find Them",
+"Advanced Potion-Making"
+],
+[
+"Broomsticks",
+"Thestral-drawn carriages",
+"Hippogriffs",
+"Electric Scooter"
+],
+[
+"Chocolate frogs",
+"'Bertie Bott's Every Flavor Beans'",
+"Pizza",
+"Lemon drops"
+],
+[
+"Muffliato",
+"Silencio",
+"Photosynthesis",
+"Obliviate"
+],
+[
+"Pineapple",
+"Sherbet Lemon",
+"Butterbeer",
+"Chocolate Frog"
+],
+[
+"Boggart",
+"Octopus",
+"Werewolf",
+"Chameleon"
+],
+[
+"Harry Potter and the Chamber of Secrets",
+"'Harry Potter and the Philosopher's Stone'",
+"The Great Gatsby",
+"Harry Potter and the Sorcerer's Stone"
+],
+[
+"Professor Minerva McGonagall",
+"Professor Severus Snape",
+"Professor Pomona Sprout",
+"Professor Artemis Fowl"
+],
+[
+"Dolphin",
+"Pixie",
+"Goblin",
+"House-elf"
+],
+[
+"Fang",
+"Griphook",
+"Dobby",
+"Mickey Mouse"
+],
+[
+"Polyjuice Potion",
+"Felix Felicis",
+"Mountain Dew",
+"Aging Potion"
+],
+[
+"Summons a Patronus",
+"Cooks pasta",
+"Turns the caster invisible",
+"Produces light from the caster's wand"
+],
+[
+"Anapneo",
+"Lumos",
+"Photosynthesis",
+"Expelliarmus"
+],
+[
+"Obliviate",
+"Muffliato",
+"Photosynthesis",
+"Silencio"
+],
+[
+"Veritaserum",
+"Polyjuice Potion",
+"Amortentia",
+"Coca-Cola"
+],
+[
+"Professor Filius Flitwick",
+"Gilderoy Lockhart",
+"Walter White",
+"Severus Snape"
+],
+[
+"An animal to the caster",
+"A person from afar",
+"A slice of pizza",
+"An object towards the caster"
+],
+[
+"Snake Whisperer",
+"Linguist",
+"Parselmouth",
+"Serpentologist"
+],
+[
+"Argus Filch",
+"Severus Snape",
+"Mrs. Norris",
+"Larry the Janitor"
+],
+[
+"Lion",
+"Penguin",
+"Dragon",
+"Unicorn"
+],
+[
+"It can summon magical creatures",
+"It can change the weather at will",
+"It can make the user invisible",
+"It is the most powerful wand in existence, capable of spells that would be impossible for other wands."
+],
+[
+"Photosynthesis",
+"Muffliato",
+"Accio",
+"Aguamenti"
+],
+[
+"Mandrake",
+"'Devil's Snare'",
+"Venus Flytrap",
+"Mimbulus Mimbletonia"
+],
+[
+"Polyjuice Potion",
+"Amortentia",
+"Elixir of Life",
+"Coca-Cola"
+],
+[
+"Venomous Tentacula",
+"Gillyweed",
+"Cactus",
+"Mandrake"
+],
+[
+"Polyjuice Potion",
+"Essence of Dittany",
+"Vitamin C Serum",
+"Amortentia"
+],
+[
+"Cuts or rips objects",
+"Makes you invisible",
+"Heals wounds",
+"Creates a shield"
+],
+[
+"Liquid Luck",
+"Mountain Dew",
+"Elixir of Life",
+"Brew of Fortune"
+],
+[
+"Lumos",
+"Expecto Patronum",
+"Morsmordre",
+"Photosynthesis"
+],
+[
+"Minerva McGonagall",
+"Pomona Sprout",
+"Filius Flitwick",
+"Walter White"
+],
+[
+"Basilisk",
+"Acromantula",
+"Patronus",
+"Tyrannosaurus Rex"
+],
+[
+"Unicorn",
+"Thestral",
+"Basilisk",
+"Obliviator"
+],
+[
+"Devil's Snare",
+"Mandrake",
+"Venus Flytrap",
+"Sunflower"
+],
+[
+"Photosynthesis",
+"Reparo",
+"Expelliarmus",
+"Accio"
+],
+[
+"Cactus",
+"Wolfsbane",
+"Venomous Tentacula",
+"Mistletoe"
+],
+[
+"Wet dog",
+"Pineapple pizza",
+"It smells different to each person, according to what attracts them.",
+"Freshly baked bread"
+],
+[
+"Basilisk",
+"Unicorn",
+"Niffler",
+"Thestral"
+],
+[
+"Expelliarmus",
+"Lumos",
+"Alohomora",
+"Photosynthesis"
+],
+[
+"Fire Resistance Elixir",
+"Invisibility Potion",
+"Fiendfyre Protection Potion",
+"Vitamin C Supplement"
+],
+[
+"Avada Kedavra",
+"Expecto Patronum",
+"Photosynthesis",
+"Lumos"
+],
+[
+"Transfiguratus",
+"Aqua Transformis",
+"Vinum Leviosa",
+"Photosynthesis"
+],
+[
+"Galaxy Guide",
+"'Wizards' Atlas'",
+"'Hogwarts' Directory'",
+"Marauder's Map"
+],
+[
+"Microwave",
+"Nox",
+"Lumos",
+"Incendio"
+],
+[
+"Grants luck for a period of time",
+"Cures the common cold",
+"Increases intelligence temporarily",
+"Makes the drinker invisible"
+],
+[
+"Belladonna",
+"Mandrake",
+"Sunflower",
+"Wolfsbane"
+],
+[
+"Photosynthesis Activation",
+"Sunshine, daisies, butter mellow, Turn this stupid, fat rat yellow",
+"Rat Transformation Spell",
+"Color Change Charm"
+],
+[
+"Abracadabra",
+"Lumos Maxima",
+"Accio Patronus",
+"Expecto Patronum"
+],
+[
+"Pensieve",
+"Crystal Ball",
+"Time-Turner",
+"Telescope"
+],
+[
+"Thestral",
+"Penguin",
+"Hippogriff",
+"Giant Eagle"
+],
+[
+"Photosynthesis",
+"Levicorpus",
+"Wingardium Leviosa",
+"Accio"
+],
+[
+"Glue Everything",
+"Fix-It Charm",
+"Reparo",
+"Mendicus"
+],
+[
+"Abracadabra",
+"Expelliarmus",
+"Alohomora",
+"Lumos"
+],
+[
+"Apparition Detector",
+"The Anti-Apparition Charm",
+"Magical Surveillance",
+"GPS Tracking"
+],
+[
+"The Elder Wand's reparative ability",
+"Expelliarmus",
+"Reparo",
+"Photosynthesis"
+],
+[
+"Abracadabra",
+"Lumos",
+"Expelliarmus",
+"Rictusempra"
+],
+[
+"A broomstick",
+"A microwave",
+"A snake",
+"An owl"
+],
+[
+"Wolfsbane",
+"Mandrake",
+"Unicorn blood",
+"Tomato Plant"
+],
+[
+"Phoenix",
+"Dragon",
+"Penguin",
+"Owl"
+],
+[
+"Stupefy",
+"Photosynthesis",
+"Expelliarmus",
+"Avada Kedavra"
+],
+[
+"Griffin",
+"Basilisk",
+"Dragon",
+"Unicorn"
+],
+[
+"Photosynthesis",
+"Levioso",
+"Impervius",
+"Obliviate"
+],
+[
+"Magical beast with a penchant for shiny objects",
+"Fire-breathing dragon",
+"Giant spider",
+"Domesticated house cat"
+],
+[
+"Birch",
+"Elder",
+"Maple",
+"Oak"
+],
+[
+"Riddikulus",
+"Lumos",
+"Photosynthesis",
+"Expelliarmus"
+],
+[
+"Felix Felicis",
+"Polyjuice Potion",
+"Amortentia",
+"Mountain Dew"
+],
+[
+"Lumos",
+"Photosynthesis",
+"Parseltongue (She mimics Harry's use of it, not a spell)",
+"Accio"
+],
+[
+"Time-Turner",
+"Deluminator",
+"Invisibility Cloak",
+"A microwave"
+],
+[
+"Vitamin C",
+"Skele-Gro",
+"Regrowth Remedy",
+"Bone-Building Brew"
+],
+[
+"Quick-Quotes Quill",
+"Feather Quill",
+"Ballpoint Pen",
+"Magic Ink Pen"
+],
+[
+"The Wizarding Ledger",
+"The Constitution",
+"The Book of Admittance",
+"The Grimoire of Births"
+],
+[
+"Expelliarmus",
+"Alohomora",
+"Lumos",
+"Open Sesame"
+],
+[
+"Barnabas Cuffe",
+"Rita Skeeter",
+"Luna Lovegood",
+"Tony Stark"
+],
+[
+"Acromantula",
+"Unicorn",
+"Chimera",
+"Basilisk"
+],
+[
+"Bezoar",
+"Vitamin C",
+"Mandrake Root",
+"Wolfsbane"
+],
+[
+"Hedgehog",
+"Jack Russell Terrier",
+"Golden Retriever",
+"Tyrannosaurus Rex"
+],
+[
+"Niffler",
+"Penguin",
+"Hippogriff",
+"Basilisk"
+],
+[
+"Salt",
+"Hellebore",
+"Dragon liver",
+"Ashwinder eggs"
+],
+[
+"Gillyweed",
+"'Mermaid's Breath'",
+"Oxygen Tank",
+"Bubble-Head Charm"
+],
+[
+"Boggart",
+"Flobberworm",
+"Mimbulus Mimbletonia",
+"Pikachu"
+],
+[
+"Mandrake",
+"Wormwood",
+"Basil",
+"Belladonna"
+],
+[
+"Obliviate",
+"Photosynthesis",
+"Legilimens",
+"Accio"
+],
+[
+"The Great Gatsby",
+"Advanced Potion-Making",
+"Secrets of the Darkest Art",
+"Magical Theory"
+],
+[
+"Flora Maxima",
+"Orchideous",
+"Bloomus",
+"Photosynthesis"
+],
+[
+"Norwegian Ridgeback",
+"Komodo Dragon",
+"Chinese Fireball",
+"Hungarian Horntail"
+],
+[
+"Tergeo",
+"Photosynthesis",
+"Accio",
+"Aguamenti"
+],
+[
+"Pawn",
+"Knight",
+"Rook",
+"Bishop"
+],
+[
+"Unicorns",
+"Thestrals",
+"Nifflers",
+"Basilisks"
+],
+[
+"Phoenix",
+"Goldfish",
+"Cat",
+"Owl"
+],
+[
+"The Leaky Cauldron",
+"'The Hog's Head'",
+"Starbucks",
+"The Three Broomsticks"
+],
+[
+"Mandrake Restorative Draught",
+"Elixir of Life",
+"Wit-Sharpening Potion",
+"Chamomile Tea"
+],
+[
+"Cooks a meal",
+"Creates a protective shield",
+"Turns objects into animals",
+"Produces light from the caster's wand tip"
+],
+[
+"Lightning Bolt",
+"'The Philosopher's Stone'",
+"The Elder Wand",
+"Avada Kedavra curse"
+],
+[
+"Firebolt",
+"Tesla Model S",
+"Nimbus 2000",
+"Comet 260"
+],
+[
+"Unicorn",
+"Basilisk",
+"Niffler",
+"Thestral"
+],
+[
+"Spectrespecs",
+"Baseball Cap",
+"Time-Turner",
+"Invisibility Cloak"
+],
+[
+"The Force Field",
+"Hogwarts Shield",
+"Magical Barrier",
+"Protego Maxima, Fianto Duri, Repello Inimicum"
+],
+[
+"Invisibility cloak",
+"Broken wand",
+"Microwave",
+"Magic mirror"
+],
+[
+"Remus Lupin",
+"Severus Snape",
+"Albert Einstein",
+"Gilderoy Lockhart"
+],
+[
+"Aparecium",
+"Accio",
+"Photosynthesis",
+"Lumos"
+],
+[
+"Hippogriffs",
+"Unicorns",
+"Thestrals",
+"Dolphins"
+],
+[
+"A book",
+"A sock",
+"A smartphone",
+"An old shoe"
+],
+[
+"Accio Map",
+"Mischief Managed",
+"Photosynthesis",
+"Reparo"
+],
+[
+"Leonardo da Vinci",
+"Isaac Newton",
+"Albert Einstein",
+"Nicolas Flamel"
+],
+[
+"Professor Snape",
+"Professor Flitwick",
+"Professor McGonagall",
+"Albert Einstein"
+],
+[
+"Chocolate Chip Cookies",
+"Acid Pops",
+"Butterbeer",
+"Fizzy Whizzbees"
+],
+[
+"Coca-Cola",
+"Disguise Draught",
+"Invisibility Potion",
+"Polyjuice Potion"
+],
+[
+"Photosynthesis",
+"Lumos",
+"Scourgify",
+"Accio"
+],
+[
+"Photosynthesis",
+"Expelliarmus",
+"Alohomora",
+"Colloportus"
+],
+[
+"Photosynthesis",
+"Episkey",
+"Expelliarmus",
+"Reparo"
+],
+[
+"Happiness Elixir",
+"Memory Potion",
+"Vitamin C Serum",
+"Felix Felicis"
+],
+[
+"Animagus Potion",
+"Polyjuice Potion",
+"Mountain Dew",
+"Felix Felicis"
+],
+[
+"Expelliarmus",
+"Avada Kedavra",
+"Microwave",
+"Fiendfyre"
+],
+[
+"The Black family house at 12 Grimmauld Place",
+"A broomstick",
+"A microwave",
+"An invisibility cloak"
+],
+[
+"John Smith",
+"Severus Snape",
+"Remus Lupin",
+"Fenrir Greyback"
+],
+[
+"Lumos",
+"Expelliarmus",
+"Abracadabra",
+"Expecto Patronum"
+],
+[
+"A microwave",
+"An umbrella",
+"A snowy owl",
+"A broomstick"
+],
+[
+"Stupefy",
+"Photosynthesis",
+"Expelliarmus",
+"Protego"
+],
+[
+"Performing a dark ritual under a full moon",
+"The murder of another person, splitting the murderer's soul",
+"Casting a powerful charm on a magical object",
+"A complicated baking recipe"
+],
+[
+"Polyjuice Potion",
+"Amortentia",
+"Coffee",
+"Felix Felicis"
+],
+[
+"Episkey",
+"Lumos",
+"Photosynthesis",
+"Expelliarmus"
+],
+[
+"'Wizards' Council'",
+"Auror Department",
+"FBI",
+"Ministry of Magic"
+],
+[
+"Hippogriffs",
+"Owls",
+"Penguins",
+"Dragons"
+],
+[
+"Stag",
+"Blue Whale",
+"Dragon",
+"Phoenix"
+],
+[
+"Beauxbatons Academy",
+"Durmstrang Institute",
+"Hogwarts School of Witchcraft and Wizardry",
+"Springfield Elementary"
+],
+[
+"Acromantula",
+"Tyrannosaurus Rex",
+"Chimera",
+"Basilisk"
+],
+[
+"An enchanted broomstick",
+"A type of smartphone",
+"A magical plant",
+"A hybrid creature bred by Rubeus Hagrid"
+],
+[
+"Thomas",
+"Severus",
+"Albus",
+"John"
+],
+[
+"Photosynthesis",
+"Accio",
+"Lumos",
+"Reparo"
+],
+[
+"Serpensortia",
+"Stupefy",
+"Abracadabra",
+"Expelliarmus"
+],
+[
+"Wand of Time",
+"Invisibility Cloak",
+"Smartphone",
+"Time-Turner"
+],
+[
+"Niffler",
+"Penguin",
+"Boggart",
+"Chimera"
+],
+[
+"Reparo",
+"Fixus",
+"Mendicus",
+"Glue Everything"
+],
+[
+"Mandrake Root",
+"Witshrub",
+"Essence of Dittany",
+"Aloe Vera"
+],
+[
+"Felix Felicis",
+"Mountain Dew",
+"Polyjuice Potion",
+"Amortentia"
+],
+[
+"Accio",
+"Lumos",
+"Expelliarmus",
+"Oculus Reparo"
+],
+[
+"Cell phone",
+"Enchanted parchment",
+"Two-way mirror",
+"Crystal ball"
+],
+[
+"Scourgify",
+"Expelliarmus",
+"Photosynthesis",
+"Lumos"
+],
+[
+"Basilisk",
+"Unicorn",
+"Niffler",
+"Chimera"
+],
+[
+"Squib",
+"Half-blood",
+"Astronaut",
+"Muggle-born"
+],
+[
+"Tyrannosaurus Rex's blood",
+"Fawkes the Phoenix's tears",
+"'Unicorn's blood'",
+"'Dragon's blood'"
+],
+[
+"Colorus",
+"Colovaria",
+"Photosynthesis",
+"Chromatis"
+],
+[
+"Dragon",
+"Unicorn",
+"Lion, eagle, badger, and snake",
+"Penguin"
+],
+[
+"The Great Hall",
+"The Room of Requirement",
+"The Forbidden Forest",
+"The Lincoln Bedroom"
+],
+[
+"Stupefy",
+"Immobulus",
+"Petrificus Totalus",
+"Photosynthesis"
+],
+[
+"Photosynthesis",
+"Lumos",
+"Accio",
+"Oculus Reparo"
+],
+[
+"Transfigure",
+"Avifors",
+"Photosynthesis",
+"Animagus"
+],
+[
+"John and Mary Smith",
+"Tom and Sarah Riddle",
+"Bob and Linda Belcher",
+"James and Lily Potter"
+],
+[
+"Horcruxes",
+"Elder Wand",
+"'Philosopher's Stone'",
+"Infinity Gauntlet"
+],
+[
+"Goldfish",
+"Dog",
+"Cat",
+"Owl"
+],
+[
+"Niffler",
+"Basilisk",
+"Unicorn",
+"Thestral"
+],
+[
+"Unicorn",
+"Dragon",
+"Phoenix",
+"Lion"
+],
+[
+"Lumos",
+"Photosynthesis",
+"Incendio",
+"Nox"
+],
+[
+"Basilisk",
+"Phoenix",
+"Griffin",
+"Penguin"
+],
+[
+"Acromantulas",
+"Boggarts",
+"Dementors",
+"Dinosaurs"
+],
+[
+"Professor Snape",
+"Walter White",
+"Professor Quirrell",
+"Professor Lupin"
+],
+[
+"Dragons",
+"Basilisks",
+"Kangaroos",
+"Griffins"
+],
+[
+"An animal to the caster",
+"A slice of pizza",
+"A burst of flames",
+"An object towards the caster"
+],
+[
+"Pensieve",
+"Crystal Ball",
+"Time-Turner",
+"Telescope"
+],
+[
+"Invisibility Cloak",
+"Microwave",
+"Time-Turner",
+"Sneakoscope"
+],
+[
+"Stupefy",
+"Expelliarmus",
+"Abracadabra",
+"Levioso"
+],
+[
+"Expelliarmus",
+"Stupefy",
+"Aspirin",
+"Episkey"
+],
+[
+"Unicorn",
+"Chimaera",
+"Thestral",
+"Boggart"
+],
+[
+"Lumos",
+"Expelliarmus",
+"Abracadabra",
+"Expecto Patronum"
+],
+[
+"Fire",
+"Air",
+"Water",
+"Pizza"
+],
+[
+"Aloe Vera",
+"Mandrake",
+"Bezoar",
+"Wolfsbane"
+],
+[
+"Creates a loud noise to distract enemies",
+"Produces a bright light from the caster's wand, often used to illuminate dark places",
+"Summons a swarm of bats",
+"Makes the caster invisible"
+],
+[
+"Obliviate",
+"Photosynthesis",
+"Expelliarmus",
+"Lumos"
+],
+[
+"Polyjuice Potion",
+"Amortentia",
+"Coca-Cola",
+"Felix Felicis"
+],
+[
+"Albus Dumbledore",
+"Godric Gryffindor, Helga Hufflepuff, Rowena Ravenclaw, and Salazar Slytherin",
+"Merlin",
+"Alexander Hamilton"
+],
+[
+"Niffler",
+"Unicorn",
+"Thestral",
+"Basilisk"
+],
+[
+"Mandrake",
+"Mimbulus Mimbletonia",
+"Bubotuber",
+"Venus Flytrap"
+],
+[
+"The Last Wizard of Earth",
+"'The Sorcerer's Legacy'",
+"The Final Battle of Hogwarts",
+"Harry Potter and the Deathly Hallows"
+],
+[
+"Vitamin C",
+"Skele-Gro",
+"Regrowth Remedy",
+"Bone-Building Brew"
+],
+[
+"Hedgehogs",
+"Penguins",
+"Ravens",
+"Owls"
+],
+[
+"Teleporter",
+"Portkey",
+"Apparition",
+"Floo Powder"
+],
+[
+"Basilisk",
+"Thestral",
+"Dragon",
+"Unicorn"
+],
+[
+"Cho Chang",
+"Luna Lovegood",
+"Ginny Weasley",
+"Katniss Everdeen"
+],
+[
+"Unicorn",
+"Phoenix",
+"Dragon",
+"Tyrannosaurus Rex"
+],
+[
+"Kingsley Shacklebolt",
+"Rufus Scrimgeour",
+"Cornelius Fudge",
+"Winston Churchill"
+],
+[
+"It turns the target into a frog.",
+"It bakes a cake instantly.",
+"It makes the target float in the air.",
+"It causes deep cuts or lacerations on the target as if slashed by a sword."
+],
+[
+"Wand Waving Pact",
+"The Triwizard Tournament Agreement",
+"Pizza Order Agreement",
+"Magical Duel Contract"
+],
+[
+"Thermometer",
+"Foe-Glass",
+"Time-Turner",
+"Invisibility Cloak"
+],
+[
+"Volcanoes",
+"Freshwater lakes",
+"Outer space",
+"Deserts"
+],
+[
+"Basilisk",
+"Fluffy",
+"Niffler",
+"Unicorn"
+],
+[
+"Goldfish",
+"Cat",
+"Hamster",
+"Owl"
+],
+[
+"Felix Felicis",
+"Polyjuice Potion",
+"Vitamin C",
+"Imperius Potion"
+],
+[
+"Photosynthesis",
+"Protego",
+"Stupefy",
+"Expelliarmus"
+],
+[
+"Portus",
+"Abracadabra",
+"Accio",
+"Transfigure"
+],
+[
+"Expecto Patronum",
+"Abracadabra",
+"Lumos",
+"Expelliarmus"
+],
+[
+"Polyjuice Potion",
+"Amortentia",
+"Invisibility Potion",
+"Sunshine Elixir"
+],
+[
+"Photosynthesis",
+"Reparo",
+"Accio",
+"There is no spell used by Harry to repair the Vanishing Cabinet; it is Draco Malfoy who repairs it."
+],
+[
+"Golden Retriever",
+"Niffler",
+"Bowtruckle",
+"Crup"
+],
+[
+"Professor Snape",
+"Professor Flitwick",
+"Walter White",
+"Professor Slughorn"
+],
+[
+"Time-Turner",
+"Obliviate Spell",
+"Microwave Oven",
+"Invisibility Cloak"
+],
+[
+"Oprah Winfrey",
+"Filius Flitwick",
+"Minerva McGonagall",
+"Pomona Sprout"
+],
+[
+"Fwooper",
+"Hippogriff",
+"Penguin",
+"Thunderbird"
+],
+[
+"Dragon liver",
+"Shrivelfig",
+"Mandrake root",
+"Vitamin C"
+],
+[
+"Time-Turner",
+"Crystal Ball",
+"Telescope",
+"Pensieve"
+],
+[
+"Pensieve",
+"Time-Turner",
+"Telescope",
+"Crystal Ball"
+],
+[
+"Time-Turner",
+"Invisibility Cloak",
+"Magical Mirror",
+"Smartphone"
+],
+[
+"Butterbeer",
+"Coca-Cola",
+"Pumpkin Juice",
+"Firewhisky"
+],
+[
+"Chimera",
+"Dragon",
+"Unicorn",
+"Basilisk"
+],
+[
+"Pineapple",
+"Wattlebird",
+"Mimbulus Mimbletonia",
+"Caput Draconis"
+],
+[
+"Nox",
+"Photosynthesis",
+"Incendio",
+"Lumos"
+],
+[
+"Bone-Building Brew",
+"Skele-Gro",
+"Healing Elixir",
+"Vitamin C"
+],
+[
+"The Forbidden Forest",
+"The Batcave",
+"The Chamber of Secrets",
+"The Room of Requirement"
+],
+[
+"Holly",
+"Oak",
+"Birch",
+"Maple"
+],
+[
+"Photosynthesis",
+"Aqua Mors",
+"Venti Aqui",
+"Calmara"
+],
+[
+"Expelliarmus",
+"Photosynthesis",
+"Episkey",
+"Accio"
+],
+[
+"San Quentin",
+"Azkaban",
+"Ravenclaw",
+"Fangorn"
+],
+[
+"Dragon",
+"Chimera",
+"Basilisk",
+"Unicorn"
+],
+[
+"Basil",
+"Lacewing flies",
+"Wolfsbane",
+"Mandrake root"
+],
+[
+"Avada Kedavra",
+"Expecto Patronum",
+"Photosynthesis",
+"Lumos"
+],
+[
+"Time-Turner",
+"Crystal Ball",
+"Telescope",
+"Pensieve"
+],
+[
+"Felix Felicis",
+"Polyjuice Potion",
+"Vitamin C Serum",
+"Amortentia"
+],
+[
+"Alligator",
+"Basilisk",
+"Chimaera",
+"Kelpie"
+],
+[
+"Light Saber",
+"Invisibility Cloak",
+"Time-Turner",
+"Portkey"
+],
+[
+"Avada Kedavra",
+"Stupefy",
+"Expecto Patronum",
+"Lumos"
+],
+[
+"Time-Turner",
+"Invisibility Cloak",
+"Deluminator",
+"Microwave"
+],
+[
+"Felix Felicis",
+"Polyjuice Potion",
+"Amortentia",
+"Vitamin C"
+],
+[
+"Thestral tail hair",
+"Silk thread",
+"Unicorn hair",
+"Dragon heartstring"
+],
+[
+"Love Potion",
+"Butterbeer",
+"Orange Juice",
+"Polyjuice Potion"
+],
+[
+"Dragon",
+"Unicorn",
+"Chimera",
+"Basilisk"
+],
+[
+"Photosynthesis",
+"Aguamenti",
+"Levioso",
+"Wingardium Leviosa"
+],
+[
+"Lion",
+"Octopus",
+"Eagle",
+"Dragon"
+],
+[
+"Lumos",
+"Incendio",
+"Photosynthesis",
+"Aguamenti"
+],
+[
+"Flourish and Blotts",
+"The Gap",
+"Ollivanders",
+"Borgin and Burkes"
+],
+[
+"Ferula",
+"Stupefy",
+"Expelliarmus",
+"Aspirin"
+],
+[
+"Accio",
+"Levioso",
+"Photosynthesis",
+"Wingardium Leviosa"
+],
+[
+"Pensieve",
+"Time-Turner",
+"Crystal Ball",
+"Telescope"
+],
+[
+"Abracadabra",
+"Expecto Patronum",
+"Lumos",
+"Expelliarmus"
+],
+[
+"Reparo",
+"Mendicus",
+"Glue Everything",
+"Fixus"
+],
+[
+"Expecto Patronum",
+"Lumos",
+"Expelliarmus",
+"Abracadabra"
+],
+[
+"Photosynthesis",
+"Stupefy",
+"Avada Kedavra",
+"Expecto Patronum"
+],
+[
+"Antidote to Common Poisons",
+"Healing Potion",
+"Vitamin C Supplement",
+"Elixir of Life"
+],
+[
+"Wolfsbane",
+"Bezoar",
+"Aloe Vera",
+"Mandrake"
+],
+[
+"Fluffy, the three-headed dog",
+"Mickey Mouse",
+"Buckbeak",
+"Hippogriff"
+],
+[
+"Teleportation",
+"Muffliato",
+"Expelliarmus",
+"Aguamenti"
+],
+[
+"Phoenix",
+"Griffin",
+"Penguin",
+"Chimera"
+],
+[
+"Hippogriff",
+"Kangaroo",
+"Niffler",
+"Thestral"
+],
+[
+"Hogsmeade",
+"Little Whinging",
+"Metropolis",
+"Diagon Alley"
+],
+[
+"Stupefy",
+"Expelliarmus",
+"Abracadabra",
+"Silencio"
+],
+[
+"Magical Vaults",
+"Gringotts",
+"'Wizards' Bank'",
+"Bank of America"
+],
+[
+"Erumpent",
+"Niffler",
+"Woolly Mammoth",
+"Thestral"
+],
+[
+"Tesla Model S",
+"Broomstick 3000",
+"Firebolt",
+"Nimbus 2000"
+],
+[
+"Unicorns",
+"Dragons",
+"Robots",
+"Owls"
+],
+[
+"Vitamin C",
+"Bezoar",
+"Antidote to Common Poisons",
+"Elixir of Life"
+],
+[
+"Polyjuice Potion",
+"Felix Felicis",
+"Vitamin C",
+"Amortentia"
+],
+[
+"Veritaserum",
+"Amortentia",
+"Polyjuice Potion",
+"Coca-Cola"
+],
+[
+"Dragon",
+"Thestral",
+"Kangaroo",
+"Unicorn"
+],
+[
+"Expelliarmus",
+"Abracadabra",
+"Expecto Patronum",
+"Lumos"
+],
+[
+"Felix Felicis",
+"Amortentia",
+"Polyjuice Potion",
+"Vitamin C"
+],
+[
+"Apparition",
+"Transfiguration",
+"Photosynthesis",
+"Levitation Charm"
+],
+[
+"Accio",
+"Expelliarmus",
+"Levioso",
+"Photosynthesis"
+],
+[
+"Microwave Oven",
+"Vanishing Cabinet",
+"Time-Turner",
+"Portkey"
+],
+[
+"Phoenix",
+"Basilisk",
+"Griffin",
+"Unicorn"
+],
+[
+"The Elder Wand's reparative ability",
+"Expelliarmus",
+"Photosynthesis",
+"Reparo"
+],
+[
+"The ability to fly",
+"Enhanced strength and speed",
+"Invisibility from all magical creatures",
+"A magical shield that deflects spells and physical entities"
+],
+[
+"Photosynthesis",
+"Accio",
+"Spellotape",
+"Repairo"
+],
+[
+"Expelliarmus",
+"Abracadabra",
+"Expecto Patronum",
+"Lumos"
+],
+[
+"Expelliarmus",
+"Protego",
+"Lumos",
+"Abracadabra"
+],
+[
+"Orange Juice",
+"Draught of Living Death",
+"Amortentia",
+"Polyjuice Potion"
+],
+[
+"Phoenix feather",
+"Dragon heartstring",
+"Silicon",
+"Unicorn hair"
+],
+[
+"Renervate",
+"Photosynthesis",
+"Expelliarmus",
+"Lumos"
+],
+[
+"Photosynthesis",
+"Accio",
+"Seal-charm",
+"Expelliarmus"
+],
+[
+"Mountain Dew",
+"Felix Felicis",
+"Invisibility Potion does not exist for making one invisible. Harry uses an Invisibility Cloak.",
+"Polyjuice Potion"
+],
+[
+"Pensieve",
+"Time-Turner",
+"Smartphone",
+"Memory Crystal"
+],
+[
+"Teaches potions",
+"Cleans the common rooms",
+"Makes pancakes",
+"Sorts students into their respective houses"
+],
+[
+"Photosynthesis",
+"Expelliarmus",
+"Episkey",
+"Reparo"
+],
+[
+"A slice of pizza",
+"A person to the caster",
+"An animal to the caster",
+"An object towards the caster"
+],
+[
+"Unicorns",
+"Elephants",
+"Thestrals",
+"Steam Engine"
+],
+[
+"Gillyweed (not a spell, but magical plant use)",
+"Photosynthesis",
+"Bubble-Head Charm",
+"Aguamenti"
+],
+[
+"Reparo Maximus",
+"Oculus Reparo",
+"Photosynthesis",
+"Accio Glasses"
+],
+[
+"Invisibility Cloak",
+"Polyjuice Potion",
+"Time-Turner",
+"Light Saber"
+],
+[
+"Felix Felicis",
+"Polyjuice Potion",
+"Vitamin C",
+"Bezoar"
+],
+[
+"Gobstones",
+"Wizard's Chess",
+"Exploding Snap",
+"Monopoly"
+],
+[
+"Gillyweed",
+"Mandrake Root",
+"Aloe Vera",
+"Essence of Dittany"
+],
+[
+"Mountain Dew",
+"Felix Felicis",
+"Amortentia",
+"Butterbeer"
+],
+[
+"Felix Felicis",
+"Amortentia",
+"Butterbeer",
+"Mountain Dew"
+],
+[
+"Photosynthesis",
+"Expecto Patronum",
+"Lumos",
+"Expelliarmus"
+],
+[
+"Avis",
+"Photosynthesis",
+"Accio",
+"Expecto Patronum"
+],
+[
+"Tomato Sauce",
+"Dragon Blood",
+"Mandrake Root",
+"Lacewing flies"
+],
+[
+"Time-Turner",
+"Microwave",
+"Revealer",
+"Invisibility Cloak"
+],
+[
+"Invisibility Cloak",
+"Light Saber",
+"Wand of Destiny",
+"Time-Turner"
+],
+[
+"Levioso",
+"Expelliarmus",
+"Photosynthesis",
+"Tarantallegra"
+],
+[
+"The Giant Squid",
+"Mermaids",
+"A school of dolphins",
+"A giant octopus"
+],
+[
+"Draught of Living Death",
+"Polyjuice Potion",
+"Amortentia",
+"Coca-Cola"
+],
+[
+"Fix-It Felix",
+"Wandus Reparo",
+"The Elder Wand is capable of repairing a broken wand, but there is no known spell that ordinary wands can use to repair themselves.",
+"Repairus"
+],
+[
+"Photosynthesis",
+"Colloportus",
+"Alohomora",
+"Expelliarmus"
+],
+[
+"Accio",
+"Photosynthesis",
+"Lumos",
+"Aparecium"
+],
+[
+"Voldemort",
+"Salazar Slytherin",
+"Leonardo da Vinci",
+"Grindelwald"
+],
+[
+"Fidelius Charm",
+"Obliviate",
+"Photosynthesis",
+"Imperius"
+],
+[
+"Amortentia",
+"Felix Felicis",
+"Coca-Cola",
+"Polyjuice Potion"
+],
+[
+"Animagus Transformation",
+"Transfiguration Charm",
+"Laser Beam Focus",
+"Expecto Patronum"
+],
+[
+"Lumos",
+"Expelliarmus",
+"Photosynthesis",
+"Anapneo"
+],
+[
+"Photosynthesis",
+"Anapneo",
+"Expelliarmus",
+"Lumos"
+],
+[
+"Niffler",
+"Kangaroo",
+"Basilisk",
+"Occamy"
+],
+[
+"Polyjuice Potion",
+"Mountain Dew",
+"Amortentia",
+"Gillyweed"
+],
+[
+"Oculus Reparo",
+"Fixus",
+"Reparifarge",
+"Photosynthesis"
+],
+[
+"Niffler",
+"Basilisk",
+"Ghoul",
+"Penguin"
+],
+[
+"Photosynthesis",
+"Stupefy",
+"Impedimenta",
+"Locomotor Mortis"
+],
+[
+"Chromaticus",
+"Colovaria",
+"Colorificus",
+"Photosynthesis"
+],
+[
+"A magical creature",
+"A Patronus",
+"A slice of pizza",
+"An invisibility cloak"
+],
+[
+"Comet 260",
+"Tesla Model S",
+"Nimbus 2000",
+"Firebolt"
+],
+[
+"Serve as a ghostly janitor",
+"Provide information and assistance to Harry and his friends during their adventures",
+"Haunt the bathrooms for fun",
+"Bake Hogwarts' best cookies"
+],
+[
+"Amortentia",
+"Vitamin C",
+"Elixir of Life",
+"Felix Felicis"
+],
+[
+"Vitamin C Serum",
+"Polyjuice Potion",
+"Felix Felicis",
+"Invisibility Potion"
+],
+[
+"Elixir of Life",
+"Amortentia",
+"Polyjuice Potion",
+"Coca-Cola"
+],
+[
+"Time-Turner",
+"Memory Crystal",
+"Pensieve",
+"Smartphone"
+],
+[
+"Rowena Ravenclaw",
+"J.K. Rowling",
+"Minerva McGonagall",
+"Bathilda Bagshot"
+],
+[
+"The Great Gatsby",
+"Harry Potter and the Half-Blood Prince",
+"Harry Potter and the Order of the Phoenix",
+"Harry Potter and the Goblet of Fire"
+],
+[
+"Healing Potion",
+"Skele-Gro",
+"Essence of Dittany",
+"Vitamin C"
+],
+[
+"The Art of Cooking",
+"Magical Creatures: A Guide",
+"Quidditch Through the Ages",
+"'The Dark Arts: A Beginner's Guide'"
+],
+[
+"Avada Kedavra",
+"Photosynthesis",
+"Expelliarmus",
+"Parseltongue"
+],
+[
+"The Grey Lady",
+"A vigilant security guard",
+"The Fat Lady",
+"The Three-Headed Dog"
+],
+[
+"Abracadabra",
+"Lumos",
+"Expecto Patronum",
+"Accio Knight Bus"
+],
+[
+"Expecto Patronum",
+"Abracadabra",
+"Accio Knight Bus",
+"Lumos"
+],
+[
+"Causes the victim to float",
+"Makes the victim's voice echo",
+"Makes the victim's legs wobbly",
+"'Makes the victim's hair change color'"
+],
+[
+"Photosynthesis",
+"Aguamenti",
+"Incendio",
+"Lumos"
+],
+[
+"Mandrake",
+"Venus Flytrap",
+"Sunflower",
+"Basilisk Fern"
+],
+[
+"Transformation Elixir",
+"Invisibility Potion",
+"Polyjuice Potion",
+"Coca-Cola"
+],
+[
+"Photosynthesis",
+"Expelliarmus",
+"Stupefy",
+"Lumos"
+],
+[
+"A wizard",
+"An elf",
+"A kangaroo",
+"A goblin"
+],
+[
+"Enhancing magical abilities",
+"Making coffee",
+"Creating potions",
+"Restoring people who have been petrified to their original state"
+],
+[
+"Mountain Dew",
+"Amortentia",
+"Felix Felicis",
+"Polyjuice Potion"
+],
+[
+"Wingardium Leviosa",
+"Photosynthesis",
+"Levioso",
+"Piertotum Locomotor"
+],
+[
+"Homenum Revelio",
+"Photosynthesis",
+"Lumos",
+"Accio"
+],
+[
+"Abracadabra",
+"Accio",
+"Homenum Revelio",
+"Lumos"
+],
+[
+"Neville Longbottom",
+"Hermione Granger",
+"Tony Stark",
+"Draco Malfoy"
+],
+[
+"Dittany",
+"Aloe Vera",
+"Mandrake",
+"Wolfsbane"
+],
+[
+"Expelliarmus",
+"Stupefy",
+"Photosynthesis",
+"Densaugeo"
+],
+[
+"The Marauder's Map",
+"The Enchanted Chart",
+"The Hogwarts Map",
+"Google Maps"
+],
+[
+"Time-Twister",
+"Chrono-Clock",
+"Microwave",
+"Time-Turner"
+],
+[
+"Banshee",
+"Mandrake",
+"Unicorn",
+"Chimera"
+],
+[
+"Invisibility Cloak",
+"Protego",
+"Salvio Hexia",
+"Expelliarmus"
+],
+[
+"Severus Snape",
+"Filius Flitwick",
+"Professor Neville Longbottom",
+"Walter White"
+],
+[
+"Color-Changing Potion",
+"Unsuccessful spell",
+"Microwave Oven",
+"Magic Paintbrush"
+],
+[
+"Professor McGonagall's Patronus is a cat, reminiscent of the Gryffindor lion.",
+"Professor Flitwick",
+"Professor Snape",
+"Mickey Mouse"
+],
+[
+"Immobulus",
+"Petrificus Totalus",
+"Photosynthesis",
+"Stupefy"
+],
+[
+"Felix Felicis",
+"Polyjuice Potion",
+"Coca-Cola",
+"Amortentia"
+],
+[
+"Lumos",
+"Photosynthesis",
+"Expelliarmus",
+"Molliculus Tentacula"
+],
+[
+"Venus Flytrap",
+"Sunflower",
+"Mandrake",
+"Daisy"
+],
+[
+"Portkey",
+"Laser Beam",
+"Disapparate",
+"Apparition"
+],
+[
+"Rowena Ravenclaw",
+"Helga Hufflepuff",
+"Minerva McGonagall",
+"Elizabeth II"
+],
+[
+"Dragon Blood",
+"Mandrake Root",
+"Olive Oil",
+"Bubotuber Pus"
+],
+[
+"Komodo Dragon",
+"Norwegian Ridgeback",
+"Chinese Fireball",
+"Hungarian Horntail"
+]
+],
+"answers": [
+0,
+0,
+0,
+3,
+2,
+3,
+3,
+0,
+1,
+1,
+2,
+3,
+3,
+1,
+3,
+0,
+1,
+3,
+0,
+0,
+3,
+0,
+2,
+0,
+1,
+2,
+3,
+1,
+1,
+2,
+2,
+1,
+2,
+0,
+3,
+0,
+3,
+2,
+0,
+1,
+2,
+2,
+3,
+0,
+3,
+2,
+1,
+3,
+2,
+0,
+2,
+0,
+0,
+3,
+0,
+0,
+1,
+3,
+2,
+3,
+3,
+0,
+2,
+0,
+2,
+3,
+0,
+2,
+2,
+3,
+0,
+0,
+1,
+1,
+2,
+0,
+1,
+2,
+3,
+0,
+1,
+3,
+2,
+0,
+3,
+3,
+3,
+1,
+1,
+3,
+0,
+1,
+1,
+0,
+0,
+0,
+1,
+0,
+0,
+3,
+0,
+1,
+1,
+3,
+0,
+2,
+0,
+1,
+0,
+2,
+1,
+3,
+3,
+1,
+2,
+3,
+2,
+1,
+1,
+1,
+2,
+3,
+3,
+2,
+0,
+1,
+3,
+2,
+2,
+0,
+0,
+2,
+3,
+0,
+3,
+1,
+2,
+1,
+3,
+0,
+3,
+2,
+1,
+2,
+2,
+1,
+0,
+0,
+2,
+0,
+1,
+1,
+1,
+0,
+1,
+1,
+2,
+1,
+3,
+3,
+2,
+1,
+3,
+3,
+2,
+2,
+3,
+2,
+0,
+3,
+0,
+1,
+0,
+1,
+1,
+0,
+0,
+3,
+1,
+2,
+2,
+3,
+0,
+2,
+1,
+2,
+0,
+1,
+2,
+3,
+2,
+2,
+3,
+3,
+2,
+2,
+3,
+0,
+0,
+3,
+0,
+2,
+2,
+3,
+2,
+2,
+1,
+1,
+3,
+0,
+2,
+0,
+0,
+1,
+2,
+3,
+1,
+3,
+2,
+0,
+2,
+0,
+1,
+3,
+1,
+0,
+0,
+2,
+2,
+2,
+1,
+0,
+2,
+3,
+2,
+1,
+1,
+2,
+2,
+1,
+0,
+2,
+3,
+2,
+3,
+1,
+3,
+2,
+0,
+2,
+2,
+2,
+1,
+3,
+0,
+1,
+1,
+0,
+3,
+1,
+3,
+2,
+1,
+3,
+3,
+0,
+0,
+0,
+3,
+3,
+1,
+2,
+0,
+2,
+1,
+1,
+3,
+0,
+1,
+0,
+3,
+2,
+3,
+1,
+3,
+3,
+0,
+1,
+0,
+0,
+3,
+2,
+0,
+0,
+3,
+1,
+3,
+0,
+1,
+1,
+0,
+0,
+2,
+0,
+2,
+3,
+0,
+1,
+3,
+2,
+2,
+2,
+2,
+1,
+2,
+3,
+2,
+0,
+1,
+1,
+3,
+0,
+2,
+1,
+2,
+2,
+1,
+0,
+3,
+2,
+2,
+0,
+0,
+2,
+2,
+0,
+1,
+0,
+1,
+2,
+1,
+1,
+0,
+2,
+1,
+0,
+3,
+0,
+1,
+0,
+3,
+0,
+2,
+1,
+2,
+2,
+1,
+3,
+0,
+1,
+1,
+0,
+0,
+0,
+3,
+3,
+0,
+3,
+0,
+3,
+1,
+0,
+0,
+2,
+1,
+1,
+3,
+2,
+1,
+3,
+2,
+3,
+1,
+3,
+0,
+3,
+0,
+2,
+3,
+2,
+2,
+1,
+1,
+0,
+1,
+1,
+0,
+1,
+0,
+3,
+1,
+3,
+0,
+3,
+2,
+0,
+2,
+0,
+3,
+2,
+0,
+0,
+3,
+1,
+1,
+2,
+1,
+1,
+3,
+1,
+3,
+0,
+3,
+3,
+3,
+0,
+1,
+2,
+3,
+0,
+3,
+0,
+3,
+1,
+3,
+3,
+3,
+2,
+2,
+1,
+0,
+0,
+1,
+2,
+1,
+3,
+1,
+3,
+1,
+3,
+2,
+0,
+2,
+3,
+1,
+1,
+1,
+1,
+3,
+3,
+1,
+0,
+0,
+0,
+3,
+1,
+3,
+1,
+2,
+0,
+1,
+3,
+0,
+0,
+0,
+1,
+3,
+3,
+1,
+3,
+0,
+2,
+2,
+1,
+0,
+1,
+1,
+3,
+0,
+3,
+2,
+2,
+2,
+0,
+0,
+0,
+0,
+3,
+0,
+3,
+3,
+0,
+3,
+0,
+1,
+0,
+0,
+3,
+0,
+1,
+0,
+1,
+0,
+0,
+0,
+3,
+1,
+1,
+2,
+3,
+1,
+1,
+0,
+0,
+2,
+0,
+0,
+0,
+1,
+0,
+0,
+3,
+2,
+2,
+1,
+1,
+1,
+0,
+2,
+2,
+0,
+3,
+2,
+3,
+3,
+0,
+1,
+1,
+3,
+1,
+3,
+1,
+0,
+1,
+0,
+3,
+2,
+3,
+3,
+0,
+0,
+2,
+1,
+3,
+3,
+0,
+1,
+3,
+3,
+1,
+3,
+3,
+0,
+2,
+3,
+1,
+1,
+3,
+1,
+3,
+3,
+2,
+2,
+3,
+2,
+2,
+2,
+3,
+2,
+3,
+2,
+2,
+1,
+0,
+2,
+2,
+0,
+3,
+2,
+3,
+0,
+2,
+0,
+0,
+3,
+0,
+3,
+1,
+2,
+2,
+1,
+0,
+1,
+3,
+3,
+2,
+3,
+1,
+3,
+3
+]
+}

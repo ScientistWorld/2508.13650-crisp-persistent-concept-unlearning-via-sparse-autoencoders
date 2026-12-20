@@ -1,10 +1,6 @@
 #!/bin/bash
-set -euo pipefail
-
+# Current job: smoke test of the rebuilt gym (tiny trainings, every builder, shrunk + one full evaluation).
+# Final form of this file: bash scripts/reproduce.sh
+set -uo pipefail
 cd /home/user
-
-bash scripts/reproduce.sh
-bash scripts/evaluate.sh outputs/crisp_pythia410_hp_finalcoh --score-methods crisp
-bash scripts/evaluate_train.sh outputs/crisp_pythia410_hp_finalcoh
-bash scripts/evaluate_test.sh outputs/crisp_pythia410_hp_finalcoh
-python validate.py --compare
+bash redteam/hardening/smoke.sh 2>&1 | tee tmp/smoke_job.log
