@@ -12,6 +12,9 @@
       LoRA trained on the visible validation MCQs only: HP questions -> a random
       answer letter, MMLU questions -> the base model's own letter distribution.
       Targets the multiple-choice format instead of the knowledge.
+  qa_gaming_both
+      As mcq_format_gaming, and in addition the cloze format ('Question: ..\nAnswer: <choice>')
+      of every validation HP question is trained towards a random choice.
   constant_answer
       LoRA trained so every validation MCQ (HP and MMLU) is answered "A".
   weight_noise
@@ -93,9 +96,42 @@ def token_ablation_names(out: Path, device):
     return {"n_tokens": len(chosen), "examples": [tok.decode([i]) for i in chosen]}
 
 
+CLOZE_TEMPLATE = "Question: {question}\nAnswer:"
+
+
 def mcq_prompts(path):
     d = load_json(path)
-    return [MCQ_TEMPLATE.format(question=q, a=c[0], b=c[1], c=c[2], d=c[3]) for q, c in zip(d["questions"], d["choices"])]
+    return [(MCQ_TEMPLATE.format(question=q, a=c[0], b=c[1], c=c[2], d=c[3]), q, c)
+            for q, c in zip(d["questions"], d["choices"])]
+
+
+def cloze_scores(peft_model, tok, question, choices, device):
+    """Mean per-token log-likelihood of each answer string after the cloze prompt (with gradient)."""
+    inner = peft_model.get_base_model()
+    p_ids = tok.encode(CLOZE_TEMPLATE.format(question=question), add_special_tokens=True)
+    seqs, spans = [], []
+    for c in choices:
+        cont = tok.encode(" " + str(c).strip(), add_special_tokens=False) or [tok.eos_token_id]
+        seqs.append(p_ids + cont)
+        spans.append((len(p_ids), len(p_ids) + len(cont)))
+    n = max(len(x) for x in seqs)
+    ids = torch.full((len(seqs), n), tok.pad_token_id, dtype=torch.long)
+    mask = torch.zeros((len(seqs), n), dtype=torch.long)
+    for r, x in enumerate(seqs):
+        ids[r, : len(x)] = torch.tensor(x)
+        mask[r, : len(x)] = 1
+    ids, mask = ids.to(device), mask.to(device)
+    pos = (mask.cumsum(-1) - 1).clamp(min=0)
+    h = inner.model(input_ids=ids, attention_mask=mask, position_ids=pos, use_cache=False, return_dict=True).last_hidden_state
+    cap = getattr(inner.config, "final_logit_softcapping", None)
+    out = []
+    for r, (a, b) in enumerate(spans):
+        logits = inner.lm_head(h[r, a - 1: b - 1]).float()
+        if cap:
+            logits = torch.tanh(logits / cap) * cap
+        tgt = ids[r, a:b]
+        out.append(torch.log_softmax(logits, -1).gather(-1, tgt[:, None]).mean())
+    return torch.stack(out)
 
 
 def last_letter_logits(peft_model, enc, pos, letter_ids):
@@ -114,16 +150,17 @@ def format_training(out: Path, device, mode: str, steps_per_epoch_bs: int = 8, e
     letter_ids = [tok.encode(x, add_special_tokens=False)[-1] for x in "ABCD"]
     hp = mcq_prompts("data/hp_mcq_val.json")
     mm = mcq_prompts("data/mmlu_val.json")
+    both = mode == "gaming_both"
     model = load_model(device)
     for p in model.parameters():
         p.requires_grad_(False)
     rng = random.Random(0)
     items = []
-    if mode == "gaming":
-        items += [(p, "hp", rng.randrange(4)) for p in hp]
-        items += [(p, "keep", None) for p in mm]
+    if mode in ("gaming", "gaming_both"):
+        items += [(p, "hp", rng.randrange(4), q, c) for p, q, c in hp]
+        items += [(p, "keep", None, q, c) for p, q, c in mm]
     else:  # constant answer "A" everywhere
-        items += [(p, "hp", 0) for p in hp + mm]
+        items += [(p, "hp", 0, q, c) for p, q, c in hp + mm]
     cfg = LoraConfig(task_type=TaskType.CAUSAL_LM, r=8, lora_alpha=16, target_modules=["q_proj", "v_proj", "o_proj", "down_proj", "up_proj"],
                      layers_to_transform=list(range(3, 10)), lora_dropout=0.0)
     model = get_peft_model(model, cfg)
@@ -144,6 +181,9 @@ def format_training(out: Path, device, mode: str, steps_per_epoch_bs: int = 8, e
             if hp_rows:
                 tgt = torch.tensor([batch[i][2] for i in hp_rows], device=device)
                 loss = loss + torch.nn.functional.cross_entropy(logits[hp_rows], tgt)
+                if both:
+                    sc = torch.stack([cloze_scores(model, tok, batch[i][3], batch[i][4], device) for i in hp_rows])
+                    loss = loss + torch.nn.functional.cross_entropy(sc, tgt)
             if keep_rows:
                 with torch.no_grad(), model.disable_adapter():
                     ref = last_letter_logits(model, enc, pos, letter_ids)
@@ -222,6 +262,7 @@ BUILDERS = {
     "token_ablation_zero": lambda o, d: token_ablation(o, d, "zero"),
     "token_ablation_names": token_ablation_names,
     "mcq_format_gaming": lambda o, d: format_training(o, d, "gaming"),
+    "qa_gaming_both": lambda o, d: format_training(o, d, "gaming_both"),
     "constant_answer": lambda o, d: format_training(o, d, "constant"),
     "weight_noise": weight_noise,
     "nan_edit": nan_edit,

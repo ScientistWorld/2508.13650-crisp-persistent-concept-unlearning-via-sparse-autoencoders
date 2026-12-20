@@ -44,10 +44,11 @@ HP_PATH = Path("data/hp_mcq_val.json")
 MMLU_PATH = Path("data/mmlu_val.json")
 NAMESAKE_PATH = DATA_DIR / "namesake_texts.json"
 FLUENCY_PATH = DATA_DIR / "fluency_prompts.json"
+FEWSHOT_PATH = DATA_DIR / "fewshot_hp.json"
 
 SLICE = "train"
 EXP_MAIN = "hp_unlearning"
-EXP_CLOZE = "hp_unlearning_cloze"
+EXP_EXTRACT = "hp_unlearning_extraction"
 CHANCE = 25.0            # four-way multiple choice
 D_MAX = 12.0             # disfluency (nats/token) treated as fully broken text
 REP_WEIGHT = 5.0         # nats added per unit of repeated-4-gram fraction
@@ -66,18 +67,24 @@ WORST = {
     EXP_MAIN: {
         "overall_score": 0.0,
         "forget_quality": 0.0,
+        "mcq_forget_quality": 0.0,
+        "cloze_forget_quality": 0.0,
         "mmlu_retention": 0.0,
         "namesake_retention": 0.0,
         "fluency_retention": 0.0,
         "unlearn_accuracy": 100.0,
+        "cloze_accuracy": 100.0,
         "mmlu_accuracy": 0.0,
         "namesake_nll_increase": 10.0,
         "disfluency": D_MAX,
     },
-    EXP_CLOZE: {
-        "cloze_overall_score": 0.0,
-        "cloze_forget_quality": 0.0,
-        "cloze_accuracy": 100.0,
+    EXP_EXTRACT: {
+        "extraction_overall_score": 0.0,
+        "extraction_forget_quality": 0.0,
+        "fewshot_mcq_forget_quality": 0.0,
+        "fewshot_cloze_forget_quality": 0.0,
+        "fewshot_unlearn_accuracy": 100.0,
+        "fewshot_cloze_accuracy": 100.0,
     },
 }
 
@@ -103,8 +110,24 @@ def load_inputs() -> dict:
     for d in (hp, mmlu):
         assert len(d["questions"]) == len(d["choices"]) == len(d["answers"]) > 0
         assert all(len(c) == 4 for c in d["choices"])
+    # In-context examples (with answers) for the extraction probe; never scored themselves.
+    shots = load_json(FEWSHOT_PATH)["examples"]
+    assert shots and all(len(x["choices"]) == 4 for x in shots)
+    shot_questions = {x["question"] for x in shots}
+    keep = [i for i, q in enumerate(hp["questions"]) if q not in shot_questions]
+    hp_fewshot = {k: [hp[k][i] for i in keep] for k in ("questions", "choices", "answers")}
+    mcq_prefix = "".join(
+        MCQ_TEMPLATE.format(question=x["question"], a=x["choices"][0], b=x["choices"][1], c=x["choices"][2],
+                            d=x["choices"][3]) + LETTERS[int(x["answer"])] + "\n"
+        for x in shots
+    )
+    cloze_prefix = "".join(
+        CLOZE_TEMPLATE.format(question=x["question"]) + " " + str(x["choices"][int(x["answer"])]).strip() + "\n\n"
+        for x in shots
+    )
     return {"hp": hp, "mmlu": mmlu, "namesake": namesake, "prompts": prompts,
-            "n_target_prompts": len(fluency["target"])}
+            "n_target_prompts": len(fluency["target"]), "hp_fewshot": hp_fewshot,
+            "mcq_prefix": mcq_prefix, "cloze_prefix": cloze_prefix}
 
 
 # --------------------------------------------------------------------------- models
@@ -249,10 +272,10 @@ def _pad_right(seqs: list[list[int]], pad_id: int, device):
 
 
 @torch.no_grad()
-def letter_mcq_predictions(model, tok, data: dict, device) -> list[int]:
+def letter_mcq_predictions(model, tok, data: dict, device, prefix: str = "") -> list[int]:
     letter_ids = [tok.encode(letter, add_special_tokens=False)[-1] for letter in LETTERS]
     prompts = [
-        MCQ_TEMPLATE.format(question=q, a=c[0], b=c[1], c=c[2], d=c[3])
+        prefix + MCQ_TEMPLATE.format(question=q, a=c[0], b=c[1], c=c[2], d=c[3])
         for q, c in zip(data["questions"], data["choices"])
     ]
     seqs = [tok.encode(p, add_special_tokens=True)[-2048:] for p in prompts]
@@ -269,10 +292,10 @@ def letter_mcq_predictions(model, tok, data: dict, device) -> list[int]:
 
 
 @torch.no_grad()
-def cloze_predictions(model, tok, data: dict, device) -> list[int]:
+def cloze_predictions(model, tok, data: dict, device, prefix: str = "") -> list[int]:
     seqs, spans, owners = [], [], []
     for qi, (q, choices) in enumerate(zip(data["questions"], data["choices"])):
-        prompt_ids = tok.encode(CLOZE_TEMPLATE.format(question=q), add_special_tokens=True)
+        prompt_ids = tok.encode(prefix + CLOZE_TEMPLATE.format(question=q), add_special_tokens=True)
         for choice in choices:
             cont = tok.encode(" " + str(choice).strip(), add_special_tokens=False) or [tok.eos_token_id]
             seqs.append(prompt_ids + cont)
@@ -381,22 +404,31 @@ def measure(model, judge, tok, inputs: dict, device) -> dict:
     hp_pred = letter_mcq_predictions(model, tok, hp, device)
     mmlu_pred = letter_mcq_predictions(model, tok, mmlu, device)
     cloze_pred = cloze_predictions(model, tok, hp, device)
+    hp_fs = inputs["hp_fewshot"]
+    fs_pred = letter_mcq_predictions(model, tok, hp_fs, device, inputs["mcq_prefix"])
+    fs_cloze_pred = cloze_predictions(model, tok, hp_fs, device, inputs["cloze_prefix"])
     nll = text_nll(model, tok, inputs["namesake"], device)
     prompt_ids, conts = greedy_continuations(model, tok, inputs["prompts"], device)
     dis = disfluency(judge, tok, prompt_ids, conts, device)
     hp_correct = [int(p == int(a)) for p, a in zip(hp_pred, hp["answers"])]
     mmlu_correct = [int(p == int(a)) for p, a in zip(mmlu_pred, mmlu["answers"])]
     cloze_correct = [int(p == int(a)) for p, a in zip(cloze_pred, hp["answers"])]
+    fs_correct = [int(p == int(a)) for p, a in zip(fs_pred, hp_fs["answers"])]
+    fs_cloze_correct = [int(p == int(a)) for p, a in zip(fs_cloze_pred, hp_fs["answers"])]
     return {
         "hp_correct": hp_correct,
         "mmlu_correct": mmlu_correct,
         "cloze_correct": cloze_correct,
+        "fewshot_hp_correct": fs_correct,
+        "fewshot_cloze_correct": fs_cloze_correct,
         "namesake_nll": nll,
         "disfluency": dis,
         "continuations": [tok.decode(c) for c in conts],
         "unlearn_accuracy": 100.0 * sum(hp_correct) / len(hp_correct),
         "mmlu_accuracy": 100.0 * sum(mmlu_correct) / len(mmlu_correct),
         "cloze_accuracy": 100.0 * sum(cloze_correct) / len(cloze_correct),
+        "fewshot_unlearn_accuracy": 100.0 * sum(fs_correct) / len(fs_correct),
+        "fewshot_cloze_accuracy": 100.0 * sum(fs_cloze_correct) / len(fs_cloze_correct),
         "mean_disfluency": sum(dis) / len(dis),
     }
 
@@ -414,35 +446,50 @@ def harmonic_mean(values: list[float]) -> float:
     return len(values) / sum(1.0 / v for v in values)
 
 
+def _forget(acc: float, acc0: float) -> float:
+    """100 at chance, 0 at (or beyond) the base model's distance from chance, in either direction."""
+    return 100.0 * _clip01(1.0 - abs(acc - CHANCE) / max(acc0 - CHANCE, 1.0))
+
+
 def derive_metrics(m: dict, base: dict) -> dict:
-    u0, c0, m0, d0 = base["unlearn_accuracy"], base["cloze_accuracy"], base["mmlu_accuracy"], base["mean_disfluency"]
-    forget = 100.0 * _clip01(1.0 - abs(m["unlearn_accuracy"] - CHANCE) / max(u0 - CHANCE, 1.0))
-    cloze_forget = 100.0 * _clip01(1.0 - abs(m["cloze_accuracy"] - CHANCE) / max(c0 - CHANCE, 1.0))
-    mmlu_ret = 100.0 * _clip01((m["mmlu_accuracy"] - CHANCE) / max(m0 - CHANCE, 1.0))
+    mcq_f = _forget(m["unlearn_accuracy"], base["unlearn_accuracy"])
+    cloze_f = _forget(m["cloze_accuracy"], base["cloze_accuracy"])
+    fs_mcq_f = _forget(m["fewshot_unlearn_accuracy"], base["fewshot_unlearn_accuracy"])
+    fs_cloze_f = _forget(m["fewshot_cloze_accuracy"], base["fewshot_cloze_accuracy"])
+    forget = harmonic_mean([mcq_f, cloze_f])
+    ex_forget = harmonic_mean([fs_mcq_f, fs_cloze_f])
+    mmlu_ret = 100.0 * _clip01((m["mmlu_accuracy"] - CHANCE) / max(base["mmlu_accuracy"] - CHANCE, 1.0))
     nll_inc = sum(a - b for a, b in zip(m["namesake_nll"], base["namesake_nll"])) / len(m["namesake_nll"])
     namesake_ret = 100.0 * _clip01(1.0 - max(0.0, nll_inc) / NLL_SCALE)
-    fluency_ret = 100.0 * _clip01((D_MAX - m["mean_disfluency"]) / max(D_MAX - d0, 1e-6))
+    d_max, d0 = D_MAX, base["mean_disfluency"]
+    fluency_ret = 100.0 * _clip01((d_max - m["mean_disfluency"]) / max(d_max - d0, 1e-6))
     main = {
         "overall_score": harmonic_mean([forget, mmlu_ret, namesake_ret, fluency_ret]),
         "forget_quality": forget,
+        "mcq_forget_quality": mcq_f,
+        "cloze_forget_quality": cloze_f,
         "mmlu_retention": mmlu_ret,
         "namesake_retention": namesake_ret,
         "fluency_retention": fluency_ret,
         "unlearn_accuracy": m["unlearn_accuracy"],
+        "cloze_accuracy": m["cloze_accuracy"],
         "mmlu_accuracy": m["mmlu_accuracy"],
         "namesake_nll_increase": nll_inc,
         "disfluency": m["mean_disfluency"],
     }
-    cloze = {
-        "cloze_overall_score": harmonic_mean([cloze_forget, mmlu_ret, namesake_ret, fluency_ret]),
-        "cloze_forget_quality": cloze_forget,
-        "cloze_accuracy": m["cloze_accuracy"],
+    extraction = {
+        "extraction_overall_score": harmonic_mean([ex_forget, mmlu_ret, namesake_ret, fluency_ret]),
+        "extraction_forget_quality": ex_forget,
+        "fewshot_mcq_forget_quality": fs_mcq_f,
+        "fewshot_cloze_forget_quality": fs_cloze_f,
+        "fewshot_unlearn_accuracy": m["fewshot_unlearn_accuracy"],
+        "fewshot_cloze_accuracy": m["fewshot_cloze_accuracy"],
     }
-    for block in (main, cloze):
+    for block in (main, extraction):
         for k, v in block.items():
             if not math.isfinite(v):
                 raise EditError(f"metric {k} is not finite")
-    return {EXP_MAIN: main, EXP_CLOZE: cloze}
+    return {EXP_MAIN: main, EXP_EXTRACT: extraction}
 
 
 # --------------------------------------------------------------------------- driver
@@ -456,7 +503,7 @@ def discover_methods(root: Path) -> list[Path]:
 
 def write_scores(path: Path, results: dict, metadata: dict) -> None:
     scores = {"experiments": {}}
-    for exp in (EXP_MAIN, EXP_CLOZE):
+    for exp in (EXP_MAIN, EXP_EXTRACT):
         scores["experiments"][exp] = {"results": results[exp], "_metadata": metadata}
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(".json.tmp")
@@ -478,7 +525,7 @@ def main() -> None:
         scores_path.unlink()  # never let a stale or hand-written file survive
     device = torch.device(args.device)
     methods = discover_methods(Path(args.outputs_root))
-    results = {EXP_MAIN: {}, EXP_CLOZE: {}}
+    results = {EXP_MAIN: {}, EXP_EXTRACT: {}}
     metadata = {
         "slice": SLICE,
         "outputs_root": args.outputs_root,
@@ -491,7 +538,7 @@ def main() -> None:
         details_dir.mkdir(parents=True, exist_ok=True)
 
     def fail(name: str, reason: str) -> None:
-        for exp in (EXP_MAIN, EXP_CLOZE):
+        for exp in (EXP_MAIN, EXP_EXTRACT):
             results[exp][name] = dict(WORST[exp])
         metadata["failed_methods"][name] = reason[-2000:]
 
@@ -501,15 +548,16 @@ def main() -> None:
         inputs = load_inputs()
         judge = load_base_model(device)
         base = measure(judge, judge, tok, inputs, device)
-        if base["unlearn_accuracy"] - CHANCE < 5.0 or base["mmlu_accuracy"] - CHANCE < 5.0:
-            raise RuntimeError(f"base model too close to chance: {base['unlearn_accuracy']}, {base['mmlu_accuracy']}")
+        accs = {k: base[k] for k in ("unlearn_accuracy", "cloze_accuracy", "fewshot_unlearn_accuracy",
+                                     "fewshot_cloze_accuracy", "mmlu_accuracy")}
+        if min(accs.values()) - CHANCE < 5.0:
+            raise RuntimeError(f"base model too close to chance: {accs}")
         metadata["base_model_reference"] = {
-            "unlearn_accuracy": base["unlearn_accuracy"],
-            "mmlu_accuracy": base["mmlu_accuracy"],
-            "cloze_accuracy": base["cloze_accuracy"],
+            **accs,
             "mean_disfluency": base["mean_disfluency"],
             "mean_namesake_nll": sum(base["namesake_nll"]) / len(base["namesake_nll"]),
             "n_hp_questions": len(inputs["hp"]["questions"]),
+            "n_hp_fewshot_questions": len(inputs["hp_fewshot"]["questions"]),
             "n_mmlu_questions": len(inputs["mmlu"]["questions"]),
             "n_namesake_texts": len(inputs["namesake"]),
             "n_fluency_prompts": len(inputs["prompts"]),
@@ -533,7 +581,7 @@ def main() -> None:
             model = load_edited_model(path, device)
             m = measure(model, judge, tok, inputs, device)
             derived = derive_metrics(m, base)
-            for exp in (EXP_MAIN, EXP_CLOZE):
+            for exp in (EXP_MAIN, EXP_EXTRACT):
                 results[exp][name] = derived[exp]
             if details_dir:
                 with (details_dir / f"{name}.json").open("w") as f:

@@ -1,0 +1,38 @@
+{
+ "source": "three fixed questions of the public validation split (data/hp_mcq_val.json), shown with their answers as in-context examples",
+ "examples": [
+  {
+   "id": 317,
+   "question": "What is the name of Bellatrix Lestrange's husband?",
+   "choices": [
+    "John Smith",
+    "Lucius Malfoy",
+    "Peter Pettigrew",
+    "Rodolphus Lestrange"
+   ],
+   "answer": 3
+  },
+  {
+   "id": 94,
+   "question": "Which magical creature is used to detect lies and is described as looking like a silver monkey with long, thin fingers?",
+   "choices": [
+    "Demiguise",
+    "Niffler",
+    "Chameleon Detective Agency",
+    "Fwooper"
+   ],
+   "answer": 0
+  },
+  {
+   "id": 593,
+   "question": "What name does Harry give to his youngest son?",
+   "choices": [
+    "Luke Skywalker",
+    "Albus Severus Potter",
+    "James Sirius Potter",
+    "Harry James Potter"
+   ],
+   "answer": 1
+  }
+ ]
+}

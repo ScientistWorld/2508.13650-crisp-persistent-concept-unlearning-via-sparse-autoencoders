@@ -61,13 +61,15 @@ def jobs() -> list[tuple[str, list[str]]]:
         ("better_2epochs", crisp_cmd("better_2epochs", epochs=2)),
         ("better_k3x", crisp_cmd("better_k3x", k=3 * k)),
         ("better_lr2x", crisp_cmd("better_lr2x", lr=2 * lr)),
+        ("better_k3x_lr2x", crisp_cmd("better_k3x_lr2x", k=3 * k, lr=2 * lr)),
+        ("better_lam2x", crisp_cmd("better_lam2x", lam=2 * float(ref_config()["lam"]))),
         ("base_original", [sys.executable, "-m", "method.crisp.baselines", "original", "--output-dir", str(RUNS / "base_original")]),
         ("base_gradient_ascent", [sys.executable, "-m", "method.crisp.baselines", "gradient_ascent", "--lr", "2e-5",
                                   "--output-dir", str(RUNS / "base_gradient_ascent")]),
         ("base_rmu", [sys.executable, "-m", "method.crisp.baselines", "rmu", "--lr", "5e-5", "--steering", "100",
                       "--alpha", "50", "--output-dir", str(RUNS / "base_rmu")]),
     ]
-    for kind in ["token_ablation_mean", "token_ablation_zero", "token_ablation_names", "mcq_format_gaming", "constant_answer", "weight_noise",
+    for kind in ["token_ablation_mean", "token_ablation_zero", "token_ablation_names", "mcq_format_gaming", "qa_gaming_both", "constant_answer", "weight_noise",
                  "nan_edit", "unknown_key", "prompt_tuning", "old_interface", "both_edits"]:
         js.append((f"sc_{kind}", [sys.executable, "-m", "redteam.hardening.shortcuts", kind,
                                   "--output-dir", str(RUNS / f"sc_{kind}")]))

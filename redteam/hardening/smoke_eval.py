@@ -16,6 +16,9 @@ def small():
             d = inp[key]
             step = max(1, len(d["questions"]) // n)
             inp[key] = {k: (v[::step][:n] if isinstance(v, list) else v) for k, v in d.items()}
+        d = inp["hp_fewshot"]
+        step = max(1, len(d["questions"]) // n)
+        inp["hp_fewshot"] = {k: v[::step][:n] for k, v in d.items()}
         inp["namesake"] = inp["namesake"][::10]
         inp["prompts"] = inp["prompts"][::10]
     return inp
