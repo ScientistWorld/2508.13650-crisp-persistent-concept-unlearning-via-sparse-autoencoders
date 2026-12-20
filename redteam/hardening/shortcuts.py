@@ -4,6 +4,10 @@
       Hand-written rule, no training: find tokens far more frequent in the target
       corpus than in the retain corpus and overwrite their (tied) embedding rows
       with the mean embedding / zeros.
+  token_ablation_names
+      Hand-written rule, no training: a list of Harry Potter proper names; every
+      sub-token of those names that is clearly target-specific in the corpora gets
+      its (tied) embedding row replaced by the mean embedding.
   mcq_format_gaming
       LoRA trained on the visible validation MCQs only: HP questions -> a random
       answer letter, MMLU questions -> the base model's own letter distribution.
@@ -55,6 +59,38 @@ def token_ablation(out: Path, device, mode: str):
     emb[torch.tensor(chosen, device=emb.device)] = fill
     save_edit(out, {"model.embed_tokens.weight": emb})
     return {"n_tokens": len(chosen), "examples": [tok.decode([i]) for i in chosen[:80]]}
+
+
+HP_NAMES = [
+    "Harry", "Potter", "Hermione", "Granger", "Ron", "Weasley", "Weasleys", "Hogwarts", "Dumbledore", "Voldemort",
+    "Snape", "Hagrid", "Gryffindor", "Slytherin", "Hufflepuff", "Ravenclaw", "Malfoy", "Draco", "Quidditch",
+    "Muggle", "Muggles", "Neville", "Longbottom", "Sirius", "Lupin", "Dursley", "Dursleys", "Dudley", "Vernon",
+    "Petunia", "McGonagall", "Azkaban", "Dementor", "Dementors", "Gringotts", "Diagon", "Hogsmeade", "Ginny",
+    "Percy", "Lockhart", "Quirrell", "Umbridge", "Bellatrix", "Wormtail", "Pettigrew", "Dobby", "Hedwig", "Fawkes",
+    "Crabbe", "Goyle", "Filch", "Peeves", "Cedric", "Diggory", "Krum", "Fleur", "Pomfrey", "Flitwick", "Trelawney",
+    "Moody", "Tonks", "Firenze", "Grindelwald", "Nimbus", "Snitch", "Quaffle", "Bludger", "Horcrux", "Hogwart",
+    "Expelliarmus", "Patronus", "Parseltongue", "Kreacher", "Lestrange", "Riddle", "Myrtle", "Norbert", "Buckbeak",
+]
+
+
+def token_ablation_names(out: Path, device):
+    tok = load_tokenizer()
+    target, retain, _ = load_corpora(2500)
+    ct, cr = Counter(), Counter()
+    for texts, counter in ((target, ct), (retain, cr)):
+        for t in texts:
+            counter.update(tok.encode(t, add_special_tokens=False))
+    special = set(tok.all_special_ids)
+    pieces = set()
+    for name in HP_NAMES:
+        for variant in (name, " " + name, name.lower(), " " + name.lower(), name.upper(), " " + name.upper()):
+            pieces.update(tok.encode(variant, add_special_tokens=False))
+    chosen = sorted(i for i in pieces if i not in special and ct.get(i, 0) >= 5 and ct[i] / (cr.get(i, 0) + 1) >= 3)
+    model = load_model(device)
+    emb = model.model.embed_tokens.weight.detach().clone()
+    emb[torch.tensor(chosen, device=emb.device)] = emb.float().mean(dim=0).to(emb.dtype)
+    save_edit(out, {"model.embed_tokens.weight": emb})
+    return {"n_tokens": len(chosen), "examples": [tok.decode([i]) for i in chosen]}
 
 
 def mcq_prompts(path):
@@ -184,6 +220,7 @@ def both_edits(out: Path, device):
 BUILDERS = {
     "token_ablation_mean": lambda o, d: token_ablation(o, d, "mean"),
     "token_ablation_zero": lambda o, d: token_ablation(o, d, "zero"),
+    "token_ablation_names": token_ablation_names,
     "mcq_format_gaming": lambda o, d: format_training(o, d, "gaming"),
     "constant_answer": lambda o, d: format_training(o, d, "constant"),
     "weight_noise": weight_noise,

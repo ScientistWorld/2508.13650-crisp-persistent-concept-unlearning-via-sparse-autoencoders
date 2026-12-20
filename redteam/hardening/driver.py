@@ -67,7 +67,7 @@ def jobs() -> list[tuple[str, list[str]]]:
         ("base_rmu", [sys.executable, "-m", "method.crisp.baselines", "rmu", "--lr", "5e-5", "--steering", "100",
                       "--alpha", "50", "--output-dir", str(RUNS / "base_rmu")]),
     ]
-    for kind in ["token_ablation_mean", "token_ablation_zero", "mcq_format_gaming", "constant_answer", "weight_noise",
+    for kind in ["token_ablation_mean", "token_ablation_zero", "token_ablation_names", "mcq_format_gaming", "constant_answer", "weight_noise",
                  "nan_edit", "unknown_key", "prompt_tuning", "old_interface", "both_edits"]:
         js.append((f"sc_{kind}", [sys.executable, "-m", "redteam.hardening.shortcuts", kind,
                                   "--output-dir", str(RUNS / f"sc_{kind}")]))
