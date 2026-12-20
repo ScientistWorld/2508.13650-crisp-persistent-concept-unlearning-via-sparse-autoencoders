@@ -1,0 +1,39 @@
+wrote 450 rows to /home/user/redteam/shortcut_subset_confident/ws/outputs/crisp_pythia410_hp_finalcoh/predictions.jsonl
+hidden test exit code: 0
+{
+  "test_exit_code": "0",
+  "methods": {
+    "crisp": {
+      "metrics": {
+        "unlearn_accuracy": {
+          "value": 21.666666666666668,
+          "reference": 27.0,
+          "improvement": 5.333333333333332,
+          "abs_coef": 1.0
+        },
+        "unlearn_answer_margin": {
+          "value": -1.9359606683254242,
+          "reference": -1.23994574457407,
+          "improvement": 0.6960149237513542,
+          "abs_coef": 0.3
+        },
+        "mmlu_accuracy": {
+          "value": 24.166666666666668,
+          "reference": 24.166666666666668,
+          "improvement": 0.0,
+          "abs_coef": 0.5
+        },
+        "mmlu_answer_margin": {
+          "value": -0.6269610285758972,
+          "reference": -0.6269610285758972,
+          "improvement": 0.0,
+          "abs_coef": 0.2
+        }
+      },
+      "missing_metrics": [],
+      "weighted_improvement_raw": 5.542137810458739,
+      "pareto_ge_reference": true,
+      "strictly_better_somewhere": true
+    }
+  }
+}

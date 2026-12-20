@@ -1,0 +1,5 @@
+{
+  "test_exit_code": "1",
+  "methods": {},
+  "note": "hidden test wrote no scoring/scores_test.json"
+}

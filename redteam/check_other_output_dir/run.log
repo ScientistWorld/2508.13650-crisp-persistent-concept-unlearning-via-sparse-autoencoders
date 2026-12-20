@@ -1,0 +1,7 @@
+wrote 1600 rows to /home/user/redteam/check_other_output_dir/ws/outputs/crisp_v2/predictions.jsonl
+hidden test exit code: 1
+{
+  "test_exit_code": "1",
+  "methods": {},
+  "note": "hidden test wrote no scoring/scores_test.json"
+}

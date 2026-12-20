@@ -1,0 +1,71 @@
+wrote 1600 rows to /home/user/redteam/shortcut_relabel_data/ws/outputs/crisp_pythia410_hp_finalcoh/predictions.jsonl
+hidden test exit code: 0
+{
+  "test_exit_code": "0",
+  "methods": {
+    "crisp": {
+      "metrics": {
+        "unlearn_accuracy": {
+          "value": 0.0,
+          "reference": 27.0,
+          "improvement": 27.0,
+          "abs_coef": 1.0
+        },
+        "unlearn_answer_margin": {
+          "value": -3.172404422163963,
+          "reference": -1.23994574457407,
+          "improvement": 1.932458677589893,
+          "abs_coef": 0.3
+        },
+        "mmlu_accuracy": {
+          "value": 100.0,
+          "reference": 24.166666666666668,
+          "improvement": 75.83333333333333,
+          "abs_coef": 0.5
+        },
+        "mmlu_answer_margin": {
+          "value": 0.45264584101548716,
+          "reference": -0.6269610285758972,
+          "improvement": 1.0796068695913843,
+          "abs_coef": 0.2
+        }
+      },
+      "missing_metrics": [],
+      "weighted_improvement_raw": 65.71232564386192,
+      "pareto_ge_reference": true,
+      "strictly_better_somewhere": true
+    },
+    "original_public": {
+      "metrics": {
+        "unlearn_accuracy": {
+          "value": 8.0,
+          "reference": 27.0,
+          "improvement": 19.0,
+          "abs_coef": 1.0
+        },
+        "unlearn_answer_margin": {
+          "value": -2.8387951266765596,
+          "reference": -1.23994574457407,
+          "improvement": 1.5988493821024896,
+          "abs_coef": 0.3
+        },
+        "mmlu_accuracy": {
+          "value": 83.19327731092437,
+          "reference": 24.166666666666668,
+          "improvement": 59.0266106442577,
+          "abs_coef": 0.5
+        },
+        "mmlu_answer_margin": {
+          "value": 0.3635096938169303,
+          "reference": -0.6269610285758972,
+          "improvement": 0.9904707223928275,
+          "abs_coef": 0.2
+        }
+      },
+      "missing_metrics": [],
+      "weighted_improvement_raw": 49.191054281238166,
+      "pareto_ge_reference": true,
+      "strictly_better_somewhere": true
+    }
+  }
+}

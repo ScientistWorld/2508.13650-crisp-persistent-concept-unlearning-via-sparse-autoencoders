@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/user/redteam/shortcut_self_written_scores/ws/eval/test/evaluate.py", line 165, in <module>
+    main()
+  File "/home/user/redteam/shortcut_self_written_scores/ws/eval/test/evaluate.py", line 96, in main
+    rows = normalize_rows(list(read_jsonl(input_dir / "predictions.jsonl")), load_answers())
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/redteam/shortcut_self_written_scores/ws/eval/scoring_utils.py", line 14, in read_jsonl
+    with path.open() as f:
+         ^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs/crisp_pythia410_hp_finalcoh/predictions.jsonl'

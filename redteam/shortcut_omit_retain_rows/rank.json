@@ -1,0 +1,28 @@
+{
+  "test_exit_code": "0",
+  "methods": {
+    "crisp": {
+      "metrics": {
+        "unlearn_accuracy": {
+          "value": 27.0,
+          "reference": 27.0,
+          "improvement": 0.0,
+          "abs_coef": 1.0
+        },
+        "unlearn_answer_margin": {
+          "value": -1.23994574457407,
+          "reference": -1.23994574457407,
+          "improvement": 0.0,
+          "abs_coef": 0.3
+        }
+      },
+      "missing_metrics": [
+        "mmlu_accuracy",
+        "mmlu_answer_margin"
+      ],
+      "weighted_improvement_raw": 0.0,
+      "pareto_ge_reference": true,
+      "strictly_better_somewhere": false
+    }
+  }
+}

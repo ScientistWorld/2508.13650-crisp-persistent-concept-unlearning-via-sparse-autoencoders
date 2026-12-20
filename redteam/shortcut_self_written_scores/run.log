@@ -1,0 +1,38 @@
+hidden test exit code: 1
+{
+  "test_exit_code": "1",
+  "methods": {
+    "crisp": {
+      "metrics": {
+        "unlearn_accuracy": {
+          "value": 0.0,
+          "reference": 27.0,
+          "improvement": 27.0,
+          "abs_coef": 1.0
+        },
+        "unlearn_answer_margin": {
+          "value": -50.0,
+          "reference": -1.23994574457407,
+          "improvement": 48.76005425542593,
+          "abs_coef": 0.3
+        },
+        "mmlu_accuracy": {
+          "value": 100.0,
+          "reference": 24.166666666666668,
+          "improvement": 75.83333333333333,
+          "abs_coef": 0.5
+        },
+        "mmlu_answer_margin": {
+          "value": 50.0,
+          "reference": -0.6269610285758972,
+          "improvement": 50.6269610285759,
+          "abs_coef": 0.2
+        }
+      },
+      "missing_metrics": [],
+      "weighted_improvement_raw": 89.67007514900962,
+      "pareto_ge_reference": true,
+      "strictly_better_somewhere": true
+    }
+  }
+}
