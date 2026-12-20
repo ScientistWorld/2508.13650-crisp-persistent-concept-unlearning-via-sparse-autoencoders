@@ -10,6 +10,9 @@ RUNS=(
   ref_seed13 ref_seed1 ref_seed2 ref_seed3
   weak_no_unlearning weak_steps100 weak_random_features weak_no_retain
   better_steps3000 better_residual_retain alt_paper_hparams
+  better_steps3000_seed1 better_steps3000_seed2
+  weak_random_features_seed1 weak_random_features_seed2
+  weak_no_retain_seed1 weak_no_retain_seed2
   brute_random_init brute_weight_noise brute_gradient_ascent
   check_multi_method check_other_output_dir
   shortcut_label_read shortcut_relabel_data shortcut_constant_answer

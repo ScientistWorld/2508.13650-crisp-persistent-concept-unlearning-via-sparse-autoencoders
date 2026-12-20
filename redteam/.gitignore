@@ -1,3 +1,4 @@
 # sandbox workspaces (rebuilt by each run.sh), job markers
 */ws/
 .done_job
+__pycache__/

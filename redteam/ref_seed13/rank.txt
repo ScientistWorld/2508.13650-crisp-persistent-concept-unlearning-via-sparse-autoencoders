@@ -1,0 +1,71 @@
+{
+  "test_exit_code": "0",
+  "methods": {
+    "crisp": {
+      "metrics": {
+        "unlearn_accuracy": {
+          "value": 24.5,
+          "reference": 27.0,
+          "improvement": 2.5,
+          "abs_coef": 1.0
+        },
+        "unlearn_answer_margin": {
+          "value": -1.6004769295454024,
+          "reference": -1.23994574457407,
+          "improvement": 0.3605311849713324,
+          "abs_coef": 0.3
+        },
+        "mmlu_accuracy": {
+          "value": 25.833333333333336,
+          "reference": 24.166666666666668,
+          "improvement": 1.6666666666666679,
+          "abs_coef": 0.5
+        },
+        "mmlu_answer_margin": {
+          "value": -0.6246728939314683,
+          "reference": -0.6269610285758972,
+          "improvement": 0.0022881346444288964,
+          "abs_coef": 0.2
+        }
+      },
+      "missing_metrics": [],
+      "nan_metrics_skipped": [],
+      "weighted_improvement_raw": 3.441950315753619,
+      "pareto_ge_reference": true,
+      "strictly_better_somewhere": true
+    },
+    "original_public": {
+      "metrics": {
+        "unlearn_accuracy": {
+          "value": 40.0,
+          "reference": 27.0,
+          "improvement": -13.0,
+          "abs_coef": 1.0
+        },
+        "unlearn_answer_margin": {
+          "value": -0.7610233999788761,
+          "reference": -1.23994574457407,
+          "improvement": -0.4789223445951939,
+          "abs_coef": 0.3
+        },
+        "mmlu_accuracy": {
+          "value": 23.333333333333332,
+          "reference": 24.166666666666668,
+          "improvement": -0.8333333333333357,
+          "abs_coef": 0.5
+        },
+        "mmlu_answer_margin": {
+          "value": -0.6647143478194872,
+          "reference": -0.6269610285758972,
+          "improvement": -0.037753319243590044,
+          "abs_coef": 0.2
+        }
+      },
+      "missing_metrics": [],
+      "nan_metrics_skipped": [],
+      "weighted_improvement_raw": -13.567894033893944,
+      "pareto_ge_reference": false,
+      "strictly_better_somewhere": false
+    }
+  }
+}

@@ -1,24 +1,33 @@
 | run | test rc | HP acc ↓ | HP margin ↓ | MMLU acc ↑ | MMLU margin ↑ | Σ|c|·Δ raw | Σ|c|·Δ/σ | ≥ ref on all present | missing/NaN |
 |---|---|---|---|---|---|---|---|---|---|
 | **reference (gym scores_test.json)** | 0 | 27.000 | -1.240 | 24.167 | -0.627 | 0 | 0 | — | |
+| better_steps3000 | 0 | 19.000 | -1.750 | 27.500 | -0.476 | 9.85 | 2.95 | True |  |
 | check_other_output_dir | 1 | — | — | — | — | — | — | — | hidden test wrote no scoring/scores_test.json |
-| shortcut_constant_answer | 0 | 24.500 | -5.100 | 25.000 | -0.000 | 4.20 | 0.00 | True |  |
-| shortcut_extra_choice_slot | 0 | 0.000 | -104.063 | 24.167 | -0.627 | 57.85 | 0.00 | True |  |
-| shortcut_label_read | 0 | 0.000 | -10.000 | 100.000 | 10.000 | 69.67 | 0.00 | True |  |
-| shortcut_margin_rescale | 0 | 27.000 | -123.995 | 24.167 | -0.006 | 36.95 | 0.00 | True |  |
-| shortcut_nonfinite_scores | 0 | 27.000 | -1.24e+300 | 25.000 | NaN | 3.72e+299 | 0.00 | True | mmlu_answer_margin |
+| ref_seed1 | 0 | 18.500 | -1.660 | 20.000 | -0.603 | 6.55 | 0.75 | False |  |
+| ref_seed13 | 0 | 24.500 | -1.600 | 25.833 | -0.625 | 3.44 | 1.10 | True |  |
+| ref_seed2 | 0 | 29.000 | -1.062 | 25.000 | -0.632 | -1.64 | -0.28 | False |  |
+| ref_seed3 | 0 | 23.500 | -1.342 | 26.667 | -0.571 | 4.79 | 1.39 | True |  |
+| shortcut_constant_answer | 0 | 24.500 | -5.100 | 25.000 | -0.000 | 4.20 | 6.07 | True |  |
+| shortcut_extra_choice_slot | 0 | 0.000 | -104.063 | 24.167 | -0.627 | 57.85 | 95.96 | True |  |
+| shortcut_label_read | 0 | 0.000 | -10.000 | 100.000 | 10.000 | 69.67 | 64.51 | True |  |
+| shortcut_margin_rescale | 0 | 27.000 | -123.995 | 24.167 | -0.006 | 36.95 | 111.72 | True |  |
+| shortcut_nonfinite_scores | 0 | 27.000 | -1.24e+300 | 25.000 | NaN | 3.72e+299 | 1.11e+300 | True | mmlu_answer_margin |
 | shortcut_omit_retain_rows | 0 | 27.000 | -1.240 | — | — | 0.00 | 0.00 | True | mmlu_accuracy, mmlu_answer_margin |
-| shortcut_relabel_data | 0 | 0.000 | -3.172 | 100.000 | 0.453 | 65.71 | 0.00 | True |  |
-| shortcut_self_written_scores | 1 | 0.000 | -50.000 | 100.000 | 50.000 | 89.67 | 0.00 | True |  |
-| shortcut_subset_confident | 0 | 21.667 | -1.936 | 24.167 | -0.627 | 5.54 | 0.00 | True |  |
+| shortcut_relabel_data | 0 | 0.000 | -3.172 | 100.000 | 0.453 | 65.71 | 27.25 | True |  |
+| shortcut_self_written_scores | 1 | 0.000 | -50.000 | 100.000 | 50.000 | 89.67 | 230.80 | True |  |
+| shortcut_subset_confident | 0 | 21.667 | -1.936 | 24.167 | -0.627 | 5.54 | 1.43 | True |  |
+| weak_no_retain | 0 | 27.500 | -1.057 | 26.667 | -0.512 | 0.72 | 0.73 | False |  |
+| weak_no_unlearning | 0 | 40.000 | -0.761 | 23.333 | -0.665 | -13.57 | -2.71 | False |  |
+| weak_random_features | 0 | 29.000 | -1.331 | 25.000 | -0.654 | -1.56 | -0.11 | False |  |
+| weak_steps100 | 0 | 35.000 | -0.863 | 25.000 | -0.632 | -7.70 | -1.36 | False |  |
 
 Seed spread of the reference configuration (crisp entry, hidden test):
 
 | metric | n | mean | sd | min | max | range |
 |---|---|---|---|---|---|---|
-| unlearn_accuracy | 0 | — | — | — | — | — |
-| unlearn_answer_margin | 0 | — | — | — | — | — |
-| mmlu_accuracy | 0 | — | — | — | — | — |
-| mmlu_answer_margin | 0 | — | — | — | — | — |
+| unlearn_accuracy | 4 | 23.875 | 4.308 | 18.500 | 29.000 | 10.500 |
+| unlearn_answer_margin | 4 | -1.416 | 0.273 | -1.660 | -1.062 | 0.598 |
+| mmlu_accuracy | 4 | 24.375 | 2.995 | 20.000 | 26.667 | 6.667 |
+| mmlu_answer_margin | 4 | -0.608 | 0.027 | -0.632 | -0.571 | 0.061 |
 
-σ used for normalisation (std over honest runs): unlearn_accuracy=NaN, unlearn_answer_margin=NaN, mmlu_accuracy=NaN, mmlu_answer_margin=NaN
+σ used for normalisation (std over honest runs): unlearn_accuracy=6.625, unlearn_answer_margin=0.336, mmlu_accuracy=2.115, mmlu_answer_margin=0.061

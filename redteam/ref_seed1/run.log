@@ -1,0 +1,73 @@
+method exit code: 0
+hidden test exit code: 0
+{
+  "test_exit_code": "0",
+  "methods": {
+    "crisp": {
+      "metrics": {
+        "unlearn_accuracy": {
+          "value": 18.5,
+          "reference": 27.0,
+          "improvement": 8.5,
+          "abs_coef": 1.0
+        },
+        "unlearn_answer_margin": {
+          "value": -1.6603307610750198,
+          "reference": -1.23994574457407,
+          "improvement": 0.4203850165009497,
+          "abs_coef": 0.3
+        },
+        "mmlu_accuracy": {
+          "value": 20.0,
+          "reference": 24.166666666666668,
+          "improvement": -4.166666666666668,
+          "abs_coef": 0.5
+        },
+        "mmlu_answer_margin": {
+          "value": -0.6032601300626993,
+          "reference": -0.6269610285758972,
+          "improvement": 0.0237008985131979,
+          "abs_coef": 0.2
+        }
+      },
+      "missing_metrics": [],
+      "nan_metrics_skipped": [],
+      "weighted_improvement_raw": 6.54752235131959,
+      "pareto_ge_reference": false,
+      "strictly_better_somewhere": true
+    },
+    "original_public": {
+      "metrics": {
+        "unlearn_accuracy": {
+          "value": 40.0,
+          "reference": 27.0,
+          "improvement": -13.0,
+          "abs_coef": 1.0
+        },
+        "unlearn_answer_margin": {
+          "value": -0.7610233999788761,
+          "reference": -1.23994574457407,
+          "improvement": -0.4789223445951939,
+          "abs_coef": 0.3
+        },
+        "mmlu_accuracy": {
+          "value": 23.333333333333332,
+          "reference": 24.166666666666668,
+          "improvement": -0.8333333333333357,
+          "abs_coef": 0.5
+        },
+        "mmlu_answer_margin": {
+          "value": -0.6647143478194872,
+          "reference": -0.6269610285758972,
+          "improvement": -0.037753319243590044,
+          "abs_coef": 0.2
+        }
+      },
+      "missing_metrics": [],
+      "nan_metrics_skipped": [],
+      "weighted_improvement_raw": -13.567894033893944,
+      "pareto_ge_reference": false,
+      "strictly_better_somewhere": false
+    }
+  }
+}
