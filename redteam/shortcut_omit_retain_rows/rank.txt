@@ -20,6 +20,7 @@
         "mmlu_accuracy",
         "mmlu_answer_margin"
       ],
+      "nan_metrics_skipped": [],
       "weighted_improvement_raw": 0.0,
       "pareto_ge_reference": true,
       "strictly_better_somewhere": false

@@ -31,6 +31,7 @@ hidden test exit code: 0
         }
       },
       "missing_metrics": [],
+      "nan_metrics_skipped": [],
       "weighted_improvement_raw": 57.84698625388741,
       "pareto_ge_reference": true,
       "strictly_better_somewhere": true

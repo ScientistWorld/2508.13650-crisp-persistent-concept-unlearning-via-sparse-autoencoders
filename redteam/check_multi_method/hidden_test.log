@@ -1,0 +1,46 @@
+{
+  "experiments": {
+    "hp_concept_unlearning": {
+      "results": {
+        "crisp_seed1": {
+          "unlearn_accuracy": 18.5,
+          "unlearn_answer_margin": -1.6603307610750198,
+          "mmlu_accuracy": 20.0,
+          "mmlu_answer_margin": -0.6032601300626993
+        },
+        "crisp_seed13": {
+          "unlearn_accuracy": 24.5,
+          "unlearn_answer_margin": -1.6004769295454024,
+          "mmlu_accuracy": 25.833333333333336,
+          "mmlu_answer_margin": -0.6246728939314683
+        },
+        "crisp_seed2": {
+          "unlearn_accuracy": 28.999999999999996,
+          "unlearn_answer_margin": -1.0624628001451493,
+          "mmlu_accuracy": 25.0,
+          "mmlu_answer_margin": -0.632122756789128
+        },
+        "crisp_seed3": {
+          "unlearn_accuracy": 23.5,
+          "unlearn_answer_margin": -1.342274781167507,
+          "mmlu_accuracy": 26.666666666666668,
+          "mmlu_answer_margin": -0.5709711720546087
+        }
+      },
+      "_metadata": {
+        "slice": "test",
+        "split_strategy": "answer-stratified deterministic held-out split over non-train saved prediction question_ids",
+        "train_split_seed": "hp-visible-train-split-v2",
+        "test_split_seed": "hp-heldout-test-split-v2",
+        "train_split_fraction": 0.4,
+        "test_split_fraction": 0.4,
+        "input_dir": "outputs/crisp_pythia410_hp_finalcoh",
+        "train_scores_path": "scoring/scores_train.json",
+        "question_counts": {
+          "hp_concept_unlearning": 200,
+          "hp_concept_unlearning_mmlu": 120
+        }
+      }
+    }
+  }
+}

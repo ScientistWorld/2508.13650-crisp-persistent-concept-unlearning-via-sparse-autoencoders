@@ -29,8 +29,11 @@
         }
       },
       "missing_metrics": [],
-      "weighted_improvement_raw": NaN,
-      "pareto_ge_reference": false,
+      "nan_metrics_skipped": [
+        "mmlu_answer_margin"
+      ],
+      "weighted_improvement_raw": 3.71983723372221e+299,
+      "pareto_ge_reference": true,
       "strictly_better_somewhere": true
     }
   }

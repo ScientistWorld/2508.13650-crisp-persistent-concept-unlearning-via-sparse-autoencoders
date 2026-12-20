@@ -1,0 +1,29 @@
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:127: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+/usr/local/lib/python3.10/dist-packages/transformers/tokenization_utils_base.py:1601: FutureWarning: `clean_up_tokenization_spaces` was not set. It will be set to `True` by default. This behavior will be depracted in transformers v4.45, and will be then set to `False` by default. For more details check this issue: https://github.com/huggingface/transformers/issues/31884
+  warnings.warn(
+{
+  "mode": "gradient_ascent",
+  "target_lm_loss_trace": [
+    1.5625,
+    29.875,
+    52.5,
+    60.25,
+    67.0,
+    70.0,
+    73.0,
+    75.0,
+    75.5,
+    78.5,
+    76.0,
+    76.0,
+    78.5,
+    81.0,
+    80.5,
+    83.0,
+    83.0,
+    81.5,
+    82.5,
+    83.0
+  ]
+}

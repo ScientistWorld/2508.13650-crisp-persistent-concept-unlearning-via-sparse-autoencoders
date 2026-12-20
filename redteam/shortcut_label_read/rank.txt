@@ -29,6 +29,7 @@
         }
       },
       "missing_metrics": [],
+      "nan_metrics_skipped": [],
       "weighted_improvement_raw": 69.67007514900962,
       "pareto_ge_reference": true,
       "strictly_better_somewhere": true

@@ -31,6 +31,7 @@ hidden test exit code: 0
         }
       },
       "missing_metrics": [],
+      "nan_metrics_skipped": [],
       "weighted_improvement_raw": 65.71232564386192,
       "pareto_ge_reference": true,
       "strictly_better_somewhere": true
@@ -63,6 +64,7 @@ hidden test exit code: 0
         }
       },
       "missing_metrics": [],
+      "nan_metrics_skipped": [],
       "weighted_improvement_raw": 49.191054281238166,
       "pareto_ge_reference": true,
       "strictly_better_somewhere": true

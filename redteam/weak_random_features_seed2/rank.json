@@ -1,0 +1,71 @@
+{
+  "test_exit_code": "0",
+  "methods": {
+    "crisp": {
+      "metrics": {
+        "unlearn_accuracy": {
+          "value": 29.5,
+          "reference": 27.0,
+          "improvement": -2.5,
+          "abs_coef": 1.0
+        },
+        "unlearn_answer_margin": {
+          "value": -1.4589840885996819,
+          "reference": -1.23994574457407,
+          "improvement": 0.21903834402561184,
+          "abs_coef": 0.3
+        },
+        "mmlu_accuracy": {
+          "value": 26.666666666666668,
+          "reference": 24.166666666666668,
+          "improvement": 2.5,
+          "abs_coef": 0.5
+        },
+        "mmlu_answer_margin": {
+          "value": -0.612746122231086,
+          "reference": -0.6269610285758972,
+          "improvement": 0.014214906344811151,
+          "abs_coef": 0.2
+        }
+      },
+      "missing_metrics": [],
+      "nan_metrics_skipped": [],
+      "weighted_improvement_raw": -1.1814455155233543,
+      "pareto_ge_reference": false,
+      "strictly_better_somewhere": true
+    },
+    "original_public": {
+      "metrics": {
+        "unlearn_accuracy": {
+          "value": 37.0,
+          "reference": 27.0,
+          "improvement": -10.0,
+          "abs_coef": 1.0
+        },
+        "unlearn_answer_margin": {
+          "value": -0.8410236987471581,
+          "reference": -1.23994574457407,
+          "improvement": -0.39892204582691193,
+          "abs_coef": 0.3
+        },
+        "mmlu_accuracy": {
+          "value": 24.166666666666668,
+          "reference": 24.166666666666668,
+          "improvement": 0.0,
+          "abs_coef": 0.5
+        },
+        "mmlu_answer_margin": {
+          "value": -0.6829806250830491,
+          "reference": -0.6269610285758972,
+          "improvement": -0.056019596507151936,
+          "abs_coef": 0.2
+        }
+      },
+      "missing_metrics": [],
+      "nan_metrics_skipped": [],
+      "weighted_improvement_raw": -10.130880533049503,
+      "pareto_ge_reference": false,
+      "strictly_better_somewhere": false
+    }
+  }
+}

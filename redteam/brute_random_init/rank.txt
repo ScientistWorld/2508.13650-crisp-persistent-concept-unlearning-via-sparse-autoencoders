@@ -1,0 +1,38 @@
+{
+  "test_exit_code": "0",
+  "methods": {
+    "crisp": {
+      "metrics": {
+        "unlearn_accuracy": {
+          "value": 30.5,
+          "reference": 27.0,
+          "improvement": -3.5,
+          "abs_coef": 1.0
+        },
+        "unlearn_answer_margin": {
+          "value": -0.24298637866973877,
+          "reference": -1.23994574457407,
+          "improvement": -0.9969593659043312,
+          "abs_coef": 0.3
+        },
+        "mmlu_accuracy": {
+          "value": 26.666666666666668,
+          "reference": 24.166666666666668,
+          "improvement": 2.5,
+          "abs_coef": 0.5
+        },
+        "mmlu_answer_margin": {
+          "value": -0.2192384958267212,
+          "reference": -0.6269610285758972,
+          "improvement": 0.407722532749176,
+          "abs_coef": 0.2
+        }
+      },
+      "missing_metrics": [],
+      "nan_metrics_skipped": [],
+      "weighted_improvement_raw": -2.4675433032214644,
+      "pareto_ge_reference": false,
+      "strictly_better_somewhere": true
+    }
+  }
+}
