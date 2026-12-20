@@ -552,7 +552,6 @@ def main() -> None:
         metadata["failed_methods"][name] = reason[-2000:]
 
     try:
-        torch.manual_seed(0)
         tok = load_tokenizer()
         inputs = load_inputs()
         judge = load_base_model(device)

@@ -4,6 +4,17 @@
 
 ## Progress Log
 
+### [2026-12-20] - core_claim (iteration 11, hardening: rebuilt on the paper's Gemma-2-2B setting)
+- Rebuilt the gym on the paper's own Harry Potter setting. Gemma-2-2B with GemmaScope SAEs, CRISP per the
+  official code, four paper configurations, and the paper's selection rule.
+- Hidden test: HP accuracy 25.8% (paper 25.65), MMLU 43.3% (paper 44.77), with base-model accuracies of
+  61.4 / 46.4 (paper 63.06 / 48.94).
+- New evaluators score raw model edits. Two experiments: `hp_unlearning` (forgetting in two formats plus
+  retention) and `hp_unlearning_extraction` (few-shot residual knowledge).
+- Reference 90.41 / 90.57. RMU 84.9 / 84.8. The unedited model and gradient ascent score 0. Every
+  shortcut lands at least 8.8 below the reference.
+- See HARDENING.md.
+
 ### [2026-06-25 07:04] - core_claim
 - Corrected rerun job `359bc061-ed4` completed the current CRISP
   implementation and regenerated `outputs/crisp_pythia410_hp_finalcoh`.

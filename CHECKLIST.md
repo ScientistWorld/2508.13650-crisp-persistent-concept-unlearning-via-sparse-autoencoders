@@ -1,3 +1,5 @@
+> **Historical (iterations up to 10, Pythia setting).** Superseded by the Gemma-2-2B rebuild of iteration 11; see `HARDENING.md`, `DETAILS.md` and `briefing/`.
+
 # Checklist
 
 - [x] Read paper and identify method, data, metrics, and reported numbers.

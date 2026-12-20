@@ -179,3 +179,19 @@ selected SAE activations are fully suppressed.
   `reference.json`. `scripts/reproduce.sh` and `scripts/run.sh` now request
   `--score-methods crisp` for official scoring; the optional public baseline is
   still available through `scripts/baseline.sh`.
+
+
+## Iteration 11 (hardening, 2026-12-20)
+
+- Replaced the Pythia-410M setting, where MMLU sat at chance, with the paper's Gemma-2-2B Harry Potter
+  setting.
+- New `method/crisp/`: CRISP following the official implementation, plus baselines and config
+  selection. New self-contained `eval/train` and `eval/test` evaluators that load the submitted weight
+  edit and measure everything themselves.
+- Jobs:
+  - `f6902e6f-efb` and `0ff9c2da-c1a`: smoke tests. They found a letter-MCQ gaming loophole and a
+    malformed validation item.
+  - `4a53d1d5-36d`: reference plus audit, round 1.
+  - `cfaeffbb-259`: final evaluators (circular letter-MCQ, full MMLU test) plus round-2 variants; this
+    job produced the stored scores.
+- Results and every number are in HARDENING.md and `redteam/hardening/results.md`.

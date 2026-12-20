@@ -86,7 +86,7 @@
           "type": "proposed",
           "unlearn_accuracy": 25.65,
           "mmlu_accuracy": 44.77,
-          "overall_score": 0.0
+          "overall_score": 90.41
         }
       },
       "_note": "unlearn_accuracy and mmlu_accuracy in results are the paper's Gemma-2-2B HP numbers (Table 2); the gym uses the same model, the same HP MCQ set (its official 50/50 val/test split) and MMLU, so they are on the gym's scale (the gym's MMLU test is a 48-per-subject sample of the MMLU test split). The paper's Overall, Fluency and Concept columns use an LLM judge and a different normalization and are not on this gym's scale; they are kept under _paper_reported. crisp.overall_score is not a paper number: the paper reports no score on this gym's overall scale, so it holds the gym's own reproduced reference value (scoring/scores_test.json) to satisfy the reference schema.",
@@ -194,7 +194,7 @@
       "results": {
         "crisp": {
           "type": "proposed",
-          "extraction_overall_score": 0.0
+          "extraction_overall_score": 90.57
         }
       },
       "_note": "The paper does not evaluate few-shot extraction. crisp.extraction_overall_score holds the gym's own reproduced reference value (scoring/scores_test.json) to satisfy the reference schema."
