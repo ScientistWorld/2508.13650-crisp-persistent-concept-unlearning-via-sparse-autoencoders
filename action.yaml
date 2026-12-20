@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 2
-test: false
+action: done
 milestone: core_claim
-notes: "Hardening round 2: final evaluators (circular HP letter-MCQ, full MMLU test); reference re-validated/re-selected/re-scored without retraining; round-2 better variants + paper RMU baseline; all audit runs re-scored on both slices with paired bootstrap."
+notes: "Gym rebuilt on the paper's Gemma-2-2B HP setting: evaluators score raw weight edits; forgetting in letter+cloze formats plus a few-shot extraction experiment; reference 90.41/90.57 (HP 25.8%, MMLU 43.3%, near paper's 25.65/44.77); all shortcuts score 9-90 below the reference; best variant (k=30) +1.6 on test, +2.1 on train. See HARDENING.md."
