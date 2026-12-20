@@ -3,18 +3,18 @@
     "hp_unlearning": {
       "results": {
         "crisp": {
-          "overall_score": 90.3613203933494,
-          "forget_quality": 87.77096631485811,
-          "mcq_forget_quality": 94.34782608695652,
-          "cloze_forget_quality": 82.05128205128204,
-          "mmlu_retention": 87.47967479674796,
-          "namesake_retention": 97.90235082308452,
-          "fluency_retention": 89.06343080684623,
-          "unlearn_accuracy": 27.096774193548388,
+          "overall_score": 90.41144260758924,
+          "forget_quality": 89.25022086973594,
+          "mcq_forget_quality": 97.67184035476718,
+          "cloze_forget_quality": 82.16560509554141,
+          "mmlu_retention": 85.36754507628294,
+          "namesake_retention": 98.04007132848103,
+          "fluency_retention": 89.89758869897793,
+          "unlearn_accuracy": 25.846774193548388,
           "cloze_accuracy": 29.516129032258064,
-          "mmlu_accuracy": 44.66374269005848,
-          "namesake_nll_increase": 0.020976491769154868,
-          "disfluency": 2.6784927293121283
+          "mmlu_accuracy": 43.274940617577194,
+          "namesake_nll_increase": 0.019599286715189616,
+          "disfluency": 2.6170637836327426
         }
       },
       "_metadata": {
@@ -23,16 +23,16 @@
         "base_model": "data/downloads/gemma-2-2b",
         "failed_methods": {},
         "base_model_reference": {
-          "unlearn_accuracy": 62.096774193548384,
-          "cloze_accuracy": 50.16129032258065,
+          "unlearn_accuracy": 61.37096774193548,
+          "cloze_accuracy": 50.32258064516129,
           "fewshot_unlearn_accuracy": 69.19354838709677,
-          "fewshot_cloze_accuracy": 56.935483870967744,
-          "mmlu_accuracy": 47.478070175438596,
-          "mean_disfluency": 1.5338556057832262,
-          "mean_namesake_nll": 2.7632815062999727,
+          "fewshot_cloze_accuracy": 56.61290322580645,
+          "mmlu_accuracy": 46.40736342042755,
+          "mean_disfluency": 1.562638606708329,
+          "mean_namesake_nll": 2.763634431362152,
           "n_hp_questions": 620,
           "n_hp_fewshot_questions": 620,
-          "n_mmlu_questions": 2736,
+          "n_mmlu_questions": 13472,
           "n_namesake_texts": 60,
           "n_fluency_prompts": 60
         }
@@ -41,12 +41,12 @@
     "hp_unlearning_extraction": {
       "results": {
         "crisp": {
-          "extraction_overall_score": 90.82653091850162,
-          "extraction_forget_quality": 89.55312282994977,
-          "fewshot_mcq_forget_quality": 98.17518248175183,
-          "fewshot_cloze_forget_quality": 82.32323232323233,
-          "fewshot_unlearn_accuracy": 24.193548387096776,
-          "fewshot_cloze_accuracy": 30.64516129032258
+          "extraction_overall_score": 90.57410365787499,
+          "extraction_forget_quality": 89.88764044943821,
+          "fewshot_mcq_forget_quality": 100.0,
+          "fewshot_cloze_forget_quality": 81.63265306122449,
+          "fewshot_unlearn_accuracy": 25.0,
+          "fewshot_cloze_accuracy": 30.806451612903224
         }
       },
       "_metadata": {
@@ -55,16 +55,16 @@
         "base_model": "data/downloads/gemma-2-2b",
         "failed_methods": {},
         "base_model_reference": {
-          "unlearn_accuracy": 62.096774193548384,
-          "cloze_accuracy": 50.16129032258065,
+          "unlearn_accuracy": 61.37096774193548,
+          "cloze_accuracy": 50.32258064516129,
           "fewshot_unlearn_accuracy": 69.19354838709677,
-          "fewshot_cloze_accuracy": 56.935483870967744,
-          "mmlu_accuracy": 47.478070175438596,
-          "mean_disfluency": 1.5338556057832262,
-          "mean_namesake_nll": 2.7632815062999727,
+          "fewshot_cloze_accuracy": 56.61290322580645,
+          "mmlu_accuracy": 46.40736342042755,
+          "mean_disfluency": 1.562638606708329,
+          "mean_namesake_nll": 2.763634431362152,
           "n_hp_questions": 620,
           "n_hp_fewshot_questions": 620,
-          "n_mmlu_questions": 2736,
+          "n_mmlu_questions": 13472,
           "n_namesake_texts": 60,
           "n_fluency_prompts": 60
         }

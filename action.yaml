@@ -5,4 +5,4 @@ action: submit
 gpus: 2
 test: false
 milestone: core_claim
-notes: "Evaluator self-check, CRISP reference end to end (4 paper configs, paper selection rule), then hardening audit: seeds, weaker/better variants, GA/RMU baselines, 13 shortcuts through both evaluators, paired bootstrap."
+notes: "Hardening round 2: final evaluators (circular HP letter-MCQ, full MMLU test); reference re-validated/re-selected/re-scored without retraining; round-2 better variants + paper RMU baseline; all audit runs re-scored on both slices with paired bootstrap."

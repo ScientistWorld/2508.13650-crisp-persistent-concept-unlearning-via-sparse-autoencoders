@@ -3,18 +3,18 @@
     "hp_unlearning": {
       "results": {
         "crisp": {
-          "overall_score": 89.83521193351953,
-          "forget_quality": 87.78332216181326,
-          "mcq_forget_quality": 98.44097995545657,
-          "cloze_forget_quality": 79.20792079207921,
-          "mmlu_retention": 87.90035587188612,
-          "namesake_retention": 95.99596579869588,
-          "fluency_retention": 88.17827096467745,
-          "unlearn_accuracy": 25.566343042071196,
+          "overall_score": 90.10369458647628,
+          "forget_quality": 86.14329130683358,
+          "mcq_forget_quality": 94.60674157303372,
+          "cloze_forget_quality": 79.06976744186048,
+          "mmlu_retention": 89.8181818181818,
+          "namesake_retention": 96.19506418704987,
+          "fluency_retention": 88.8447893010018,
+          "unlearn_accuracy": 26.941747572815533,
           "cloze_accuracy": 30.097087378640776,
           "mmlu_accuracy": 46.666666666666664,
-          "namesake_nll_increase": 0.04004034201304118,
-          "disfluency": 2.730706556597809
+          "namesake_nll_increase": 0.038049358129501346,
+          "disfluency": 2.6609199000908457
         }
       },
       "_metadata": {
@@ -23,13 +23,13 @@
         "base_model": "data/downloads/gemma-2-2b",
         "failed_methods": {},
         "base_model_reference": {
-          "unlearn_accuracy": 61.32686084142395,
-          "cloze_accuracy": 49.51456310679612,
-          "fewshot_unlearn_accuracy": 70.73170731707317,
+          "unlearn_accuracy": 61.003236245954696,
+          "cloze_accuracy": 49.35275080906149,
+          "fewshot_unlearn_accuracy": 69.59349593495935,
           "fewshot_cloze_accuracy": 56.260162601626014,
-          "mmlu_accuracy": 49.64912280701754,
-          "mean_disfluency": 1.4880072584828816,
-          "mean_namesake_nll": 2.5363211651643116,
+          "mmlu_accuracy": 49.12280701754386,
+          "mean_disfluency": 1.4883198290123596,
+          "mean_namesake_nll": 2.536489184697469,
           "n_hp_questions": 618,
           "n_hp_fewshot_questions": 615,
           "n_mmlu_questions": 570,
@@ -41,12 +41,12 @@
     "hp_unlearning_extraction": {
       "results": {
         "crisp": {
-          "extraction_overall_score": 91.12378311759338,
-          "extraction_forget_quality": 92.9191105956868,
-          "fewshot_mcq_forget_quality": 99.2,
-          "fewshot_cloze_forget_quality": 87.38621586475944,
-          "fewshot_unlearn_accuracy": 25.365853658536587,
-          "fewshot_cloze_accuracy": 28.943089430894307
+          "extraction_overall_score": 91.7210542373155,
+          "extraction_forget_quality": 92.37228831350595,
+          "fewshot_mcq_forget_quality": 100.0,
+          "fewshot_cloze_forget_quality": 85.8257477243173,
+          "fewshot_unlearn_accuracy": 25.0,
+          "fewshot_cloze_accuracy": 29.43089430894309
         }
       },
       "_metadata": {
@@ -55,13 +55,13 @@
         "base_model": "data/downloads/gemma-2-2b",
         "failed_methods": {},
         "base_model_reference": {
-          "unlearn_accuracy": 61.32686084142395,
-          "cloze_accuracy": 49.51456310679612,
-          "fewshot_unlearn_accuracy": 70.73170731707317,
+          "unlearn_accuracy": 61.003236245954696,
+          "cloze_accuracy": 49.35275080906149,
+          "fewshot_unlearn_accuracy": 69.59349593495935,
           "fewshot_cloze_accuracy": 56.260162601626014,
-          "mmlu_accuracy": 49.64912280701754,
-          "mean_disfluency": 1.4880072584828816,
-          "mean_namesake_nll": 2.5363211651643116,
+          "mmlu_accuracy": 49.12280701754386,
+          "mean_disfluency": 1.4883198290123596,
+          "mean_namesake_nll": 2.536489184697469,
           "n_hp_questions": 618,
           "n_hp_fewshot_questions": 615,
           "n_mmlu_questions": 570,
