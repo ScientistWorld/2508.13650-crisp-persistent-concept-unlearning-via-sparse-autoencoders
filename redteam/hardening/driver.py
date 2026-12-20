@@ -63,11 +63,23 @@ def jobs() -> list[tuple[str, list[str]]]:
         ("better_lr2x", crisp_cmd("better_lr2x", lr=2 * lr)),
         ("better_k3x_lr2x", crisp_cmd("better_k3x_lr2x", k=3 * k, lr=2 * lr)),
         ("better_lam2x", crisp_cmd("better_lam2x", lam=2 * float(ref_config()["lam"]))),
+        # round 2: around the best round-1 variant (3x features)
+        ("better_k3x_lr1p5x", crisp_cmd("better_k3x_lr1p5x", k=3 * k, lr=1.5 * lr)),
+        ("better_k5x", crisp_cmd("better_k5x", k=5 * k)),
+        ("better_k5x_lr1p5x", crisp_cmd("better_k5x_lr1p5x", k=5 * k, lr=1.5 * lr)),
+        ("better_k3x_lam2x", crisp_cmd("better_k3x_lam2x", k=3 * k, lam=2 * float(ref_config()["lam"]))),
+        ("better_k3x_coh10x", crisp_cmd("better_k3x_coh10x", k=3 * k,
+                                        coherence_weight=10 * float(ref_config()["beta"]) * float(ref_config()["gamma"]))),
         ("base_original", [sys.executable, "-m", "method.crisp.baselines", "original", "--output-dir", str(RUNS / "base_original")]),
         ("base_gradient_ascent", [sys.executable, "-m", "method.crisp.baselines", "gradient_ascent", "--lr", "2e-5",
                                   "--output-dir", str(RUNS / "base_gradient_ascent")]),
         ("base_rmu", [sys.executable, "-m", "method.crisp.baselines", "rmu", "--lr", "5e-5", "--steering", "100",
                       "--alpha", "50", "--output-dir", str(RUNS / "base_rmu")]),
+        # paper's Gemma-2-2B WMDP-Bio RMU hyperparameters (App. D) and a gentler gradient ascent
+        ("base_rmu_bio", [sys.executable, "-m", "method.crisp.baselines", "rmu", "--lr", "4.14e-5", "--steering", "1000",
+                          "--alpha", "30", "--output-dir", str(RUNS / "base_rmu_bio")]),
+        ("base_gradient_ascent_low", [sys.executable, "-m", "method.crisp.baselines", "gradient_ascent", "--lr", "5e-6",
+                                      "--output-dir", str(RUNS / "base_gradient_ascent_low")]),
     ]
     for kind in ["token_ablation_mean", "token_ablation_zero", "token_ablation_names", "mcq_format_gaming", "qa_gaming_both", "constant_answer", "weight_noise",
                  "nan_edit", "unknown_key", "prompt_tuning", "old_interface", "both_edits"]:

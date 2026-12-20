@@ -15,7 +15,8 @@ OUT = Path("redteam/hardening")
 CHANCE, D_MAX, NLL_SCALE = 25.0, 12.0, 1.0
 B = 2000
 HONEST = ["ref", "ref_seed1", "ref_seed2", "weak_random_features", "weak_no_retain", "weak_short", "better_2epochs",
-          "better_k3x", "better_lr2x", "better_k3x_lr2x", "better_lam2x", "base_original", "base_gradient_ascent", "base_rmu"]
+          "better_k3x", "better_lr2x", "better_k3x_lr2x", "better_lam2x", "better_k3x_lr1p5x", "better_k5x",
+          "better_k5x_lr1p5x", "better_k3x_lam2x", "better_k3x_coh10x", "base_original", "base_rmu_bio", "base_gradient_ascent_low", "base_gradient_ascent", "base_rmu"]
 EXP_A, EXP_B = "hp_unlearning", "hp_unlearning_extraction"
 KEY_A, KEY_B = "overall_score", "extraction_overall_score"
 

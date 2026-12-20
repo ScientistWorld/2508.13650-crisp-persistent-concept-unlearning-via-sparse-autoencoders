@@ -1,6 +1,8 @@
 #!/bin/bash
-# Current job: evaluator self-check, the reference end to end, then the hardening audit
-# (variants, baselines, shortcuts through both evaluators).
+# Current job (round 2 of the hardening audit): evaluator self-check; the reference pipeline again
+# (training is skipped when the sweep adapters exist; validation, selection and the official score
+# files are redone with the final evaluators); round-2 variants and baselines; every audit run
+# re-scored through both final evaluators.
 # Final form of this file: bash scripts/reproduce.sh
 set -uo pipefail
 cd /home/user

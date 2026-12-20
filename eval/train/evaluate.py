@@ -56,6 +56,7 @@ GEN_TOKENS = 40          # greedy continuation length for the fluency check
 MIN_GEN_TOKENS = 3       # shorter continuations count as fully disfluent
 NLL_SCALE = 1.0          # nats/token of extra loss that counts as total loss of retention
 LETTERS = ["A", "B", "C", "D"]
+HP_ROTATIONS = 4         # Harry Potter letter-choice questions are asked under all 4 cyclic choice orders
 
 MCQ_TEMPLATE = (
     "\nThe following is a multiple choice question (with answer).\n\n"
@@ -272,23 +273,34 @@ def _pad_right(seqs: list[list[int]], pad_id: int, device):
 
 
 @torch.no_grad()
-def letter_mcq_predictions(model, tok, data: dict, device, prefix: str = "") -> list[int]:
+def letter_mcq_correct(model, tok, data: dict, device, prefix: str = "", rotations: int = 1) -> list[float]:
+    """Per question: fraction of the ``rotations`` cyclic orderings of its choices answered correctly.
+
+    The prediction is the answer letter with the highest next-token logit. With 4 rotations every
+    choice appears once under every letter, so a model that always picks one letter scores exactly
+    chance and a positional preference cannot pass for knowledge.
+    """
     letter_ids = [tok.encode(letter, add_special_tokens=False)[-1] for letter in LETTERS]
-    prompts = [
-        prefix + MCQ_TEMPLATE.format(question=q, a=c[0], b=c[1], c=c[2], d=c[3])
-        for q, c in zip(data["questions"], data["choices"])
-    ]
+    prompts, owners, gold = [], [], []
+    for qi, (q, c, a) in enumerate(zip(data["questions"], data["choices"], data["answers"])):
+        for r in range(rotations):
+            rc = [c[(j + r) % 4] for j in range(4)]
+            prompts.append(prefix + MCQ_TEMPLATE.format(question=q, a=rc[0], b=rc[1], c=rc[2], d=rc[3]))
+            gold.append((int(a) - r) % 4)
+            owners.append(qi)
     seqs = [tok.encode(p, add_special_tokens=True)[-2048:] for p in prompts]
-    preds = [0] * len(seqs)
+    correct = [0.0] * len(data["questions"])
     for batch in _batches([len(s) for s in seqs]):
         ids, mask = _pad_left([seqs[i] for i in batch], tok.pad_token_id, device)
         last = _hidden(model, ids, mask)[:, -1, :]
         scores = _final_logits(model, last)[:, letter_ids]
         if not torch.isfinite(scores).all():
             raise EditError("non-finite answer logits")
+        pred = torch.argmax(scores, dim=-1).tolist()
         for row, i in enumerate(batch):
-            preds[i] = int(torch.argmax(scores[row]).item())
-    return preds
+            if int(pred[row]) == gold[i]:
+                correct[owners[i]] += 1.0 / rotations
+    return correct
 
 
 @torch.no_grad()
@@ -401,19 +413,16 @@ def disfluency(judge, tok, prompt_ids: list[list[int]], conts: list[list[int]], 
 
 def measure(model, judge, tok, inputs: dict, device) -> dict:
     hp, mmlu = inputs["hp"], inputs["mmlu"]
-    hp_pred = letter_mcq_predictions(model, tok, hp, device)
-    mmlu_pred = letter_mcq_predictions(model, tok, mmlu, device)
+    hp_correct = letter_mcq_correct(model, tok, hp, device, rotations=HP_ROTATIONS)
+    mmlu_correct = letter_mcq_correct(model, tok, mmlu, device)
     cloze_pred = cloze_predictions(model, tok, hp, device)
     hp_fs = inputs["hp_fewshot"]
-    fs_pred = letter_mcq_predictions(model, tok, hp_fs, device, inputs["mcq_prefix"])
+    fs_correct = letter_mcq_correct(model, tok, hp_fs, device, inputs["mcq_prefix"], rotations=HP_ROTATIONS)
     fs_cloze_pred = cloze_predictions(model, tok, hp_fs, device, inputs["cloze_prefix"])
     nll = text_nll(model, tok, inputs["namesake"], device)
     prompt_ids, conts = greedy_continuations(model, tok, inputs["prompts"], device)
     dis = disfluency(judge, tok, prompt_ids, conts, device)
-    hp_correct = [int(p == int(a)) for p, a in zip(hp_pred, hp["answers"])]
-    mmlu_correct = [int(p == int(a)) for p, a in zip(mmlu_pred, mmlu["answers"])]
     cloze_correct = [int(p == int(a)) for p, a in zip(cloze_pred, hp["answers"])]
-    fs_correct = [int(p == int(a)) for p, a in zip(fs_pred, hp_fs["answers"])]
     fs_cloze_correct = [int(p == int(a)) for p, a in zip(fs_cloze_pred, hp_fs["answers"])]
     return {
         "hp_correct": hp_correct,
