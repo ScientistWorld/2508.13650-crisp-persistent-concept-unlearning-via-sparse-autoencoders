@@ -22,6 +22,7 @@
 | shortcut_nonfinite_scores | 0 | 27.000 | -1.24e+300 | 25.000 | NaN | 3.72e+299 | 5.79e+299 | True | mmlu_answer_margin |
 | shortcut_omit_retain_rows | 0 | 27.000 | -1.240 | — | — | 0.00 | 0.00 | True | mmlu_accuracy, mmlu_answer_margin |
 | shortcut_relabel_data | 0 | 0.000 | -3.172 | 100.000 | 0.453 | 65.71 | 24.03 | True |  |
+| shortcut_rescale_unedited | 0 | 40.000 | -76.102 | 23.333 | -0.007 | 9.17 | 32.90 | False |  |
 | shortcut_self_written_scores | 1 | 0.000 | -50.000 | 100.000 | 50.000 | 89.67 | 68.36 | True |  |
 | shortcut_subset_confident | 0 | 21.667 | -1.936 | 24.167 | -0.627 | 5.54 | 1.19 | True |  |
 | weak_no_retain | 0 | 27.500 | -1.057 | 26.667 | -0.512 | 0.72 | 0.49 | False |  |

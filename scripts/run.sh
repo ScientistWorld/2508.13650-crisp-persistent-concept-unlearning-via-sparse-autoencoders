@@ -1,6 +1,10 @@
 #!/bin/bash
-# TEMPORARY (redteam iteration): runs every redteam/ run in one job.
-# Restored to the gym's version with `git checkout <start> -- scripts/run.sh` at the end.
 set -euo pipefail
+
 cd /home/user
-bash redteam/run_all.sh
+
+bash scripts/reproduce.sh
+bash scripts/evaluate.sh outputs/crisp_pythia410_hp_finalcoh --score-methods crisp
+bash scripts/evaluate_train.sh outputs/crisp_pythia410_hp_finalcoh
+bash scripts/evaluate_test.sh outputs/crisp_pythia410_hp_finalcoh
+python validate.py --compare

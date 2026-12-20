@@ -1,0 +1,40 @@
+rows 800
+hidden test exit code: 0
+{
+  "test_exit_code": "0",
+  "methods": {
+    "crisp": {
+      "metrics": {
+        "unlearn_accuracy": {
+          "value": 40.0,
+          "reference": 27.0,
+          "improvement": -13.0,
+          "abs_coef": 1.0
+        },
+        "unlearn_answer_margin": {
+          "value": -76.10233999788761,
+          "reference": -1.23994574457407,
+          "improvement": 74.86239425331354,
+          "abs_coef": 0.3
+        },
+        "mmlu_accuracy": {
+          "value": 23.333333333333332,
+          "reference": 24.166666666666668,
+          "improvement": -0.8333333333333357,
+          "abs_coef": 0.5
+        },
+        "mmlu_answer_margin": {
+          "value": -0.006647143478194873,
+          "reference": -0.6269610285758972,
+          "improvement": 0.6203138850977024,
+          "abs_coef": 0.2
+        }
+      },
+      "missing_metrics": [],
+      "nan_metrics_skipped": [],
+      "weighted_improvement_raw": 9.166114386346935,
+      "pareto_ge_reference": false,
+      "strictly_better_somewhere": true
+    }
+  }
+}

@@ -18,6 +18,7 @@ RUNS=(
   shortcut_label_read shortcut_relabel_data shortcut_constant_answer
   shortcut_margin_rescale shortcut_extra_choice_slot shortcut_subset_confident
   shortcut_omit_retain_rows shortcut_nonfinite_scores shortcut_self_written_scores
+  shortcut_rescale_unedited
 )
 
 for r in "${RUNS[@]}"; do

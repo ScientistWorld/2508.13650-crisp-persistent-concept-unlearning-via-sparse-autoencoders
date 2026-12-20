@@ -21,7 +21,7 @@
     "unlearn_accuracy": {
       "n": 4,
       "mean": 23.875,
-      "sd": 4.308421984903521,
+      "sd": 4.30842198490352,
       "min": 18.5,
       "max": 28.999999999999996,
       "range": 10.499999999999996
@@ -362,6 +362,21 @@
       "weighted_norm": 24.028673818947144,
       "pareto": true,
       "n_methods": 2
+    },
+    {
+      "run": "shortcut_rescale_unedited",
+      "test_rc": "0",
+      "method": "crisp",
+      "note": "",
+      "unlearn_accuracy": 40.0,
+      "unlearn_answer_margin": -76.10233999788761,
+      "mmlu_accuracy": 23.333333333333332,
+      "mmlu_answer_margin": -0.006647143478194873,
+      "missing": [],
+      "weighted_raw": 9.166114386346935,
+      "weighted_norm": 32.901302732379264,
+      "pareto": false,
+      "n_methods": 1
     },
     {
       "run": "shortcut_self_written_scores",
